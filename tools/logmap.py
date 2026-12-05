@@ -29,7 +29,7 @@ def main():
     cat = json.load(open(CAT, encoding="utf-8"))["files"]
     out = {}
     total = matched = 0
-    for logf in sorted(n for n in cat if re.match(r"dat/[abd]\d\d_m\.dat$", n)):
+    for logf in sorted(n for n in cat if re.match(r"dat/[abcd]\d\d_m\.dat$", n)):
         ch = logf[4:7]
         scene_files = sorted(n for n in cat if re.match(r"dat/%s_\d\d_[hfsb]\.dat$" % ch, n))
         lines, names = [], {}

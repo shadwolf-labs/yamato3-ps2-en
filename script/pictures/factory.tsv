@@ -1,0 +1,19 @@
+# from game 1's factory.tsv: entries whose Japanese pixels are identical in game 2 (16 kept, 0 dropped)
+# Production screen (dat/factory.dat, vrm/menyuu03.vrm entry 0 = GS 0x1AC0). Tabs are two letters with a gap:
+# joined (r1;r2): the English is drawn once over the whole tab.
+1ac0	2,2,26,26;28,2,50,26	Repair
+1ac0	52,2,74,26;76,2,100,26	Produce
+1ac0	102,2,124,26;126,2,148,26	Develop
+1ac0	150,2,172,26;174,2,196,26	Confirm
+1ac0	198,2,252,20	Used	left
+1ac0	198,22,234,40	Gain	left
+1ac0	2,28,42,46	Full
+1ac0	44,28,84,46	Repair
+1ac0	86,28,126,46	Scrap
+1ac0	128,28,180,46	Radar
+1ac0	16,48,190,68	Bonus Points	italic
+1ac0	2,70,80,86	Item	left
+1ac0	82,70,146,86	Owned
+1ac0	146,70,198,86	Cost
+1ac0	46,88,84,106	Qty
+1ac0	88,88,200,102	Item Info	italic left

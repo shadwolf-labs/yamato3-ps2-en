@@ -1,0 +1,30 @@
+# from game 1's result.tsv: entries whose Japanese pixels are identical in game 2 (26 kept, 0 dropped)
+# Battle results (dat/result.dat, vrm/menyuu02.vrm: 0x1AC0 labels, 0x1B40 / 0x1DC0 special bonus letters).
+# The special bonus ヤマト魂 / ガミラス魂 is built from whole words (ヤマト, ガミラス + shared 魂), single letters
+# (drawn one after the other) and blurred glow copies.
+1ac0	2,2,178,22	Bonus Points	italic
+1ac0	2,24,148,54	Battle Rating	italic
+1ac0	20,90,82,110	Total Time	left
+1ac0	84,90,146,110	Destroyed	left
+1ac0	148,90,192,110	Losses	left
+1ac0	20,112,192,142	Battle Rating	italic blur=2
+1ac0	2,144,168,174	Battle Rating	italic blur=2
+1ac0	2,176,40,194	Out	left
+1ac0	42,176,80,194	Sunk	left
+1ac0	80,176,118,194	Downed	left
+1ac0	120,176,206,194	Total Damage	left
+1ac0	2,196,112,208	Point List	italic left
+1ac0	222,212,254,254	S
+1b40	142,136,254,188	Special\nBonus
+1b40	108,144,140,188	LA
+1b40	86,150,106,188	MI
+1b40	78,190,136,246	SOUL
+1b40	138,190,254,240	YAMATO	right
+1dc0	2,2,132,72	Special\nBonus	blur=3
+1dc0	134,2,254,46	GAMILAS	right
+1dc0	216,68,254,110	GA
+1dc0	2,74,208,162	YAMATO SOUL	blur=4
+1dc0	212,112,254,150	MA
+1dc0	210,152,254,202	YA
+1dc0	2,164,206,254	GAMILAS SOUL	blur=4
+1dc0	212,204,240,254	TO

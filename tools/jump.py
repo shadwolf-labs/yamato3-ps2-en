@@ -3,9 +3,9 @@
 Scene jumps for reviews (test discs only, never the release).
 
 The game has a developers' scene player, DATA00 dat/scena.dat: it sets script variable 0x8B to 0, then loads
-entry [0x8B] of its table of 735 scenes (game 2; c-chapter entries are not on this disc) (+0x60 offsets -> 28-byte entries "(11<<24|count), sector, name") and
+entry [0x8B] of its table of 735 scenes (games 2 and 3 share it: b, c, d, r scenes) (+0x60 offsets -> 28-byte entries "(11<<24|count), sector, name") and
 plays it. A jump disc:
-  - points the title screen's entry in the boot script (dat/system.dat +0x1C0, "dat/title2.dat") at
+  - points the title screens' entries in the boot script (dat/system.dat +0x1C0 / +0x308) at
     scena.dat, so after the opening movie (Start skips it) the game goes straight to the scene;
   - sets scena.dat's starting value (+0x08) to the scene's number.
 
@@ -24,9 +24,19 @@ sys.path.insert(0, os.path.join(HERE, "ps2"))
 from archive import Archives, ROOT  # noqa: E402
 from game import ORIGINAL, PAD  # noqa: E402
 
-SCENA = (0, 3060, 16)        # archive, sector, count of dat/scena.dat (game 2)
-TITLE_REF = 0x1C0            # in dat/system.dat: "count, sector, dat/title2.dat" (game 2)
-TITLE_NAME = b"dat/title2.dat"
+SCENA = (0, 3060, 16)        # archive, sector, count of dat/scena.dat (games 2 and 3: same file)
+# dat/system.dat (same file in games 2 and 3) names both title screens: "count, sector, name" at +0x1C0
+# (title2.dat, game 2's) and +0x308 (title3.dat, game 3's; game 2 shows it after clearing). Game 3 boots to
+# title3.dat. A jump disc points both at the target.
+TITLE_REFS = ((0x1C0, b"dat/title2.dat"), (0x308, b"dat/title3.dat"))
+
+
+def point_titles(a, arch, sec, cnt):
+    sysd = bytearray(a.read("dat/system.dat"))
+    for ref, name in TITLE_REFS:
+        assert sysd[ref + 8:ref + 8 + len(name)] == name, "system.dat layout changed"
+        struct.pack_into("<II", sysd, ref, (arch << 24) | cnt, sec)
+    a.replace("dat/system.dat", bytes(sysd))
 
 
 def scenes(arch=None):
@@ -60,10 +70,7 @@ def apply(a, scene):
             arch, sec, cnt = (int(x) for x in scene[7:].split(":")[1:])     # (e.g. 0:1142:1, developers' menu)
         else:
             arch, sec, cnt = a.locate("dat/%s.dat" % scene[7:])
-        sysd = bytearray(a.read("dat/system.dat"))
-        assert sysd[TITLE_REF + 8:TITLE_REF + 8 + len(TITLE_NAME)] == TITLE_NAME, "system.dat layout changed"
-        struct.pack_into("<II", sysd, TITLE_REF, (arch << 24) | cnt, sec)
-        a.replace("dat/system.dat", bytes(sysd))
+        point_titles(a, arch, sec, cnt)
         return -1, scene
     names = scenes(a)
     sc = bytearray(a.read("dat/scena.dat"))
@@ -74,14 +81,11 @@ def apply(a, scene):
         a.replace("dat/scena.dat", bytes(sc))
         names[0] = scene + " (in entry 0)"
         scene = 0
-    sysd = bytearray(a.read("dat/system.dat"))
-    assert sysd[TITLE_REF + 8:TITLE_REF + 8 + len(TITLE_NAME)] == TITLE_NAME, "system.dat layout changed"
-    struct.pack_into("<II", sysd, TITLE_REF, SCENA[2], SCENA[1])
+    point_titles(a, *SCENA)
     sc = bytearray(a.read("dat/scena.dat"))
     idx = scene if isinstance(scene, int) else names.index(scene)
     assert sc[4:8] == bytes.fromhex("0b008b00"), "scena.dat layout changed"
     struct.pack_into("<i", sc, 8, idx)
-    a.replace("dat/system.dat", bytes(sysd))
     a.replace("dat/scena.dat", bytes(sc))
     return idx, names[idx]
 

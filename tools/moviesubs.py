@@ -6,9 +6,10 @@ The movie player (Sony PsIIlibmpeg, FUN_00161f30, NOTES.md "Movie player") decod
 builds a DMA packet that uploads it into one of two frame buffers (A: GS page 0, B: page 150; 640 wide, CT32);
 the screen shows rows 16..463 of each (DISPFB DBY 16, 448 lines). Two hooks:
 
-  SUB_INIT  replaces `jal 0x17c720` at 0x17B92C (movie start; game 1: jal 0x162d18 at 0x161F80): frame counter
-            0, picks this movie's subtitle list by its number (DAT_0064fb4c, index in the path table at 0x63F520).
-  SUB_KICK  replaces `jal 0x17b8a8` at 0x17BBFC (game 1: jal 0x161ef8 at 0x162248; the DMA kick of a frame's packet, a0 = packet): counts the
+  SUB_INIT  replaces `jal 0x17c838` at 0x17BA2C (movie start; game 2: jal 0x17c720 at 0x17B92C; game 1: jal 0x162d18
+            at 0x161F80): frame counter 0, picks this movie's subtitle list by its number (DAT_0064fc4c, index in
+            the path table at 0x63F620).
+  SUB_KICK  replaces `jal 0x17b9a8` at 0x17BCFC (game 2: jal 0x17b8a8 at 0x17BBFC; game 1: jal 0x161ef8 at 0x162248; the DMA kick of a frame's packet, a0 = packet): counts the
             frame; if a subtitle is due, replaces the packet's END tag with a NEXT to our packet, which
             1. uploads our font (4-bit, 64 x up to 1024) and its 16 colours into rows of the same frame buffer the TV
                never shows (font: blocks 8-15 and 24-31 of pages 140..147, i.e. rows 464..479, columns 0..63 of
@@ -53,9 +54,10 @@ ENABLED = os.environ.get("YM_MOVIESUBS") != "0"     # YM_MOVIESUBS=0 builds with
 BATTLE = os.environ.get("YM_BATTLESUBS") != "0"     # battle radio subtitles share our block (battlesubs.py;
                                                     # game 2 addresses ported 2026-12-05; YM_BATTLESUBS=0 leaves them out)
 
-# movie numbers (index in the path table at 0x5E8658)
+# movie numbers (index in the path table at 0x63F620; game 2 0x63F520, game 1 0x5E8658)
 MOVIES = ["SCEN_OPB", "SCEN_G", "SCEN_H", "SCEN_I", "SCEN_J", "SCEN_K", "REM_08", "REM_09", "REM_10", "REM_11",
-          "REM_12", "REM_15", "SCEN_Y02"]    # game 2 (entries 13-20 of the table name game 3's movies, not on the disc)
+          "REM_12", "REM_15", "SCEN_Y02",    # game 2's (0-12: not on game 3's disc)
+          "SCEN_OPC", "SCEN_L", "SCEN_M", "SCEN_N", "SCEN_O", "SCEN_P", "SCEN_Q", "SCEN_R"]   # game 3 (13-20)
 FPS = 30
 
 PX = 18             # letter size (pixels)
@@ -72,11 +74,12 @@ WRAP = 576          # widest line
 CENTRE = 320
 MAXG = 640          # sprites (letters and boxes) per frame
 
-GAME_END = 0x65B700 # end of the game's data (.bss end) = old heap start (game 1: 0x605CC0)
-ORG = 0x65B740      # our block: the start-up code's clearing loop also writes the 16 bytes at GAME_END
+GAME_END = 0x65B800 # end of the game's data (.bss end) = old heap start (game 2: 0x65B700, game 1: 0x605CC0)
+ORG = 0x65B840      # our block: the start-up code's clearing loop also writes the 16 bytes at GAME_END
 ELF_BASE = 0x100000 - 0x1000      # file offset = address - ELF_BASE in the game's block
-HOOKS = {0x17B92C: (0x0C000000 | 0x17c720 >> 2, "SUB_INIT"), 0x17BBFC: (0x0C000000 | 0x17b8a8 >> 2, "SUB_KICK")}
-HEAP_LUI, HEAP_ADDIU, HEAP_PTR = 0x10006C, 0x100074, 0x64418C     # game 1 HEAP_PTR 0x5EE3CC
+# game 3 (code matching against game 2, work/codematch.py): game 2 0x17B92C/0x17c720, 0x17BBFC/0x17b8a8
+HOOKS = {0x17BA2C: (0x0C000000 | 0x17c838 >> 2, "SUB_INIT"), 0x17BCFC: (0x0C000000 | 0x17b9a8 >> 2, "SUB_KICK")}
+HEAP_LUI, HEAP_ADDIU, HEAP_PTR = 0x10006C, 0x100074, 0x64428C     # game 2 0x64418C, game 1 0x5EE3CC
 FONT_W, FONT_H = 64, 1024       # the GS allows textures up to 1024 (TW/TH 10)
 # GS addresses (blocks of 256 bytes; a page = 32 blocks) for frame buffer A (page 0) and B (page 150)
 BUF_PAGE = (0, 150)
@@ -530,7 +533,7 @@ SUB_INIT:
     sw    zero, 8(t0)
     sw    zero, 12(t0)
     lui   t1, 0x65
-    lw    t1, -0x4b4(t1)         # DAT_0064fb4c: movie number (game 1: DAT_005f8ef8)
+    lw    t1, -0x3b4(t1)         # DAT_0064fc4c: movie number (game 2 DAT_0064fb4c, game 1 DAT_005f8ef8)
     sltiu t2, t1, NMOVIES
     beq   t2, zero, init_done
     sll   t1, t1, 2
@@ -560,7 +563,7 @@ SUB_INIT:
     addiu t2, t2, 20
     sw    t2, 4(t0)
 init_done:
-    j     0x17c720
+    j     0x17c838
     nop
 
 SUB_KICK:                        # a0 = packet (passed on to 0x161ef8)
@@ -579,7 +582,7 @@ SUB_KICK:                        # a0 = packet (passed on to 0x161ef8)
     beq   s1, zero, out
     nop
     lui   t4, 0x65
-    lw    t4, -0x4a0(t4)         # DAT_0064fb60: packet A (game 1: DAT_005f8f08)
+    lw    t4, -0x3a0(t4)         # DAT_0064fc60: packet A (game 2 DAT_0064fb60, game 1 DAT_005f8f08)
     addiu t5, zero, 0
     beq   a0, t4, have_buf
     nop
@@ -773,7 +776,7 @@ out:
     lw    s1, 44(t0)
     lw    s2, 48(t0)
     lw    s3, 52(t0)
-    j     0x17b8a8
+    j     0x17b9a8
     lw    s4, 56(t0)
 
 emit_glyph:                      # v0 = letter, a1 = pen x (+BIAS), a2 = y; uses v1 t1 t2 t4; a1 += advance
@@ -1005,7 +1008,7 @@ def apply(a, preview=None):
     if swap:                                       # (use with YM_SUBTEST=SWAP=SCEN_OPB)
         new = bytearray(new)
         s = ("cdrom0:\\MOVIE\\%s.PSS;1" % swap).encode().ljust(0x40, b"\0")
-        new[0x63F520 - ELF_BASE:0x63F520 - ELF_BASE + 0x40] = s
+        new[0x63F620 - ELF_BASE:0x63F620 - ELF_BASE + 0x40] = s
         print("  TEST: opening movie replaced by", swap)
     elf[:] = new
     a.dirty.add("ELF")

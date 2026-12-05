@@ -23,7 +23,11 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "ps2"))
 import picwords  # noqa: E402
 
-FILES = ["vrm/kuriab00.vrm", "vrm/kuriac00.vrm"]
+# file -> the English of the previous game's subtitle it shows: kuriab00 = game 1's イスカンダルへの追憶 (game 2's
+# carry-over screen), kuriac00 = game 2's 暗黒星団帝国の逆襲 (game 3's; game 2's tool drew game 1's here too)
+SUBTITLES = {"vrm/kuriab00.vrm": "Reminiscences of Iscandar",
+             "vrm/kuriac00.vrm": "Counterattack of the Dark Nebula Empire"}
+FILES = list(SUBTITLES)
 SAME_AS_LOAD = {0x1AC0, 0x1B40, 0x1CC0, 0x1DC0}
 HEAD = [(212, 48, 253, 100), (3, 162, 254, 214)]      # left piece, right piece (52 rows each)
 SUB = (1, 1, 219, 25)
@@ -63,7 +67,7 @@ def apply(a, preview=None):
         img = sh[0x1D40][1]
         u0, v0, u1, v1 = SUB
         ink, _ = picwords.inker([img[v0:v1, u0:u1]])
-        img[v0:v1, u0:u1] = ink(picwords.draw("Reminiscences of Iscandar", u1 - u0, v1 - v0, []))
+        img[v0:v1, u0:u1] = ink(picwords.draw(SUBTITLES[name], u1 - u0, v1 - v0, []))
         (a0, b0, a1, b1), (p0, q0, p1, q1) = HEAD
         can = heading(np.hstack([img[b0:b1, a0:a1], img[q0:q1, p0:p1]]))
         img[b0:b1, a0:a1], img[q0:q1, p0:p1] = can[:, :a1 - a0], can[:, a1 - a0:]

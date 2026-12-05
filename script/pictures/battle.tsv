@@ -1,0 +1,42 @@
+# from game 1's battle.tsv: entries whose Japanese pixels are identical in game 2 (28 kept, 0 dropped)
+# Battle screen (vrm/menyuu00.vrm entry 3 = GS 0x1C40, entry 1 = 0x1B40), every battle file + dat/default.dat.
+# Main menu (Square)
+1c40	2,2,82,22	Status
+1c40	84,2,176,22	Change Mode
+1c40	178,2,238,22	WMG
+1c40	2,24,82,44	Formation
+1c40	84,24,156,44	Items
+1c40	158,24,198,44	Return
+# 所持 + 数 (items owned), 攻 撃 範 囲 and 損 傷 (spaced letters): joined
+1c40	200,24,234,40;186,238,202,254	Owned	left
+1c40	72,64,88,80;90,64,106,80;108,64,124,80;126,64,142,80	Attack Range
+1c40	144,64,160,80;162,168,178,184	Damage
+# 第 N 部隊 = Unit N: the number sits between; 第 becomes #, 部隊 Unit (#1 Unit)
+1c40	236,24,252,40	#
+1c40	40,112,74,128	Unit	left
+1c40	76,112,92,128	Foe
+# 正式名称 (68 wide) contains 名称 (its right half, also used alone)
+1c40	2,46,37,62	
+1c40	37,46,69,62	Name
+1c40	72,46,120,62	Defense	left
+1c40	122,46,222,62	Main Gun Power	left
+1c40	226,62,254,76	Top
+1c40	10,110,38,124	Side
+1c40	2,64,70,80	Cruise Speed	left
+1c40	178,64,224,80	List	left
+1c40	0,90,40,108	Name	italic
+1c40	42,92,188,110	Report Mode Settings
+1c40	198,92,254,110	From
+1c40	96,146,136,166	Route
+1c40	138,146,176,166	Rotate
+1c40	96,168,136,188	Pursue
+1b40	66,28,152,48	Comm Report	italic
+# in-battle options window heading (dat/sbattle-style window inside the battle files)
+1cc0	110,62,202,78	Options	italic left
+# game 2: ミ サ イ (GS 0x1CC0) + ル (0x1B40), single letters drawn side by side (x 9-67), used only here; no
+# free room on these sheets for a joined word, so "Missile" is spread over the four letter places
+# (cells 12/14/12/14 px wide, 2 px apart on screen: split by letter width and stretched to fill each cell)
+1cc0	94,20,106,34	M	px=11 fill
+1cc0	94,36,108,50	is	px=11 fill
+1cc0	204,64,216,78	si	px=11 fill
+1b40	146,60,160,72	le	px=11 fill

@@ -1,0 +1,25 @@
+# from game 1's organize.tsv: entries whose Japanese pixels are identical in game 2 (22 kept, 0 dropped)
+# Fleet screen (dat/organize.dat, word sheet vrm/menyuu01.vrm entry 0 = GS 0x1AC0). Made with tools/picwords.py list organize.
+# TBP	u0,v0,u1,v1	English	options
+1ac0	2,2,84,22	Organize
+1ac0	86,2,130,22	Rows
+1ac0	132,2,212,22	Deploy
+1ac0	2,24,46,44	Confirm
+1ac0	50,24,84,40	Unit:	right
+1ac0	88,24,138,40	Add	left
+1ac0	144,24,212,42	Remove	left
+1ac0	214,24,254,42	Unit	italic
+1ac0	124,70,168,84	Multi
+1ac0	170,70,254,88	Swap
+1ac0	2,80,30,96	
+1ac0	32,80,90,96	Wing
+1ac0	92,80,122,96	Line
+1ac0	124,86,152,102	Hex
+1ac0	162,92,254,108	Map Info	italic
+1ac0	2,98,60,114	Solid
+1ac0	62,98,120,114	Tandem
+1ac0	120,104,150,120	
+1ac0	2,116,54,134	Radar
+1ac0	56,116,86,132	Wedge
+1ac0	88,116,118,132	Wall
+1ac0	10,176,176,192	Quick Tip	left

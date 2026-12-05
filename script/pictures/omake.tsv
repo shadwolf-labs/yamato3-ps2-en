@@ -1,0 +1,51 @@
+# Extras menu, first sheet set (dat/omake.dat@1671 + vrm/omake200.vrm: GS 0x1AC0 titles, 0x1D40 headings and
+# voice cast). omake.dat's packets also cut the other set (omake300.vrm, script/pictures/omake3.tsv): each file
+# lists only the rectangles that are words on its own sheets.
+# headings kept from game 1 (same pixels)
+1d40	174,2,250,22;198,2,222,22	Movies	italic left w=99 at=1d40:2,212
+1d40	144,24,254,60	Extras	italic blur=3
+1d40	2,62,68,88	Voices	italic
+1d40	70,62,136,88	Scenes	italic
+1d40	138,62,212,80	Movies
+1d40	214,62,252,80	Scenes
+1d40	214,110,252,128	Trailer	left
+1d40	116,2,172,20	Orders	left
+1ac0	136,62,190,76	List	italic left
+1ac0	136,220,240,250	Extras	italic
+1ac0	212,120,248,138	Voices	left
+1ac0	196,42,234,60	Memories	left
+# scene titles (as the mission names; 白 + い花 = 白い花, two pieces: joined; before 白色銀河へ, which it overlaps)
+1ac0	130,22,148,40;78,220,114,238	White Flowers	near left w=58 at=1d40:110,212
+1ac0	2,2,78,20	Title	left
+1ac0	80,2,230,20	Launch from Icarus	left
+1ac0	2,22,130,40	Into the Midway Base!!	left
+1ac0	132,22,224,40	To the White Galaxy	left
+1ac0	2,42,134,60	Grotas Annihilated	left
+1ac0	136,42,172,60	Parting	left
+1ac0	2,80,116,98	Opening	left
+1ac0	118,80,152,98	(Pt 2)	left
+1ac0	154,80,248,98	Yamato Launches	left
+1ac0	2,100,192,118	Oort Cloud: Nest of Comets	left
+1ac0	194,100,228,118	(Pt 1)	left
+1ac0	2,120,190,138	Giant Trap: Gorba Returns	left
+1ac0	2,140,170,158	Sirius: The Seventh Fleet	left
+1ac0	172,140,248,158	Earth Occupied	left
+1ac0	2,160,134,178	The Partisans Gather	left
+1ac0	134,160,246,178	Into the Dark Galaxy	left
+1ac0	2,180,134,198	Darkness at the Nebula's Heart	left
+1ac0	136,180,230,198	Breaking the Blockade	left
+1ac0	2,200,96,218	Freeing the Camp	left
+1ac0	98,200,172,218	The Midway Base	left
+1ac0	174,200,248,218	Dessler	left
+1ac0	2,220,76,238	Battle of Saturn	left
+# voice cast: role (right-aligned) and actor pieces
+1d40	2,90,76,108	Daisuke Shima	right
+1d40	78,90,208,108	Hideyuki Tanaka	left
+1d40	2,110,96,128	Yasuo Nambu	right
+1d40	98,110,212,128	Kazuo Hayashi	left
+1d40	2,130,78,148	Shigeru Sakamoto	right
+1d40	80,130,232,148	Toshio Furukawa	left
+1d40	2,150,96,168	Sasha	right
+1d40	98,150,212,168	Keiko Han	left
+1d40	2,170,114,188	Alphon	right
+1d40	116,170,248,188	Nachi Nozawa	left

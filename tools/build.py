@@ -245,14 +245,20 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
-STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"),
-         ("picwords:apply_shared", "button-sheet copies changed"),
-         ("tutopages", "training pages drawn"),
-         ("banners2", "mission banners drawn"),
-         ("cards", "story cards drawn"),
-         ("engu", "reinforcement cards drawn"),
-         ("recaps", "recap pages drawn"), ("trpcaps", "story captions drawn"), ("hmmpages", "ground-combat pages drawn"), ("prevdata", "carry-over screen drawn"),
-         ("moviesubs", "movie subtitles")]      # picture/movie tools ported to game 2: (module, what it reports)
+# Picture and movie steps: (module, what it reports). Game 2's, switched on for game 3 one by one as each is
+# checked against game 3's files (many screens are byte-identical to game 2's: NOTES.md "Shared with game 2").
+STEPS_GAME2 = [("title2", "title packets changed"), ("picwords", "picture words drawn"),
+               ("picwords:apply_shared", "button-sheet copies changed"),
+               ("tutopages", "training pages drawn"),
+               ("banners2", "mission banners drawn"),
+               ("cards", "story cards drawn"),
+               ("engu", "reinforcement cards drawn"),
+               ("recaps", "recap pages drawn"), ("trpcaps", "story captions drawn"),
+               ("hmmpages", "ground-combat pages drawn"), ("prevdata", "carry-over screen drawn"),
+               ("moviesubs", "movie subtitles")]
+STEPS = [s for s in STEPS_GAME2 if s[0] in      # checked on game 3's files 2026-12-05 (cards, trpcaps, hmmpages:
+         ("title2", "picwords", "picwords:apply_shared", "tutopages", "banners2", "engu", "recaps",
+          "prevdata")]                         # game 2 story pictures, not on this disc; moviesubs: to port)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
@@ -309,7 +315,7 @@ def build(out, jump=None, files_only=False):
         # battle containers (spa/spd, ~6.6 MB each) are loaded whole into the heap, which had 13.5 MB free
         # in the training battle (NOTES.md "Battle files in memory"): English is appended like elsewhere
         # story scenes and reinforcement scenes (r00_*, most catalogued as dat/dummy.dat@sector: same place)
-        scene = re.match(r"dat/(a01_|b\d\d_|d0\d_|r00_)", name) is not None
+        scene = re.match(r"dat/(a01_|b\d\d_|c\d\d_|d0\d_|r00_)", name) is not None
         entext.SPACES = name in PACKED
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         entext.SPACES = False

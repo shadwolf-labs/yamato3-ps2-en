@@ -1,0 +1,9 @@
+# from game 1's gameover.tsv: entries whose Japanese pixels are identical in game 2 (5 kept, 0 dropped)
+# Game over (dat/gameover.dat, vrm/gameover.vrm). GAME OVER letters are already English.
+# - 作戦失敗 - band, drawn in 2-px strips; the dashes (2..30, 222..250) stay
+2040	34,114,220,154	MISSION FAILED	px=22
+# 作 戦 失 敗 as four single pieces (placed one by one by the game's code: not yet seen in game)
+2040	2,156,44,196	MIS	px=24
+2040	46,156,94,196	SION	px=24
+2040	96,156,138,196	FAI	px=24
+2040	140,156,190,196	LED	px=24

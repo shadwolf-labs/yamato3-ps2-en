@@ -1,0 +1,16 @@
+# Star map, first half (dat/smap_b.dat, vrm/chizu02.vrm, words on GS 0x1FC0). Place names small, headings italic.
+1fc0	2,2,126,16	Asteroid Belt
+1fc0	128,2,184,16	Midway Base
+1fc0	186,2,242,16	Black Nebula
+1fc0	2,18,30,32	Earth
+1fc0	32,18,86,32	Icarus
+1fc0	88,18,158,32	Oort Cloud
+1fc0	160,18,214,32	Sirius
+1fc0	2,34,86,48	Dark Galaxy Rim
+1fc0	88,34,186,48	Dark Galaxy Core
+# 太陽 + 系 drawn side by side: joined
+1fc0	2,50,46,70;48,50,70,70	Solar System	italic near
+1fc0	72,50,116,70	Galaxy	italic
+1fc0	118,50,160,70	Dark	italic
+1fc0	162,50,224,70	Melee	italic
+1fc0	78,72,118,90	Memory	italic

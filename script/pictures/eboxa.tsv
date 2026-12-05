@@ -1,0 +1,4 @@
+# from game 1's eboxa.tsv: entries whose Japanese pixels are identical in game 2 (2 kept, 0 dropped)
+# 攻撃力 / 防御 labels on the effect sheet (drawn by the game's code, not by packets: kept in their boxes)
+21c0	166,2,254,28	ATTACK	left
+21c0	166,29,226,56	DEFENSE	left

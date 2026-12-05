@@ -1,0 +1,20 @@
+# from game 1's mload.tsv: entries whose Japanese pixels are identical in game 2 (12 kept, 0 dropped)
+# Load and save screens (dat/mload.dat + dat/msave.dat, both vrm/menyuu04.vrm: 0x1AC0 words, 0x1D40 Format).
+1ac0	2,2,98,32	LOAD
+1ac0	100,2,206,30	SAVE
+1ac0	208,2,246,18	Place	left
+1ac0	192,32,254,48	Start
+1ac0	2,34,190,52	Memory Card Slot	right
+1ac0	192,50,254,68	End
+1ac0	2,54,68,68	Title	left
+1ac0	192,70,254,88	Melee
+1ac0	2,94,102,128	LOAD	blur=2
+1ac0	104,96,214,128	SAVE	blur=2
+# the heading is three layers centred on one point (x 517, y 46): glow (2,2) + two sharp copies, same size
+1d40	2,2,212,52	FORMAT	px=22 blur=3
+1d40	2,54,198,88	FORMAT	px=22
+1d40	2,90,192,118	FORMAT	px=22
+# game 2: 引き継ぎ heading (carry-over screen), sharp + two glow layers
+1d40	2,120,144,150	CARRY OVER	px=20
+1d40	2,152,148,186	CARRY OVER	px=20 blur=2
+1dc0	98,152,254,200	CARRY OVER	px=20 blur=4

@@ -186,3 +186,16 @@ the Comet Empire war: their names follow the PS1 *Saraba* project (Yamato PSX/Ga
 | サーグラス准将 | Commodore Sargrass | recap page only |
 | 黒色艦隊 | the Black Fleet | |
 | 聖総統スカルダート | Holy Leader Scaldart | |
+
+## Names new in game 3 (PS2 game 3, *Nijuu Ginga no Houkai*)
+Games 1 and 2's names above all carry over. The story continues game 2 inside the Dark Nebula Empire's home
+galaxy. Game 2 already settled the title and Sargrass (recap pages); the rest are added as they are met.
+
+| Japanese | English | Note |
+|---|---|---|
+| 二重銀河の崩壊 (game title) | Collapse of the Double Galaxy | as in game 2's after-clearing title; user to confirm |
+| 二重銀河 / 白色銀河 | the double galaxy / the White Galaxy | |
+| 聖総統 (speaker) | Holy Leader | game 2: 聖総統スカルダート = Holy Leader Scaldart |
+| サーダ | Sada | the Holy Leader's aide, called 『魔女』 "the Witch" |
+| サーグラス (准将) | Sargrass (Commodore Sargrass) | as game 2's recap page |
+| 帝星 | the imperial planet | |

@@ -47,8 +47,10 @@ TEST = os.environ.get("YM_BSUBTEST") == "1"
 # one main loop (game 1 had three copies), packet pointer -0x5368(gp) (game 1 -0x5A28), voice busy
 # -0x5258(gp) (-0x5928), message pool $21AD60 (game 1 $1FFBA0), letter cache $14C838/$14CAE0 ($148250/$1484F8),
 # upload list $1ACA40 ($191A00)
-HOOKS = {0x17A364: (0x0C05E880, "VOICE_HOOK"), 0x17A44C: (0x0C05E880, "VOICE_HOOK"),
-         0x1739D8: (0x8F82AC98, "TICK")}
+# game 3 (matched against game 2): voice start $17A300, calls at $17A464/$17A54C, main loop $173B00; data +0x100
+# (pool $21AE60, upload list $1ACB40); gp $654CF0 (+0x100), so gp offsets are unchanged; letter cache unchanged.
+HOOKS = {0x17A464: (0x0C05E8C0, "VOICE_HOOK"), 0x17A54C: (0x0C05E8C0, "VOICE_HOOK"),
+         0x173B00: (0x8F82AC98, "TICK")}
 
 
 def load():
@@ -191,7 +193,7 @@ vh_out:
     lq    a0, 0x50(sp)
     lq    a1, 0x60(sp)
     lq    a2, 0x70(sp)
-    j     0x17a200
+    j     0x17a300
     addiu sp, sp, 0x80
 
 SHOW:                            # a0 = compact message: shown in the help line (if there is one)
@@ -361,7 +363,7 @@ rs_done:
     addiu sp, sp, 0x20
 
 FIND_HELP:                       # -> v0 = the help line: the last shown (flags 3) message object at
-    li    t0, 0x21AD60           # x 0x2E0, y 0x1840 (slot 1 is the system help line; a battle's own
+    li    t0, 0x21AE60           # x 0x2E0, y 0x1840 (slot 1 is the system help line; a battle's own
     addiu t1, zero, 128          # comes later), or 0
     move  v0, zero
 fh_loop:
@@ -425,7 +427,7 @@ aq_done:
     lw    t0, -0x5368(gp)        # packet: call the game's 0x1aca40 list, as the game does after uploads
     lui   t1, 0x5000
     sw    t1, 0(t0)
-    li    t1, 0x1ACA40
+    li    t1, 0x1ACB40
     sw    t1, 4(t0)
     sw    zero, 8(t0)
     sw    zero, 12(t0)

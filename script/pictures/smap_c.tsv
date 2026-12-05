@@ -1,0 +1,7 @@
+# Star map, second half (dat/smap_c.dat, vrm/chizu03.vrm, GS 0x1FC0): 白色/暗黒 + 銀河 headings read "White
+# Galaxy" / "Dark Galaxy" piece by piece.
+1fc0	2,2,46,22	Galaxy	italic
+1fc0	48,2,90,22	Dark	italic
+1fc0	92,2,154,22	Melee	italic
+1fc0	156,2,196,22	White	italic
+1fc0	2,24,30,38	Earth

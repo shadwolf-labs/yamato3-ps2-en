@@ -45,7 +45,7 @@ def main(argv):
                 print("%s: letters the font lacks: %s" % (k, " ".join(bad)))
                 problems += 1
             name, f, m = where[k]
-            scene = re.match(r"dat/(a01_|b\d\d_|d0\d_|r00_)", name) is not None
+            scene = re.match(r"dat/(a01_|b\d\d_|c\d\d_|d0\d_|r00_)", name) is not None
             if build.is_name(m):
                 continue
             name_x = {}

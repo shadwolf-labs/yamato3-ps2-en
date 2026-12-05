@@ -1,7 +1,7 @@
 # Yamato PS2 (game 3) translation - project guide
 
 English fan translation of the Japanese PS2 game *Uchuu Senkan Yamato: Nijuu Ginga no Houkai* (Bandai/BEC 2005,
-SLPS-25164), third of the PS2 trilogy (adapts *Final Yamato*). Translation only, not a port: it stays a PS2
+SLPS-25164), third of the PS2 trilogy (an original story ending the Dark Nebula Empire arc of game 2: the double galaxy, the Holy Leader, Sada). Translation only, not a port: it stays a PS2
 game, released as an xdelta patch. Done exactly the way games 1 and 2 were (../Game 1, ../Game 2: read their
 CLAUDE.md, NOTES.md and docs/ for every rule and method; don't edit those folders). Game 2 is the closest model:
 its tools were copied here and its NOTES.md lists what changed from game 1.

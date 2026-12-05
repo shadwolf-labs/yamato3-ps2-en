@@ -1,0 +1,48 @@
+# Extras menu, second sheet set (vrm/omake300.vrm, same packets of dat/omake.dat@1671; see omake.tsv)
+1d40	174,2,250,22;198,2,222,22	Movies	italic left w=99 at=1d40:2,212
+1d40	144,24,254,60	Extras	italic blur=3
+1d40	2,62,68,88	Voices	italic
+1d40	70,62,136,88	Scenes	italic
+1d40	138,62,212,80	Movies
+1d40	214,62,252,80	Scenes
+1d40	214,110,252,128	Trailer	left
+1ac0	136,62,190,76	List	italic left
+1ac0	136,220,240,250	Extras	italic
+1ac0	212,120,248,138	Voices	left
+1ac0	196,42,234,60	Memories	left
+# scene titles
+1ac0	2,2,78,20	Title	left
+1ac0	80,2,230,20	Another Earth	left
+1ac0	2,22,154,40	Dezarium's Core	left
+1ac0	156,22,250,40	Outcome of the Duel	left
+1ac0	2,42,58,60	Finale	left
+1ac0	60,42,98,60	Sacrifice	left
+1ac0	136,42,172,60	Interlude	left
+1ac0	2,80,116,98	The Brown Dwarf Trap	left
+1ac0	118,80,152,98	(Pt 2)	left
+1ac0	154,80,248,98	Two in the Abyss	left
+1ac0	2,100,132,118	White Galaxy Boundary	left
+1ac0	134,100,192,118	Intruder	left
+1ac0	194,100,228,118	(Pt 1)	left
+1ac0	2,120,192,138	Raid on the Arms Plant	left
+1ac0	2,140,116,158	Raid on the Command Center	left
+1ac0	118,140,248,158	Another Earth	left
+1ac0	2,160,96,178	The Hidden Planet	left
+1ac0	98,160,230,178	Defusing the Nucleon Bomb	left
+1ac0	2,180,172,198	Dezarium Central City	left
+1ac0	174,180,210,198	The Duel	left
+1ac0	2,200,152,218	Alphon's End	left
+1ac0	154,200,248,218	Ending	left
+# voice cast (actor lines for 古代進/大山歳郎/ミーくん and 聖総統スカルダート sit on rows 22 and 42)
+1d40	2,90,192,108	Susumu Kodai / Toshiro Oyama / Mii-kun	right
+1d40	2,22,134,40	Banjo Ginga	left
+1d40	2,110,58,128	Yuki Mori	right
+1d40	60,110,192,128	Yoko Asagami	left
+1d40	2,130,96,148	Shiro Sanada	right
+1d40	98,130,210,148	Takeshi Aono	left
+1d40	2,150,76,168	Akira Yamamoto	right
+1d40	78,150,230,168	Kentaro Ito	left
+1d40	2,170,78,188	Sada	right
+1d40	80,170,210,188	Yumi Nakatani	left
+1d40	2,190,192,208	Holy Leader Scaldart	right
+1d40	2,42,132,60	Koichi Yamadera	left

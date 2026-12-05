@@ -20,7 +20,7 @@ ICONS = {"{L}{1}", "{R}{1}", "{1}", "▶", "－－", "－－－－－", "Ａ"}
 
 
 def group(name):
-    m = re.match(r"dat/([abdr]\d\d)_", name)
+    m = re.match(r"dat/([abcdr]\d\d)_", name)
     if m:
         return m.group(1)
     if name.startswith("dat/sp"):
@@ -47,7 +47,7 @@ def main(argv):
             if m["key"] in total:
                 continue
             total[m["key"]] = 1
-            if "%s:%s" % (name, m["off"]) in logrows or re.match(r"dat/[bd]\d\d_m", name) and m["key"].startswith(name[4:9] + "_m"):
+            if "%s:%s" % (name, m["off"]) in logrows or re.match(r"dat/[bcd]\d\d_m", name) and m["key"].startswith(name[4:9] + "_m"):
                 continue
             if m["ja"] in ICONS or re.fullmatch(r"([０-９]+( / )?)+|.", m["ja"]) or m["ja"].startswith("{i258}") or m["ja"].startswith("{i266}"):
                 continue        # the game's own icons, digit strings and lone glyphs: nothing to translate

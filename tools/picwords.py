@@ -254,6 +254,8 @@ def apply(a, only=None):
     from PIL import Image, ImageFilter
     groups = {}
     for screen, (sub, vr) in SCREENS.items():
+        if vr not in a.by_name or sub.split("@")[0] not in a.by_name:
+            continue        # not on this disc (game 3 holds no game 2 story chapters)
         groups.setdefault(vr, []).append((screen, sub))
     n = 0
     for vr, members in groups.items():
