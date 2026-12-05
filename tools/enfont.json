@@ -1,0 +1,382 @@
+{
+" ": {
+"glyph": null,
+"width": 5
+},
+"!": {
+"glyph": 870,
+"width": 7
+},
+"\"": {
+"glyph": 872,
+"width": 8
+},
+"#": {
+"glyph": 875,
+"width": 13
+},
+"$": {
+"glyph": 876,
+"width": 11
+},
+"%": {
+"glyph": 877,
+"width": 15
+},
+"&": {
+"glyph": 878,
+"width": 13
+},
+"'": {
+"glyph": 879,
+"width": 5
+},
+"(": {
+"glyph": 880,
+"width": 7
+},
+")": {
+"glyph": 881,
+"width": 7
+},
+"*": {
+"glyph": 1674,
+"width": 8
+},
+"+": {
+"glyph": 1675,
+"width": 13
+},
+",": {
+"glyph": 1677,
+"width": 6
+},
+"-": {
+"glyph": 1678,
+"width": 7
+},
+".": {
+"glyph": 1679,
+"width": 6
+},
+"/": {
+"glyph": 1680,
+"width": 6
+},
+"0": {
+"glyph": 1681,
+"width": 11
+},
+"1": {
+"glyph": 1682,
+"width": 11
+},
+"2": {
+"glyph": 1683,
+"width": 11
+},
+"3": {
+"glyph": 1684,
+"width": 11
+},
+"4": {
+"glyph": 1685,
+"width": 11
+},
+"5": {
+"glyph": 1688,
+"width": 11
+},
+"6": {
+"glyph": 1689,
+"width": 11
+},
+"7": {
+"glyph": 1690,
+"width": 11
+},
+"8": {
+"glyph": 1691,
+"width": 11
+},
+"9": {
+"glyph": 1692,
+"width": 11
+},
+":": {
+"glyph": 1693,
+"width": 7
+},
+";": {
+"glyph": 1694,
+"width": 7
+},
+"<": {
+"glyph": 1695,
+"width": 13
+},
+"=": {
+"glyph": 1698,
+"width": 13
+},
+">": {
+"glyph": 1699,
+"width": 13
+},
+"?": {
+"glyph": 1700,
+"width": 9
+},
+"@": {
+"glyph": 1701,
+"width": 15
+},
+"A": {
+"glyph": 1702,
+"width": 12
+},
+"B": {
+"glyph": 1703,
+"width": 12
+},
+"C": {
+"glyph": 1704,
+"width": 11
+},
+"D": {
+"glyph": 1705,
+"width": 13
+},
+"E": {
+"glyph": 1706,
+"width": 11
+},
+"F": {
+"glyph": 1708,
+"width": 11
+},
+"G": {
+"glyph": 1709,
+"width": 13
+},
+"H": {
+"glyph": 1710,
+"width": 13
+},
+"I": {
+"glyph": 1713,
+"width": 6
+},
+"J": {
+"glyph": 1714,
+"width": 7
+},
+"K": {
+"glyph": 1715,
+"width": 13
+},
+"L": {
+"glyph": 1716,
+"width": 10
+},
+"M": {
+"glyph": 1717,
+"width": 15
+},
+"N": {
+"glyph": 1718,
+"width": 13
+},
+"O": {
+"glyph": 1719,
+"width": 13
+},
+"P": {
+"glyph": 1721,
+"width": 11
+},
+"Q": {
+"glyph": 1722,
+"width": 13
+},
+"R": {
+"glyph": 1723,
+"width": 12
+},
+"S": {
+"glyph": 1724,
+"width": 11
+},
+"T": {
+"glyph": 1725,
+"width": 11
+},
+"U": {
+"glyph": 1726,
+"width": 12
+},
+"V": {
+"glyph": 1727,
+"width": 12
+},
+"W": {
+"glyph": 1728,
+"width": 17
+},
+"X": {
+"glyph": 1386,
+"width": 12
+},
+"Y": {
+"glyph": 1409,
+"width": 12
+},
+"Z": {
+"glyph": 1411,
+"width": 11
+},
+"[": {
+"glyph": 1418,
+"width": 7
+},
+"\\": {
+"glyph": 1425,
+"width": 6
+},
+"]": {
+"glyph": 1429,
+"width": 7
+},
+"^": {
+"glyph": 1432,
+"width": 13
+},
+"_": {
+"glyph": 1456,
+"width": 8
+},
+"`": {
+"glyph": 1460,
+"width": 8
+},
+"a": {
+"glyph": 1461,
+"width": 11
+},
+"b": {
+"glyph": 1463,
+"width": 11
+},
+"c": {
+"glyph": 1465,
+"width": 9
+},
+"d": {
+"glyph": 1469,
+"width": 11
+},
+"e": {
+"glyph": 1474,
+"width": 11
+},
+"f": {
+"glyph": 1476,
+"width": 7
+},
+"g": {
+"glyph": 1486,
+"width": 11
+},
+"h": {
+"glyph": 1487,
+"width": 11
+},
+"i": {
+"glyph": 1489,
+"width": 6
+},
+"j": {
+"glyph": 1502,
+"width": 6
+},
+"k": {
+"glyph": 1508,
+"width": 11
+},
+"l": {
+"glyph": 1509,
+"width": 6
+},
+"m": {
+"glyph": 1510,
+"width": 15
+},
+"n": {
+"glyph": 1511,
+"width": 11
+},
+"o": {
+"glyph": 1512,
+"width": 11
+},
+"p": {
+"glyph": 1513,
+"width": 11
+},
+"q": {
+"glyph": 1531,
+"width": 11
+},
+"r": {
+"glyph": 1539,
+"width": 8
+},
+"s": {
+"glyph": 1546,
+"width": 9
+},
+"t": {
+"glyph": 1548,
+"width": 8
+},
+"u": {
+"glyph": 1561,
+"width": 11
+},
+"v": {
+"glyph": 1570,
+"width": 10
+},
+"w": {
+"glyph": 1575,
+"width": 14
+},
+"x": {
+"glyph": 1576,
+"width": 10
+},
+"y": {
+"glyph": 1581,
+"width": 10
+},
+"z": {
+"glyph": 1586,
+"width": 9
+},
+"{": {
+"glyph": 1604,
+"width": 11
+},
+"|": {
+"glyph": 1614,
+"width": 6
+},
+"}": {
+"glyph": 1615,
+"width": 11
+},
+"~": {
+"glyph": 1635,
+"width": 13
+}
+}
