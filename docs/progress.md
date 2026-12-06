@@ -130,3 +130,5 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   "Wh-what is happening?" removed (not said); SCEN_R 3:30-3:33 only sound effects (no subtitle needed).
   All "# ?" marks cleared. test_j.iso rebuilt (--jump 363, build OK); new subtitles not yet seen on screen.
   work/listen/ (the old by-ear pack) is superseded by work/review/.
+- Cast readings Yumi Nakatani (Sada), Kosei Tomita (Sargrass), Shoichi Kitazono confirmed by the user (no change on disc).
+- **Next**: story reviews chapters 2-11 (Review 2 disc ready: test_j.iso, scene 363), then the release patch.

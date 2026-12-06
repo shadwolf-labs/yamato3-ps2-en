@@ -56,7 +56,7 @@ d[movie] = {"speed": speed, "first_frame": first, "stop": stop, "end": end, "jli
 d["_note"] += (" Endings SCEN_Q/SCEN_R: the same staff/cast roll (game 2's SCEN_K, with game 3's cast and a few"
                " staff changes; work/roll_gen.py), 1.760 px a frame, rows in work/frames/q_rollimg.npy;"
                " first_frame/stop 3 frames before the decoded movie's (PCSX2 shows the picture 3 frames ahead)."
-               " New readings (guesses): Yumi Nakatani (Sada), Kosei Tomita (Sargrass), Shoichi Kitazono.") \
+               " New readings (confirmed by the user 2026-12-06): Yumi Nakatani (Sada), Kosei Tomita (Sargrass), Shoichi Kitazono.") \
     if "SCEN_Q/SCEN_R" not in d["_note"] else ""
 json.dump(d, open("script/credits.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(movie, len(lines), "lines")
