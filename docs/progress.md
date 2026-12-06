@@ -56,3 +56,8 @@ method); battle voice tables; then the first review (two scenes) for the user.
   crawl. Done: script/credits.json SCEN_OPC (game 2's English blocks; game 3's crawl measured: 3.828 px a
   frame, 22 px later than game 2's in the stitched crawl, same staff, title "Collapse of the Double
   Galaxies"); moviesubs credit_items uses OPENING. Seen in PCSX2: captures/m6/sheet.png.
+- User asked for controller play: Pad1 now has SDL-0 bindings next to the keyboard ones, SDL input on, sound on
+  (backup without them: captures/pcsx2/inis/PCSX2.ini.keyboard_only). Before the next automated run: restore
+  that backup (muted, keyboard only) so a connected pad cannot interfere.
+- Review 1 (c01_00_h + opening credits): "All looked great!". test_j.iso now jumps to 363 (c01_01_s) for a
+  later review; the user paused reviews for now.
