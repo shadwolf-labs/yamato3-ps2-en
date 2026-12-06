@@ -248,6 +248,7 @@ PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width
 # Picture and movie steps: (module, what it reports). Game 2's, switched on for game 3 one by one as each is
 # checked against game 3's files (many screens are byte-identical to game 2's: NOTES.md "Shared with game 2").
 STEPS_GAME2 = [("title2", "title packets changed"), ("picwords", "picture words drawn"),
+               ("goglow", "game over glow drawn"),
                ("picwords:apply_shared", "button-sheet copies changed"),
                ("tutopages", "training pages drawn"),
                ("banners2", "mission banners drawn"),
@@ -257,8 +258,8 @@ STEPS_GAME2 = [("title2", "title packets changed"), ("picwords", "picture words 
                ("hmmpages", "ground-combat pages drawn"), ("prevdata", "carry-over screen drawn"),
                ("moviesubs", "movie subtitles")]
 STEPS = [s for s in STEPS_GAME2 if s[0] in      # checked on game 3's files 2026-12-05 (cards, hmmpages:
-         ("title2", "picwords", "picwords:apply_shared", "tutopages", "banners2", "engu", "recaps", "trpcaps",
-          "prevdata", "moviesubs")]                         # game 2 story pictures, not on this disc; moviesubs: to port)
+         ("title2", "picwords", "goglow", "picwords:apply_shared", "tutopages", "banners2", "engu", "recaps", "trpcaps",
+          "hmmpages", "prevdata", "moviesubs")]                         # game 2 story pictures, not on this disc; moviesubs: to port)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):

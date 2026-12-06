@@ -1,0 +1,6 @@
+# Ground-combat HUD sheet vrm/hmenyu00.vrm (also loaded by hmenu_tl and hm0-7). These three words are not cut
+# by any packet in the disc files: the program draws them itself, so they are not yet seen on screen.
+1bc0	163,19,255,37	OPTIONS	italic
+1bc0	77,191,134,209	Covering
+# triangle button + 次へ: the triangle stays, START below stays
+1cc0	216,0,256,18	NEXT

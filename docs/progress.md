@@ -81,3 +81,22 @@ method); battle voice tables; then the first review (two scenes) for the user.
   - All battle menus/help lines/comm reports seen were in English.
 - Next: watch chapters 2-11 in the emulator (review discs), dialogue-log rows, memory check, uncertain
   movie lines for the user's ear, then the release patch (repo name to confirm with the user).
+
+## 2026-12-06
+User: "attack 3-5. Also scan all graphics in the game looking for any additional japanese text". Read as: the
+remaining items I can do alone (memory check, uncertain movie lines, dialogue-log rows, release patch prepared
+locally) plus a full picture and movie scan (docs/DECISIONS.md 9-10).
+- **Picture scan, whole game**: the first sweep (work/sweep3) had missed 273 game-3-only files (13 changed
+  uen/ pictures and ~260 scene .pac). Swept now (work/sweep3b). Every picture file game 2's tools translate
+  was checked against game 3's build output: 6 came out unchanged. Found and fixed:
+  - "To be continued" (tuzuku00), ATTACK/DEFENSE (doiefe): entries named game 2 scenes -> game 3 entries.
+  - Game Over glow line, ground-combat Game Over line, ground-combat HUD (OPTIONS/Covering/NEXT): game 2
+    fixed these after game 3's tools were copied -> ported (goglow.py, hgameove.tsv, hmenu_go.tsv).
+  - Two new ground-combat floor maps (hmm06_0 EDF Headquarters, hmm04_1 weapons factory): English drawn
+    (preview work/hmm3_prev_maps.png).
+  - Left as decided in game 2: sound-effect lettering, the logo, area cards already bilingual; 空 in a face
+    animation sheet (c01_03_h.pac) looks like an empty-cell marker (guess).
+  - Seen in PCSX2: not yet. The map scenes (jump 375, 500) show black when jumped to (as in game 2) and the
+    chapter-3 end (402) loops before "To be continued" shows: to watch in a normal playthrough.
+- **Movie scan**: a frame every 3 s of all 8 movies (work/msheets): no burned-in Japanese besides the opening
+  and ending credits (covered) and the logo.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ground-combat help pages (game 2 only): uen/hmm00_0-5.vrm (the controls, shown in dat/b01_27-31_b) and
+Ground-combat help pages (game 2; game 3 has only floor maps, see MAPS): uen/hmm00_0-5.vrm (the controls, shown in dat/b01_27-31_b) and
 uen/hmm02_1.vrm (the "Caution" page of the escape from Alphon's mansion, dat/b07_62_b).
 Each page is two packed 4-bit sheets 256 x 256 drawn side by side (texels 1-255 at screen x 62-316 and
 316-570, y 95-349): a 508 x 254 canvas. Two kinds of sheet (colours measured in PCSX2, captures/m8/hmm1-2):
@@ -96,13 +96,37 @@ MAPS = [
             ("Metropolis Ward 42, B-13", 214, 28, 488, 39, "centre")])]),
     ("uen/hmm03_0.vrm", [
         ((190, 122, 250, 145), {1, 13, 14}, [1, 13, 14], [("You are here", 186, 125, 252, 140, "left")])]),
+    # game 3: EDF headquarters (B1 / 4F) and the enemy weapons factory (old EDF crater mining base); colours
+    # measured against plain grid (2026-12-06); names as the story's English ("EDF Headquarters", "south wing")
+    ("uen/hmm06_0.vrm", [
+        ((28, 29, 80, 44), {8, 9, 10, 11, 12, 13}, [9, 10, 13, 11], [("You are here", 26, 30, 100, 43, "left")]),
+        ((122, 8, 272, 30), {3, 4, 5, 6, 7}, [6, 7], [("EDF Headquarters", 122, 9, 272, 27, "centre")], (0, 10))]),
+    ("uen/hmm04_1.vrm", [
+        ((170, 10, 486, 36), {4, 5, 6, 7, 8, 9, 10, 11}, [8, 9, 10], [
+            ("Enemy Weapons Factory", 172, 8, 484, 21, "centre"),
+            ("(formerly the EDF Crater Resource Mining Base)", 172, 21, 484, 34, "centre")], (0, 10)),
+        ((64, 215, 174, 242), {4, 5, 6, 7, 8, 9, 10, 11}, [8, 9, 10], [
+            ("North Wing", 50, 216, 190, 229, "centre"), ("(Weapons Factory)", 50, 229, 190, 242, "centre")],
+         (244, 254)),
+        ((312, 215, 478, 242), {4, 5, 6, 7, 8, 9, 10, 11}, [8, 9, 10], [
+            ("South Wing", 300, 216, 490, 229, "centre"), ("(Energy Plant)", 300, 229, 490, 242, "centre")],
+         (244, 254))]),
 ]
 
 
-def clean_area(can, box, text):
-    """Japanese pixels in BOX -> the commonest other value of their column at the same grid phase nearby."""
+def clean_area(can, box, text, rows=None):
+    """Japanese pixels in BOX -> the commonest other value of their column at the same grid phase nearby
+    ROWS = (lo, hi), game 3: a strip of plain grid outside the box; every pixel of the box whose value is in
+    TEXT gets the strip's value in its column at the same grid phase (the grid repeats every 10 rows)."""
     x0, y0, x1, y1 = box
     out = can.copy()
+    if rows:
+        strip = {r % 10: r for r in range(*rows)}
+        assert len(strip) == 10, "the strip must cover 10 rows"
+        for y in range(y0, y1):
+            m = np.isin(can[y, x0:x1], list(text))
+            out[y, x0:x1][m] = can[strip[y % 10], x0:x1][m]
+        return out
     lo, hi = max(0, y0 - 30), min(can.shape[0], y1 + 30)
     for x in range(x0, x1):
         col = can[:, x]
@@ -119,6 +143,8 @@ def clean_area(can, box, text):
 def draw_maps(a):
     shots = []
     for name, labels in MAPS:
+        if name not in a.by_name:
+            continue                     # game 2's maps are not on game 3's disc and the reverse
         d = bytearray(a.read(name))
         tex, pals = vrm.parse(bytes(d))
         lum = [0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] for c in vrm.colours(bytes(d), pals[0]["off"], 16)]
@@ -126,8 +152,8 @@ def draw_maps(a):
         ks = sorted(sh)[:2]
         L, R = sh[ks[0]][1], sh[ks[1]][1]
         can = np.hstack([L, R])
-        for box, text, ink, lines in labels:
-            can = clean_area(can, box, text)
+        for box, text, ink, lines, *rows in labels:
+            can = clean_area(can, box, text, *rows)
             lv = np.array([lum[i] for i in ink], np.float32)
             for t, x0, y0, x1, y1, align in lines:
                 cov = picwords.render(t, x1 - x0, y1 - y0, align=align)
@@ -137,7 +163,8 @@ def draw_maps(a):
                 area[on] = np.array(ink, np.uint8)[np.abs(want[:, None] - lv[None, :]).argmin(axis=1)]
         L[:, :], R[:, :] = can[:, :256], can[:, 256:]
         L[:, 255], R[:, 0] = R[:, 1], L[:, 254]             # filtering reads one texel past each piece
-        for tbp, (t, img) in sh.items():
+        for tbp in ks:          # only the map's two sheets (game 3's maps also hold an 8-bit picture)
+            t, img = sh[tbp]
             d[t["off"]:t["off"] + t["w"] * t["h"] * 4] = picwords.sheet_bytes(t, img)
         a.replace(name, bytes(d))
         pal = np.array([c[:3] for c in vrm.colours(bytes(d), pals[0]["off"], 16)], np.uint8)
@@ -228,6 +255,8 @@ def apply(a, preview=None):
     shots = []
     files = {}
     for name, pair, kind, heading, htop, btop, body in PAGES:
+        if name not in a.by_name:
+            continue                     # game 2's help pages: not on game 3's disc
         if name not in files:
             d = bytearray(a.read(name))
             files[name] = (d, picwords.sheets(bytes(d)))
@@ -251,9 +280,11 @@ def apply(a, preview=None):
         a.replace(name, bytes(d))
     maps = draw_maps(a)
     if preview:
-        Image.fromarray(np.vstack(shots) * 17).save(preview)
-        Image.fromarray(np.vstack(maps)).resize((1024, 1024), Image.NEAREST).save(preview[:-4] + "_maps.png")
-    return len(PAGES) + len(MAPS)
+        if shots:
+            Image.fromarray(np.vstack(shots) * 17).save(preview)
+        m = np.vstack(maps)
+        Image.fromarray(m).resize((m.shape[1] * 2, m.shape[0] * 2), Image.NEAREST).save(preview[:-4] + "_maps.png")
+    return len(shots) + len(maps)
 
 
 def main(argv):

@@ -22,3 +22,15 @@ here. Each says how to reverse it.
    reading only; doubtful lines marked "# ?" in tools/movies_src.py for the user's review. The theme song
    movie (SCEN_OPC) is not subtitled (songs aren't). Reverse: edit tools/movies_src.py.
 8. **"Yamato, launch! Course for Earth!"** for ヤマト、地球に向けて発進 (game 2 style "launch").
+9. **Game 2's last picture fixes ported** (2026-12-06, unattended): game 3's tools were copied before game 2
+   added the Game Over glow line (tools/goglow.py), the ground-combat Game Over line (picwords hgameove) and
+   the ground-combat HUD words OPTIONS / Covering / NEXT (hmenu_go); all three now in game 3's build.
+   "To be continued..." (uen/tuzuku00.vrm) and the ATTACK/DEFENSE labels (uen/doiefe.vrm) were skipped because
+   their entries named game 2 scenes: picwords now has game 3 entries (tuzuku3, doiefe3) using the same specs.
+   Reverse: remove those entries / the goglow step in tools/build.py.
+10. **Game 3's two ground-combat floor maps in English** (tools/hmmpages.py MAPS): uen/hmm06_0 "EDF
+   Headquarters" + "You are here"; uen/hmm04_1 "Enemy Weapons Factory / (formerly the EDF Crater Resource
+   Mining Base)", "North Wing (Weapons Factory)", "South Wing (Energy Plant)" (story wording: "EDF
+   Headquarters", "the weapons factory", "the south wing"). Kept as in game 2: drawn sound effects (doiefe0h),
+   area cards that already carry the game's own English line (area_a07 "Orion 'Betelgeuse' area"), the 宇宙戦艦
+   ヤマト logo. Reverse: delete the two MAPS entries and "hmmpages" from STEPS.

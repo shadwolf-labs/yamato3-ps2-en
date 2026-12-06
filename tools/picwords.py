@@ -53,10 +53,13 @@ SCREENS = {     # game 2 (the program's own stale table names other copies of ml
     "smap_b": ("dat/smap_b.dat", "vrm/chizu02.vrm"),
     "smap_c": ("dat/smap_c.dat", "vrm/chizu03.vrm"),
     "mstart": ("dat/mstart.dat", "vrm/memori01.vrm"),
+    "hgameove": ("dat/hgameove.dat", "vrm/hefego.vrm"),      # ground-combat Game Over (same sheet)
     "hmenu_go": ("dat/hmenu_go.dat", "vrm/hmenyu00.vrm"),
     "eboxa": ("dat/spa01.dat", "vrm/eboxa.vrm"),
     "tuzuku": ("dat/b06_19_s.dat", "uen/tuzuku00.vrm"),       # also b09_18_s, b11_25_s (same packets)
+    "tuzuku3": ("dat/c03_16_s.dat", "uen/tuzuku00.vrm"),      # game 3 (end of chapter 3); spec tuzuku.tsv
     "doiefe": ("dat/b00_01_s.dat", "uen/doiefe.vrm"),
+    "doiefe3": ("dat/c01_01_s.dat", "uen/doiefe.vrm"),         # game 3; spec doiefe.tsv
 }
 # the battle screen word sheet: loaded by every battle file, dat/default.dat and dat/prevdata.dat (all their
 # packets are patched)
@@ -259,7 +262,8 @@ def apply(a, only=None):
         groups.setdefault(vr, []).append((screen, sub))
     n = 0
     for vr, members in groups.items():
-        specs = load_specs(members[0][0])
+        specs = load_specs(next(k for k, v in SCREENS.items() if v[1] == vr))   # spec named after the first
+        # screen listed for the picture, present or not (game 3 entries reuse game 2's spec files)
         if not specs or (only and not any(m[0] in only for m in members)):
             continue
         places = copies(a, vr)
