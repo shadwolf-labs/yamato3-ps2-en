@@ -1,0 +1,1432 @@
+{
+ "_note": "Movie subtitles, game 3 (tools/moviesubs.py): [start s, end s, English]. Made from machine transcripts (work/audio/v3); see tools/movies_src.py for the uncertain lines. SCEN_OPC is the theme song: not subtitled (game 1 rule).",
+ "SCEN_L": [
+  [
+   9.88,
+   11.9,
+   "The vast universe, stretching out to infinity."
+  ],
+  [
+   12.92,
+   18.12,
+   "Among the glitter of its countless stars, all manner of life goes on."
+  ],
+  [
+   19.4,
+   24.36,
+   "And at times, the breath of that life gives birth to peace in the universe."
+  ],
+  [
+   32.36,
+   37.04,
+   "The great fleet of the Dark Nebula Empire suddenly descended upon the Earth."
+  ],
+  [
+   37.56,
+   41.74,
+   "Under its fierce assault, the Earth Defense Force crumbled all too easily."
+  ],
+  [
+   47.44,
+   54.74,
+   "To save the Earth, occupied in a single night, all mankind held hostage by the heavy nucleon bomb,"
+  ],
+  [
+   55.52,
+   59.08,
+   "the Yamato set out once more into the depths of space."
+  ],
+  [
+   62.3,
+   65.76,
+   "But the Earth had not died."
+  ],
+  [
+   66.98,
+   72.94,
+   "Many rose up as partisans and fought on to keep hope alive for tomorrow,"
+  ],
+  [
+   73.72,
+   77.68,
+   "each gazing up at the empty sky into which the Yamato had flown."
+  ],
+  [
+   86.24,
+   96.12,
+   "And now, some 400,000 light-years from Earth, the Yamato was advancing into the White Galaxy hidden behind the dark nebula,"
+  ],
+  [
+   97.6,
+   101.24,
+   "to find the home planet of its enemy, the Dark Nebula Empire."
+  ]
+ ],
+ "SCEN_M": [
+  [
+   0.9,
+   4.74,
+   "Entering the spherical gas cloud. A star reading!"
+  ],
+  [
+   5.52,
+   9.62,
+   "So it is a G-type star, the same as our Sun."
+  ],
+  [
+   10.5,
+   13.18,
+   "They sure hid themselves well, though."
+  ],
+  [
+   14.02,
+   15.92,
+   "Breaking through the gas shell!"
+  ],
+  [
+   21.62,
+   25.0,
+   "One planet confirmed. It looks like the enemy's home planet."
+  ],
+  [
+   25.28,
+   26.4,
+   "So, at last..."
+  ],
+  [
+   27.64,
+   29.04,
+   "All right, magnify it on screen!"
+  ],
+  [
+   33.1,
+   35.66,
+   "This... It can't be... It's the Earth!"
+  ],
+  [
+   37.7,
+   39.24,
+   "It can't be... the Earth!?"
+  ]
+ ],
+ "SCEN_N": [
+  [
+   4.06,
+   5.14,
+   "Bow Wave-Motion Gun!"
+  ],
+  [
+   5.28,
+   6.48,
+   "Infinite Beta Cannon!"
+  ],
+  [
+   6.72,
+   7.72,
+   "Fire!"
+  ],
+  [
+   14.64,
+   15.74,
+   "It's off course!"
+  ],
+  [
+   16.12,
+   17.38,
+   "Emergency evasion!"
+  ],
+  [
+   17.6,
+   18.41,
+   "Above us!"
+  ],
+  [
+   18.46,
+   19.46,
+   "Emergency evasion!"
+  ],
+  [
+   31.2,
+   32.17,
+   "Did we get it?"
+  ],
+  [
+   32.22,
+   33.44,
+   "Look, Kodai."
+  ],
+  [
+   35.66,
+   36.66,
+   "The enemy's home planet?"
+  ],
+  [
+   37.92,
+   39.6,
+   "Sasha is on that planet!"
+  ],
+  [
+   39.96,
+   44.78,
+   "Who'd have thought it would come to this! The wave-motion fusion reaction is this powerful!?"
+  ]
+ ],
+ "SCEN_O": [
+  [
+   1.2,
+   3.28,
+   "The Yamato is heading this way."
+  ],
+  [
+   3.76,
+   8.38,
+   "Destroy the Yamato! Don't let it near! It must not leave here alive!"
+  ],
+  [
+   15.82,
+   17.54,
+   "So that's the entrance at the south pole."
+  ],
+  [
+   18.12,
+   19.46,
+   "Shima! Go in!"
+  ],
+  [
+   19.98,
+   23.31,
+   "But the gate is closed. If we go on like this..."
+  ],
+  [
+   23.36,
+   25.04,
+   "Trust her. Trust Sasha."
+  ],
+  [
+   25.74,
+   26.74,
+   "All right."
+  ],
+  [
+   30.66,
+   33.46,
+   "Going in!"
+  ]
+ ],
+ "SCEN_P": [
+  [
+   10.46,
+   13.45,
+   "Can you shoot me?"
+  ],
+  [
+   13.5,
+   19.38,
+   "I said that if you could defeat me, I would tell you the heavy nucleon bomb's secret."
+  ],
+  [
+   19.46,
+   21.4,
+   "Shoot him! Yuki, shoot!"
+  ],
+  [
+   21.92,
+   28.56,
+   "You can't shoot. But I can't let you go. I will shoot."
+  ],
+  [
+   49.88,
+   50.9,
+   "Lieutenant Alphon!"
+  ],
+  [
+   57.0,
+   59.52,
+   "Are you... are all of you robots?"
+  ],
+  [
+   61.54,
+   66.45,
+   "No. Look at my face. You can see the blood, can't you?"
+  ],
+  [
+   66.5,
+   72.45,
+   "I'm a cyborg. Only my head is real flesh; the rest of my body is artificial."
+  ],
+  [
+   72.5,
+   78.45,
+   "But I can feel. If I'm shot, it hurts, and my body stops working properly."
+  ],
+  [
+   78.5,
+   82.62,
+   "A desperate struggle to be even a little closer to a living being."
+  ],
+  [
+   83.02,
+   85.36,
+   "Why do you have a body like that?"
+  ],
+  [
+   85.92,
+   89.68,
+   "Our planet's machine civilization advanced too far,"
+  ],
+  [
+   90.0,
+   94.95,
+   "until people needed only their brains, and machines could do everything else."
+  ],
+  [
+   95.0,
+   98.45,
+   "But our bodies degenerated."
+  ],
+  [
+   98.5,
+   107.26,
+   "We may be a higher life form than Earthmen, but our vitality as a species has withered away."
+  ],
+  [
+   108.22,
+   112.95,
+   "Now we depend on machines even to create life."
+  ],
+  [
+   113.0,
+   119.23,
+   "No child to carry on the next generation is ever born from a mother's body."
+  ],
+  [
+   119.28,
+   121.76,
+   "And that's why you came to Earth?"
+  ],
+  [
+   122.46,
+   128.95,
+   "Yes. We roamed the universe, fighting war after war, to find life forms that suited us."
+  ],
+  [
+   129.0,
+   136.62,
+   "But every life form on the planets we occupied proved incompatible with us."
+  ],
+  [
+   137.54,
+   142.45,
+   "And then we found Earth. Earth is still full of young life."
+  ],
+  [
+   142.5,
+   149.12,
+   "We came to Earth because we wanted the healthy bodies of its people."
+  ],
+  [
+   149.56,
+   156.34,
+   "Bodies that can give birth to life, legs that can stand firmly on the ground."
+  ],
+  [
+   157.32,
+   162.25,
+   "However much a cyborg body can feel, it is still only artificial."
+  ],
+  [
+   162.3,
+   167.7,
+   "If we couldn't have real bodies, then with the heavy nucleon bomb..."
+  ],
+  [
+   168.7,
+   171.95,
+   "Yuki, I loved and respected you."
+  ],
+  [
+   172.0,
+   179.05,
+   "A woman who can give birth to life, and who, whatever happens, loves only one man."
+  ],
+  [
+   179.1,
+   186.95,
+   "I envied you, who could go on thinking only of your man, and this Kodai whom you love."
+  ],
+  [
+   187.0,
+   190.52,
+   "That's why I wanted you."
+  ],
+  [
+   191.44,
+   193.95,
+   "What a shallow man I am."
+  ],
+  [
+   194.0,
+   200.2,
+   "Even if I made you mine, it would never give me what I truly wanted."
+  ],
+  [
+   201.8,
+   206.44,
+   "This is the second time I've met you two. You both have good eyes."
+  ],
+  [
+   207.36,
+   209.03,
+   "Earth's people are wonderful."
+  ],
+  [
+   209.08,
+   213.95,
+   "You never yield to anything, and you fight believing in freedom."
+  ],
+  [
+   214.0,
+   221.72,
+   "When I first met you at the prison camp, I sensed it: you would be the ones to kill me."
+  ],
+  [
+   221.86,
+   224.02,
+   "Lieutenant Alphon!"
+  ],
+  [
+   225.88,
+   230.95,
+   "I haven't forgotten my promise. I'll tell you the heavy nucleon bomb's secret."
+  ],
+  [
+   231.0,
+   239.01,
+   "Dismantling only its detonator is not enough. Nor is destroying the control device on the home planet:"
+  ],
+  [
+   239.06,
+   242.95,
+   "the detonator would then go off by itself."
+  ],
+  [
+   243.0,
+   251.46,
+   "First dismantle the detonator here, then destroy the control device on the home planet: it has a double structure."
+  ],
+  [
+   252.24,
+   254.95,
+   "Here are the plans to dismantle it."
+  ],
+  [
+   255.0,
+   258.88,
+   "I would have liked to meet this Kodai, just once."
+  ],
+  [
+   260.88,
+   262.3,
+   "Lieutenant Alphon..."
+  ],
+  [
+   262.84,
+   268.13,
+   "Yuki... I... you..."
+  ],
+  [
+   268.18,
+   271.08,
+   "Lieutenant Alphon..."
+  ],
+  [
+   273.48,
+   275.4,
+   "You..."
+  ]
+ ],
+ "SCEN_Q": [
+  [
+   0.0,
+   1.76,
+   "Susumu!"
+  ],
+  [
+   1.84,
+   4.64,
+   "Hey, Mamoru! Don't move!"
+  ],
+  [
+   4.78,
+   7.72,
+   "Susumu! Now's our chance! Fire the Wave-Motion Gun!"
+  ],
+  [
+   8.6,
+   10.78,
+   "But Sasha is still..."
+  ],
+  [
+   11.18,
+   13.24,
+   "Don't say it! Fire! Just fire!"
+  ],
+  [
+   13.5,
+   14.5,
+   "Damn it!"
+  ],
+  [
+   15.04,
+   16.94,
+   "Prepare to fire the Wave-Motion Gun!"
+  ],
+  [
+   17.1,
+   20.81,
+   "Target: the center of the artificial city. Firing in 10 seconds!"
+  ],
+  [
+   20.86,
+   33.52,
+   "9... 8... 7... 6... 5... 4... 3... 2... 1..."
+  ],
+  [
+   35.6,
+   39.86,
+   "No! I... I can't fire!"
+  ],
+  [
+   41.0,
+   42.0,
+   "Uncle!"
+  ],
+  [
+   43.08,
+   47.5,
+   "What are you doing? Earth's heavy nucleon bomb will start up any moment!"
+  ],
+  [
+   47.78,
+   50.84,
+   "If you don't fire with me here, there's no way out of this crisis!"
+  ],
+  [
+   51.28,
+   52.28,
+   "Hurry!"
+  ],
+  [
+   53.5,
+   54.5,
+   "Sasha!"
+  ],
+  [
+   56.08,
+   59.02,
+   "I'm all right. The enemy hasn't broken in yet."
+  ],
+  [
+   59.5,
+   63.86,
+   "They've only shot through part of the door. But they'll break it down any moment!"
+  ],
+  [
+   64.12,
+   65.12,
+   "Hurry!"
+  ],
+  [
+   65.76,
+   66.76,
+   "Sasha!"
+  ],
+  [
+   69.94,
+   71.82,
+   "Move! I'll fire!"
+  ],
+  [
+   72.22,
+   77.2,
+   "Kodai, they may not be related by blood, but Sasha is Mio Sanada!"
+  ],
+  [
+   77.86,
+   80.81,
+   "He raised her, even if only for a short time."
+  ],
+  [
+   80.86,
+   83.3,
+   "It's... it's hard for me too!"
+  ],
+  [
+   84.18,
+   86.08,
+   "Please understand, Mr. Sanada."
+  ],
+  [
+   88.02,
+   89.74,
+   "Mamoru, you..."
+  ],
+  [
+   92.12,
+   93.76,
+   "Move, Susumu."
+  ],
+  [
+   94.34,
+   95.17,
+   "Brother..."
+  ],
+  [
+   95.22,
+   96.22,
+   "Move!"
+  ],
+  [
+   99.6,
+   100.6,
+   "Sasha!"
+  ],
+  [
+   102.46,
+   103.46,
+   "Sasha!"
+  ],
+  [
+   111.54,
+   116.0,
+   "Sasha!"
+  ],
+  [
+   117.68,
+   118.68,
+   "Sasha!"
+  ],
+  [
+   123.96,
+   126.48,
+   "Energy from the chain explosions! It'll catch us!"
+  ],
+  [
+   126.64,
+   127.64,
+   "Prepare to warp!"
+  ],
+  [
+   127.88,
+   128.88,
+   "Warp preparation!"
+  ],
+  [
+   129.1,
+   134.48,
+   "Aihara! Signal the fleet outside! Have them retreat by warp! Hurry!"
+  ],
+  [
+   134.76,
+   135.61,
+   "Roger!"
+  ],
+  [
+   135.66,
+   139.35,
+   "Wave-Motion Engine, full power! Warp in 5 seconds!"
+  ],
+  [
+   139.4,
+   143.03,
+   "4... 3... 2... 1..."
+  ],
+  [
+   143.08,
+   144.28,
+   "Warp!"
+  ],
+  [
+   165.12,
+   168.12,
+   "The double galaxy is collapsing."
+  ],
+  [
+   168.5,
+   170.58,
+   "And all we did was destroy the enemy's home planet."
+  ],
+  [
+   170.66,
+   174.22,
+   "To think the Wave-Motion Gun could cause something like this."
+  ],
+  [
+   178.18,
+   179.4,
+   "Hey! Mamoru!"
+  ],
+  [
+   180.16,
+   181.16,
+   "Brother!"
+  ],
+  [
+   181.22,
+   182.22,
+   "Kodai..."
+  ],
+  [
+   187.66,
+   191.2,
+   "A captain doesn't show his tears in front of his crew..."
+  ],
+  [
+   191.9,
+   192.9,
+   "...is that it?"
+  ],
+  [
+   216.06,
+   220.92,
+   "Say, I wonder where my brother and Tochiro are by now?"
+  ],
+  [
+   222.2,
+   226.45,
+   "No need to worry, Kodai. I'm sure they'll get there safely."
+  ],
+  [
+   226.5,
+   228.54,
+   "Brother..."
+  ],
+  [
+   230.28,
+   232.92,
+   "Brother, are you really going back to Iscandar?"
+  ],
+  [
+   234.3,
+   240.02,
+   "Starsha is the queen of Iscandar. And Sasha was her heir."
+  ],
+  [
+   241.48,
+   246.82,
+   "Now that we've lost Sasha, I must go back to Iscandar."
+  ],
+  [
+   246.88,
+   248.1,
+   "I'm coming too, Kodai."
+  ],
+  [
+   248.2,
+   249.34,
+   "Oyama, you..."
+  ],
+  [
+   249.44,
+   254.81,
+   "Oh, I'm just tagging along. Sorry to get between you and Starsha,"
+  ],
+  [
+   254.86,
+   260.12,
+   "but I thought I might somehow restore ruined Iscandar to the way it was."
+  ],
+  [
+   260.62,
+   265.28,
+   "Even I may not manage a whole planet, but well, I'll give it a try."
+  ],
+  [
+   265.74,
+   267.56,
+   "Thank you, Oyama."
+  ],
+  [
+   268.32,
+   274.26,
+   "Don't get sappy on me. I'm doing this because I want to. Well, shall we go, Kodai?"
+  ],
+  [
+   274.62,
+   276.78,
+   "Pity we don't have the Yukikaze, though."
+  ],
+  [
+   277.1,
+   280.96,
+   "Yes. Well then, Susumu. Take care."
+  ],
+  [
+   282.12,
+   283.12,
+   "You too, brother."
+  ],
+  [
+   286.94,
+   287.94,
+   "Let's go."
+  ],
+  [
+   293.78,
+   298.04,
+   "When will mankind ever find happiness without shedding blood?"
+  ],
+  [
+   298.74,
+   304.6,
+   "We couldn't save even one life, Sasha's. All we have left are hands covered in blood."
+  ],
+  [
+   305.8,
+   308.95,
+   "No one in this world could blame us."
+  ],
+  [
+   309.0,
+   313.94,
+   "We know our sins now. We feel how terrible it is to shed blood."
+  ],
+  [
+   314.38,
+   318.45,
+   "If those feelings build up little by little,"
+  ],
+  [
+   318.5,
+   322.76,
+   "then even if not now, someday we will surely create a mankind that cherishes life."
+  ],
+  [
+   323.64,
+   327.95,
+   "Acting Captain, I still think the Earth is the most beautiful planet in this universe."
+  ],
+  [
+   328.0,
+   332.95,
+   "No, I don't mean that the Earth matters more than anything."
+  ],
+  [
+   333.0,
+   336.95,
+   "It's because we can believe in something with all our hearts."
+  ],
+  [
+   337.0,
+   342.95,
+   "It may be impossible now, but the day will surely come when all the universe lives in peace,"
+  ],
+  [
+   343.0,
+   347.16,
+   "as long as we believe in it."
+  ],
+  [
+   347.56,
+   351.14,
+   "Kodai, everyone, there's something I want you to hear."
+  ],
+  [
+   354.1,
+   358.78,
+   "Thank you, everyone. Please take care of the future."
+  ],
+  [
+   360.86,
+   362.88,
+   "Sasha..."
+  ],
+  [
+   364.82,
+   366.36,
+   "Kodai, let's go."
+  ],
+  [
+   366.92,
+   370.38,
+   "What we should be looking at isn't the yesterday that's gone."
+  ],
+  [
+   370.84,
+   373.1,
+   "It's the tomorrow that's coming."
+  ],
+  [
+   373.9,
+   376.64,
+   "Come on, let's go back to Earth, Kodai."
+  ],
+  [
+   377.18,
+   378.72,
+   "Yuki is waiting."
+  ],
+  [
+   381.06,
+   382.06,
+   "Right."
+  ],
+  [
+   382.96,
+   385.78,
+   "Yamato, launch! Course for Earth!"
+  ]
+ ],
+ "SCEN_R": [
+  [
+   0.92,
+   2.92,
+   "Captain, a message from Sasha."
+  ],
+  [
+   3.36,
+   7.52,
+   "Everyone, now's your chance! Fire the Wave-Motion Gun!"
+  ],
+  [
+   7.74,
+   9.98,
+   "But Sasha, then you'll..."
+  ],
+  [
+   10.44,
+   15.34,
+   "Don't say it. Earth's heavy nucleon bomb will start up any moment!"
+  ],
+  [
+   15.98,
+   19.86,
+   "If you don't fire with me here, there's no way out of this crisis! Hurry!"
+  ],
+  [
+   20.32,
+   22.2,
+   "No! Come back!"
+  ],
+  [
+   23.22,
+   28.15,
+   "But if I leave here, they'll repair the circuits right away!"
+  ],
+  [
+   28.2,
+   33.24,
+   "Sasha, that's an order from your captain. Get out of there now!"
+  ],
+  [
+   33.88,
+   37.4,
+   "Don't die. We'll go home to Iscandar together, alive!"
+  ],
+  [
+   44.78,
+   48.6,
+   "Your Holiness, we have retaken the control room."
+  ],
+  [
+   50.32,
+   55.6,
+   "Hurry the repairs. And I trust you have disposed of the girl."
+  ],
+  [
+   56.3,
+   58.12,
+   "Well... she is nowhere to be found."
+  ],
+  [
+   58.58,
+   61.06,
+   "She may have escaped before we stormed in."
+  ],
+  [
+   61.66,
+   62.66,
+   "Fool!"
+  ],
+  [
+   64.9,
+   67.3,
+   "Chief Engineer, what are you...?"
+  ],
+  [
+   67.44,
+   73.22,
+   "A computer virus. We'll use a virus to bring that whole city to a standstill."
+  ],
+  [
+   73.78,
+   79.56,
+   "A computer virus? But will something so old-fashioned work?"
+  ],
+  [
+   80.26,
+   83.1,
+   "The enemy has tremendous scientific power."
+  ],
+  [
+   83.42,
+   87.18,
+   "It's because their science is so advanced that it might work."
+  ],
+  [
+   88.2,
+   92.54,
+   "According to information from Earth, they are semi-mechanical life forms."
+  ],
+  [
+   92.86,
+   96.95,
+   "Just as the smallpox virus was wiped out on Earth,"
+  ],
+  [
+   97.0,
+   103.7,
+   "computer viruses that harm machines have very likely died out in their civilization."
+  ],
+  [
+   104.22,
+   108.02,
+   "But how do we inject a virus from here?"
+  ],
+  [
+   108.78,
+   112.94,
+   "The syringe is already stuck in. An extra-large one."
+  ],
+  [
+   113.26,
+   114.26,
+   "The Yukikaze?"
+  ],
+  [
+   114.62,
+   118.95,
+   "It's still packed with the work machines I used on Titan."
+  ],
+  [
+   119.0,
+   124.24,
+   "If we run cables from where it rammed in to the enemy's central circuits..."
+  ],
+  [
+   124.82,
+   128.18,
+   "Right. If we get into the defense system like this..."
+  ],
+  [
+   135.98,
+   138.4,
+   "Wh-what is happening?"
+  ],
+  [
+   146.64,
+   149.04,
+   "The enemy has started cutting off the crazed circuits!"
+  ],
+  [
+   149.34,
+   153.44,
+   "The barrier outside the city: repairs resumed. One minute until it's restored!"
+  ],
+  [
+   154.24,
+   155.7,
+   "Where is Sasha now?"
+  ],
+  [
+   157.92,
+   162.02,
+   "No good. The virus has cut us off from everything inside the city."
+  ],
+  [
+   162.44,
+   165.7,
+   "Susumu. Get the Wave-Motion Gun ready to fire."
+  ],
+  [
+   166.14,
+   167.91,
+   "But Sasha is still..."
+  ],
+  [
+   167.96,
+   170.34,
+   "Trust her. Trust Sasha."
+  ],
+  [
+   171.46,
+   172.46,
+   "Roger."
+  ],
+  [
+   173.48,
+   175.84,
+   "Prepare to fire the Wave-Motion Gun!"
+  ],
+  [
+   181.62,
+   183.46,
+   "Target scope, open!"
+  ],
+  [
+   185.22,
+   188.14,
+   "Target: the center of the artificial city!"
+  ],
+  [
+   189.36,
+   192.46,
+   "Hurry, Sasha, hurry!"
+  ],
+  [
+   214.0,
+   215.82,
+   "The enemy barrier is back!"
+  ],
+  [
+   216.36,
+   217.74,
+   "D-damn it!"
+  ],
+  [
+   221.72,
+   225.54,
+   "Fate seems to be on our side, Yamato."
+  ],
+  [
+   225.94,
+   228.66,
+   "You no longer have the strength to resist."
+  ],
+  [
+   228.9,
+   231.23,
+   "Once the detonator is repaired,"
+  ],
+  [
+   231.28,
+   236.42,
+   "that will be the end of mankind on Earth!"
+  ],
+  [
+   240.46,
+   244.78,
+   "Wh-what is happening?"
+  ],
+  [
+   245.04,
+   247.38,
+   "The barrier... the barrier is...!"
+  ],
+  [
+   255.5,
+   257.78,
+   "Yukikaze, control restored!"
+  ],
+  [
+   258.08,
+   259.15,
+   "Now, Susumu!"
+  ],
+  [
+   259.2,
+   259.65,
+   "Fire!"
+  ],
+  [
+   259.7,
+   260.74,
+   "Firing!"
+  ],
+  [
+   281.04,
+   283.46,
+   "Energy from the chain explosions! It'll catch us!"
+  ],
+  [
+   283.62,
+   284.62,
+   "Prepare to warp!"
+  ],
+  [
+   284.9,
+   285.9,
+   "Warp preparation!"
+  ],
+  [
+   286.0,
+   287.0,
+   "Aihara!"
+  ],
+  [
+   287.06,
+   288.58,
+   "Signal the fleet outside!"
+  ],
+  [
+   289.08,
+   290.5,
+   "Have them retreat by warp!"
+  ],
+  [
+   290.9,
+   291.65,
+   "Hurry!"
+  ],
+  [
+   291.7,
+   292.7,
+   "Roger!"
+  ],
+  [
+   293.02,
+   294.02,
+   "Oyama!"
+  ],
+  [
+   294.08,
+   296.28,
+   "Synchronize the Yukikaze's warp engine!"
+  ],
+  [
+   296.96,
+   299.02,
+   "I know, you don't have to tell me!"
+  ],
+  [
+   300.14,
+   301.74,
+   "Wave-Motion Engine, full power!"
+  ],
+  [
+   302.24,
+   303.86,
+   "Warp in 5 seconds!"
+  ],
+  [
+   304.16,
+   307.36,
+   "4... 3... 2... 1..."
+  ],
+  [
+   308.1,
+   309.1,
+   "Warp!"
+  ],
+  [
+   359.78,
+   363.98,
+   "Whew, my hands are still shaking."
+  ],
+  [
+   366.14,
+   367.32,
+   "Hey, everyone, look at this."
+  ],
+  [
+   395.56,
+   400.46,
+   "Say, I wonder where my brother and Tochiro are by now?"
+  ],
+  [
+   401.68,
+   406.06,
+   "No need to worry, Kodai. I'm sure they'll get there safely."
+  ],
+  [
+   407.46,
+   408.46,
+   "Brother..."
+  ],
+  [
+   409.76,
+   412.46,
+   "Brother, are you really going back to Iscandar?"
+  ],
+  [
+   415.42,
+   419.34,
+   "Yes. I'm an Earthman, but I'm an Iscandarian too."
+  ],
+  [
+   420.84,
+   423.04,
+   "And Sasha has grown up safely this far."
+  ],
+  [
+   424.52,
+   427.9,
+   "The path I must take now is to go back to Iscandar"
+  ],
+  [
+   428.24,
+   432.52,
+   "and rebuild that planet together with Starsha and Sasha."
+  ],
+  [
+   433.7,
+   436.88,
+   "I never want to be apart from Father again, either."
+  ],
+  [
+   437.36,
+   440.44,
+   "Even though it's hard to say goodbye to you, Uncle, and everyone."
+  ],
+  [
+   442.2,
+   443.95,
+   "Brother... Sasha..."
+  ],
+  [
+   444.0,
+   446.82,
+   "I'm coming too, Kodai."
+  ],
+  [
+   447.8,
+   449.26,
+   "Oyama, you..."
+  ],
+  [
+   449.84,
+   452.16,
+   "Oh, I'm just tagging along."
+  ],
+  [
+   452.64,
+   455.38,
+   "Sorry to get between you and Starsha,"
+  ],
+  [
+   455.5,
+   460.64,
+   "but I thought I might somehow restore ruined Iscandar to the way it was."
+  ],
+  [
+   461.34,
+   466.0,
+   "Even I may not manage a whole planet, but well, I'll give it a try."
+  ],
+  [
+   466.46,
+   468.28,
+   "Thank you, Oyama."
+  ],
+  [
+   469.02,
+   473.28,
+   "Don't get sappy on me. I'm doing this because I want to."
+  ],
+  [
+   473.92,
+   478.54,
+   "Well, shall we go, Kodai? In our Yukikaze."
+  ],
+  [
+   481.4,
+   483.6,
+   "Yes. Well then, Susumu, take care."
+  ],
+  [
+   484.68,
+   485.57,
+   "You too, brother."
+  ],
+  [
+   485.62,
+   489.5,
+   "Uncle, we'll... we'll meet again someday."
+  ],
+  [
+   490.96,
+   496.46,
+   "When will mankind ever find happiness without shedding blood?"
+  ],
+  [
+   497.5,
+   501.62,
+   "We were able to save both Sasha and the people of Earth."
+  ],
+  [
+   502.44,
+   508.18,
+   "But were the people of the Dark Nebula Empire really an enemy we had to destroy?"
+  ],
+  [
+   508.82,
+   512.46,
+   "Is destroying the enemy the only way to survive?"
+  ],
+  [
+   513.3,
+   516.45,
+   "No one in this world could blame us."
+  ],
+  [
+   516.5,
+   521.44,
+   "We know our sins now. We feel how terrible it is to shed blood."
+  ],
+  [
+   521.92,
+   525.99,
+   "If those feelings build up little by little,"
+  ],
+  [
+   526.04,
+   530.21,
+   "then even if not now, someday we will surely create a mankind that cherishes life."
+  ],
+  [
+   530.26,
+   536.98,
+   "Acting Captain, I still think the Earth is the most beautiful planet in this universe."
+  ],
+  [
+   537.14,
+   540.45,
+   "No, I don't mean that the Earth matters more than anything."
+  ],
+  [
+   540.5,
+   544.76,
+   "It's because we can believe in something with all our hearts."
+  ],
+  [
+   545.4,
+   549.95,
+   "It may be impossible now, but the day will surely come when all the universe lives in peace,"
+  ],
+  [
+   550.0,
+   554.02,
+   "as long as we believe in it."
+  ],
+  [
+   554.2,
+   556.7,
+   "Come on, let's go back to Earth, Kodai!"
+  ],
+  [
+   556.96,
+   558.4,
+   "Yuki is waiting."
+  ],
+  [
+   560.42,
+   561.42,
+   "Right."
+  ],
+  [
+   562.3,
+   565.08,
+   "Yamato, launch! Course for Earth!"
+  ]
+ ]
+}

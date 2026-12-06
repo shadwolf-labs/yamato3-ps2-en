@@ -32,5 +32,6 @@ def local_path(tag, root=ROOT):
 PAD = "KAME.INF"
 
 # References no running script uses that overlap real files (leftovers in unreferenced space): ignored when a
-# file must move. (archive, sector, count, name). Game 3: none known yet.
-STALE = set()
+# file must move. (archive, sector, count, name): DATA00 +0x5D8EC, just after vrm/rogo.vrm, names omake.dat at
+# 674 (the real one is at 1671), which would pin title2.dat (675-785). Same in games 2 and 3 (shared DATA00).
+STALE = {(0, 674, 124, "dat/omake.dat")}

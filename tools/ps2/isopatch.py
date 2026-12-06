@@ -184,6 +184,9 @@ def build(original, out, replacements, blank_old=True, pad=None):
     end = max(files_end, first_end - (1 if avdp_tail else 0))
     start = {k: l for l, _, k in _file_table(img, iso, udf)}
     order = sorted(replacements, key=lambda p: -start["/" + p.strip("/").upper()])
+    if pad is not None:
+        _build_pad(img, iso, udf, pstart, replacements, pad, blank_old)
+        order = []
     for path in order:   # last on the disc first, so shifting never moves a file still to be written
         data = replacements[path]
         key = "/" + path.strip("/").upper()
@@ -255,6 +258,48 @@ def build(original, out, replacements, blank_old=True, pad=None):
                 img.write(s, b)
     img.f.close()
     return total
+
+
+def _build_pad(img, iso, udf, pstart, replacements, pad, blank_old):
+    """PAD mode (a full disc with a filler file): files that fit are written in place. The others, biggest
+    first, go into a hole left by a file already moved (smallest hole that fits), else into sectors taken
+    from the end of the filler, which shrinks. Each moved file's old sectors (zeroed) become a hole. The
+    image keeps its size; files are found by name, so their order on the disc doesn't matter."""
+    pkey = "/" + pad.strip("/").upper()
+    movers, holes = [], []
+    for path, data in replacements.items():
+        key = "/" + path.strip("/").upper()
+        lba, size = next((l, z) for l, z, k in _file_table(img, iso, udf) if k == key)
+        have, need = (size + SECTOR - 1) // SECTOR, (len(data) + SECTOR - 1) // SECTOR
+        if need <= have:
+            img.write(lba, data + bytes(have * SECTOR - len(data)))
+            _set_place(img, iso, udf, pstart, key, lba, len(data))
+            print("%-24s %10d bytes  sector %d" % (path, len(data), lba))
+        else:
+            movers.append((need, path, key, lba, have))
+    for need, path, key, lba, have in sorted(movers, reverse=True):
+        data = replacements[path]
+        fit = sorted((n, h) for h, (hs, n) in enumerate(holes) if n >= need)
+        if fit:
+            n, h = fit[0]
+            new_lba = holes[h][0]
+            holes[h] = (new_lba + need, n - need)
+            note = " (moved into an earlier file's old space)"
+        else:
+            plba, psize = next((l, z) for l, z, k in _file_table(img, iso, udf) if k == pkey)
+            pkeep = (psize + SECTOR - 1) // SECTOR - need
+            if pkeep < 1:
+                raise ValueError("filler %s too small for %s" % (pad, path))
+            new_lba = plba + pkeep
+            _set_place(img, iso, udf, pstart, pkey, plba, pkeep * SECTOR)
+            note = " (moved into %s's space; it keeps %d sectors)" % (pad, pkeep)
+        if blank_old:   # zero the old copy, so nothing can still read it by sector number
+            for s in range(lba, lba + have, 4096):
+                img.write(s, bytes(min(4096, lba + have - s) * SECTOR))
+        img.write(new_lba, data + bytes(need * SECTOR - len(data)))
+        _set_place(img, iso, udf, pstart, key, new_lba, len(data))
+        holes.append((lba, have))
+        print("%-24s %10d bytes  sector %d%s" % (path, len(data), new_lba, note))
 
 
 def _move(img, src, dst, count):
