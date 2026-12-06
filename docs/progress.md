@@ -114,3 +114,13 @@ locally) plus a full picture and movie scan (docs/DECISIONS.md 9-10).
 
 **Next**: review discs for chapters 2-11 (two scenes at a time); in a playthrough watch for "To be
 continued", the two ground-combat maps and the 7 unplaced battle-menu lines; user's by-ear answers; release.
+
+## 2026-12-06 (later)
+- User asked for the by-ear movie lines "the same way as game 1": tools/earreview.py (game 1's page maker)
+  now lists game 3's 14 doubtful movie lines with plain-English questions; run it to make work/review/
+  (index.html + the 7 movies as .mp4 with sound; each card plays just its moment with our English subtitles,
+  can switch to the computer's Japanese, answers + "Copy my answers"). Battle clips: none (game 3's battle
+  voices are byte-identical to game 2's). Page built, 14 cards; mp4 picture and sound lengths match.
+- Spotted while writing the questions: SCEN_L 1:26 our "400,000 light-years" vs the computer's 400万 (4 million);
+  SCEN_P 2:49 the computer heard お母さん where we wrote "one man". Both are now questions on the page.
+- **Next**: the user's answers from the page -> fix tools/movies_src.py, rebuild; then reviews / release.

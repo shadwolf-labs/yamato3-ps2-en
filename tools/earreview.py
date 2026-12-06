@@ -26,61 +26,44 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 # (movie, from s, to s, question)
 MOVIES = [
-    ("REM_01", 0, 30, "DONE (your answer): from 0:08 it is the engineer's last report from PS1 Game 2's movie M39, now "
-                      "subtitled the same way: \"Engine output falling... but all's well here...\". Only if you like: "
-                      "is anything spoken in the first 8 seconds?"),
-    ("SCEN_D", 0, 8, "Left out: at 0:02 the computer heard \"modotte kimasu\" (\"I'll come back\"), but wasn't sure. "
-                     "Is a line spoken here, who says it, and what?"),
-    ("SCEN_E", 22, 30, "Taran calls out. The computer heard \"souto!\"; we read it as 総統 \"Leader!\" (Dessler). "
-                       "Then \"Taran! Ram straight into that gun port!\" Do both fit?"),
-    ("SCEN_E", 46, 53, "Left out: at 0:47 the computer heard something that makes no sense (\"if you tell that fool to "
-                       "ram the gun port, hurry the upper body\"). What is said here?"),
-    ("SCEN_E", 59, 66, "Left out: at 1:00 the computer heard roughly \"...in contact with No. 3 turret! Cease fire!\" "
-                       "(first words unclear). What is said, and is it worth a subtitle?"),
-    ("SCEN_E", 121, 134, "The countdown after \"Ten seconds to Wave-Motion Gun firing!\" (9, 8, 7 ... 1) has no "
-                         "subtitles. Is it a spoken count? Should we subtitle the numbers?"),
-    ("SCEN_E", 172, 181, "Left out: at 2:55 the computer heard \"soutou!\" (maybe a name being shouted). Who or what "
-                         "is shouted here?"),
-    ("SCEN_E", 185, 193, "\"Wherever we are, we will always be together... Mamoru.\" Starsha says Mamoru's name at "
-                         "the end (the computer heard \"mamoru\", which is also the word \"protect\"). Right?"),
+    ("SCEN_L", 66, 79, "Opening narration. At 1:13 the computer heard \"sorosoro\" (\"soon\"), which doesn't fit; we "
+                       "read it as それぞれ \"each\": \"...each gazing up at the empty sky into which the Yamato had "
+                       "flown.\" Does \"each\" fit what the narrator says?"),
+    ("SCEN_L", 85, 102, "Narration from 1:26. Our subtitle says \"some 400,000 light-years from Earth\", but the "
+                        "computer heard 約400万光年 (\"4 million light-years\"), split oddly over two lines. Which "
+                        "number does the narrator say: yon-juu-man (400,000) or yon-hyaku-man (4 million)?"),
+    ("SCEN_M", 0, 10, "Bridge report at 0:01. The computer heard \"kyuukaku-jou\" (nonsense), which we read as "
+                      "球殻状 \"spherical (shell-shaped)\": \"Entering the spherical gas cloud. A star reading!\" "
+                      "Does that fit?"),
+    ("SCEN_M", 32, 41, "\"It can't be... the Earth!\" is heard twice: at 0:33 and again at 0:37. The computer wrote the "
+                       "same words both times. Is the second one a different person (who?), or different words?"),
+    ("SCEN_N", 3, 9, "At 0:05, just after \"Bow Wave-Motion Gun!\", the computer heard \"mugen beta-hou\"; we wrote "
+                     "\"Infinite Beta Cannon!\" (無限β砲, the enemy's weapon). Is that the name said?"),
+    ("SCEN_N", 30, 40, "At 0:35 the computer heard \"gekimon-sei ka?\" (no such word). We guessed \"The enemy's home "
+                       "planet?\". What do you hear? Possibly the planet's name."),
+    ("SCEN_O", 14, 20, "At 0:16: \"So that's the entrance at the south pole.\" (computer: 南極 \"nankyoku\", south "
+                       "pole). Is it the south pole (not the north pole, hokkyoku)?"),
+    ("SCEN_O", 19, 27, "At 0:23 the computer heard \"shinjiru nda. saa shiyou\" (\"Believe. Well, let's do it\"); we "
+                       "read it as \"Trust her. Trust Sasha.\" (サーシアを信じろ). Is Sasha's name said?"),
+    ("SCEN_P", 156, 169, "Sada's confession, from 2:37. The computer heard \"if we can't *sell* real bodies\" (売る), "
+                         "which makes no sense; we wrote \"If we couldn't have real bodies, then with the heavy nucleon "
+                         "bomb...\". Does that fit?"),
+    ("SCEN_P", 168, 188, "Sada to Yuki, from 2:49. The computer heard \"...loved only one *mother*\" (お母さん), "
+                         "which doesn't fit; we wrote \"...loves only one man\". Does that fit? Is she saying she "
+                         "loved/admired such a woman?"),
+    ("SCEN_Q", 0, 9, "Right at the start: \"Susumu!\" then \"Hey, Mamoru! Don't move!\" (computer: \"korya, "
+                     "Mamoru! ugoicha ikan!\"). Is it Mamoru's name (Kodai's brother), and does \"Don't move\" fit?"),
+    ("SCEN_Q", 353, 371, "At 6:01, after \"Thank you, everyone\", the computer heard \"Sasha, miyo\" (\"Sasha, "
+                         "look\"). We wrote only \"Sasha...\". Who speaks, and is there a \"look\" after her name?"),
+    ("SCEN_R", 209, 221, "At 3:34 the computer heard \"teki to shi, barrier wo fukki\" (half nonsense); we wrote "
+                         "\"The enemy barrier is back!\". Two short words before it (3:30 and 3:33) were left "
+                         "without subtitles. What is said?"),
+    ("SCEN_R", 236, 249, "At 4:05 the computer heard \"sensou toka ka, ba, barrier ga!\"; we wrote only \"The "
+                         "barrier... the barrier is...!\". What comes before \"barrier\"?"),
 ]
 
 # (clip, question). Battle radio: one short clip each, said in battle; no picture.
-CLIPS = [
-    ("E00_014", "The computer heard \"kaki kansei off\"; we read it as 火器管制 \"Fire control off! Maximum battle "
-                "speed, cruise mode!\" Does that fit?"),
-    ("E01_1294", "A crew member's last words when their ship is lost. The computer heard \"baka da!\"; we wrote "
-                 "\"Fools!\". Does that fit?"),
-    ("E01_1295", "Last words: \"Starsha!\" (the computer heard \"sutaashea\"). Is it Starsha's name?"),
-    ("E01_1296", "Last words. The computer heard \"mu... munenu...\"; we wrote \"I... I regret...\" (無念). Right?"),
-    ("E01_1297", "Last words. The computer heard \"shoukan wo ayamatta ga, munen\"; we read it as \"I misjudged... "
-                 "What a shame!\" (指揮を誤った?). What is said?"),
-    ("E01_1298", "Last words, stammered: we wrote \"L-L-L-Leader!\" (総統閣下). Right?"),
-    ("E02_123", "Using the Wave-Motion Gun charger item. The computer heard only junk; we guessed \"Connect the "
-                "charger!\". What is said?"),
-    ("E03_065", "Enemy ship sunk. The computer heard only junk; we wrote \"Enemy ship sunk!\". What is said?"),
-    ("E03_067", "All enemy fighters shot down. The computer heard only junk; we wrote \"All shot down!\". "
-                "What is said?"),
-    ("E03_173", "Own ship lost. The computer heard \"muneru!\" and junk; we wrote \"What a shame!\" (無念). "
-                "What is said?"),
-    ("E03_178", "Own ship lost: \"This is the Hagel! We can't steer!\" Is the ship name Hagel (ハーゲル)?"),
-    ("E03_186", "Own ship lost. Left WITHOUT a subtitle: the computer heard only junk. Is anything said "
-                "(beyond a scream)?"),
-    ("E03_234", "Enemy hit by the Wave-Motion Gun. The computer heard \"ma, ma, ma...\" plus junk; we wrote "
-                "\"N-n-no way!!\" (まさか). Right?"),
-    ("E03_237", "Enemy hit by the Wave-Motion Gun: \"Th-the energy recoil... Waaaargh!!\" (computer: \"ko... "
-                "koenerugii handou ga\"). Does \"energy recoil\" fit?"),
-    ("E03_239", "Enemy hit by the Wave-Motion Gun. The computer heard \"bo... botabaa!!\"; we wrote "
-                "\"Im-impossible!!\". What is said?"),
-    ("E03_240", "Enemy ships fleeing the Wave-Motion Gun. The computer heard \"shoubu de kaihi wo\"; we read "
-                "it as 総員回避 \"All hands, evade!\". Right?"),
-    ("E03_243", "Enemy hit by the Wave-Motion Gun. Left WITHOUT a subtitle: the computer heard \"kaihei wo! muryou "
-                "rain!\" (nonsense). What is said?"),
-    ("E03_246", "Enemy hit by the Wave-Motion Gun. The computer heard \"a, doumo, ko, kore hodo to wa\"; we wrote "
-                "\"S-so this is its power...\". Right?"),
-    ("E03_247", "Enemy hit by the Wave-Motion Gun. The computer heard \"ha, hadoo! ha! hado!\"; we wrote "
-                "\"W-Wave-Motion...! Wave...!\" (stammering 波動砲). Right?"),
-]
+CLIPS = []  # game 3: battle voices are byte-identical to game 2 (checked there)
 
 
 def srt(path):
@@ -118,8 +101,9 @@ def make_mp4(movie):
 def main():
     os.makedirs(OUT, exist_ok=True)
     subs = json.load(open(os.path.join(ROOT, "script", "movies.json"), encoding="utf8"))
+    bvja = os.path.join(ROOT, "work", "audio", "bv_ja.tsv")
     ja_rows = {r.split("\t")[0]: r.rstrip("\n").split("\t") for r in
-               open(os.path.join(ROOT, "work", "audio", "bv_ja.tsv"), encoding="utf8")}
+               open(bvja, encoding="utf8")} if os.path.exists(bvja) else {}
     en_rows = {r.split("\t")[0]: r.rstrip("\n").split("\t")[3] for r in
                open(os.path.join(ROOT, "script", "battlevoices.tsv"), encoding="utf8") if not r.startswith("#")}
     cards, cues = [], {}
@@ -183,7 +167,7 @@ def page(cards, cues):
                       or "<li><i>(no subtitle)</i></li>",
                       heard="".join("<li>%s</li>" % esc(t) for t in c["heard"]) or "<li><i>(nothing)</i></li>"))
     return """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Yamato PS2: lines to check by ear</title>
+<title>Yamato PS2 game 3: lines to check by ear</title>
 <style>
 :root{--bg:#f6f6f4;--fg:#1b1b1b;--card:#fff;--muted:#666;--line:#ddd;--accent:#1f5fae}
 @media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--card:#1f1f1f;--muted:#aaa;--line:#333;--accent:#7db2ff}}
@@ -201,7 +185,7 @@ textarea{width:100%;box-sizing:border-box;margin-top:8px;min-height:3em;font:inh
 #bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
 #msg{color:var(--muted)}
 </style></head><body>
-<h1>Lines to check by ear</h1>
+<h1>Yamato game 3 (Collapse of the Double Galaxies): lines to check by ear</h1>
 <p>The Japanese in these spots was written down by speech-to-text software, which was unsure, heard nonsense, or
 we left a line out. For each item: press <b>Play this bit</b> (movies: it plays just that moment with our English
 subtitles, then stops) or the play button (battle clips), then pick an answer. Write what you hear or what it
@@ -220,7 +204,7 @@ document.querySelectorAll("video").forEach(v => {
     t.mode = kind === "en" ? "showing" : "hidden";
   }
 });
-const KEY = "yamato-ps2-ear-review";
+const KEY = "yamato3-ps2-ear-review";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
@@ -251,7 +235,7 @@ document.getElementById("copy").addEventListener("click", async () => {
     const a = saved["a" + n] || "(no answer)", t = (saved["t" + n] || "").trim();
     lines.push(h + ": " + a + (t ? " - " + t : ""));
   });
-  const text = "Ear review answers\\n" + lines.join("\\n");
+  const text = "Game 3 ear review answers\\n" + lines.join("\\n");
   try { await navigator.clipboard.writeText(text); document.getElementById("msg").textContent = "Copied - paste it into the chat."; }
   catch (e) { const w = window.open("", "_blank"); if (w) { w.document.body.innerText = text; } document.getElementById("msg").textContent = "Couldn't copy automatically: the answers opened in a new tab to copy by hand."; }
 });
