@@ -28,7 +28,7 @@ BG = 14
 # caption = (canvas width, canvas rows, [(texel u0, v0, canvas x0, width)] pieces, lines)
 # a line = (text, px, baseline row in the canvas)
 TWO = (506, 60, [(2, 2, 0, 254), (0, 66, 254, 252)])
-TEXT = {
+TEXT_GAME2 = {
     "uen/trp_b02b.vrm": [TWO + ([("Dark Nebula Empire Earth Invasion Force", 17, 25),
                                  ("Second Special Fleet Commander Miyoz", 22, 54)],)],
     "uen/trp_b02c.vrm": [TWO + ([("Dark Nebula Empire Earth Invasion Force, Second Special Fleet", 15, 25),
@@ -44,6 +44,25 @@ TEXT = {
     "uen/trp_b10a.vrm": [TWO + ([("25 minutes later: inside the prison camp", 22, 40)],)],
     "uen/trp_b12b.vrm": [TWO + ([("Dark Nebula Empire battle fortress", 17, 25),
                                  ("Uralia-type automated subjugation planet Gorba", 21, 54)],)],
+}
+
+
+# Game 3 (story chapters c01-c11; trp_b08a is game 2's caption, the same file, kept in TEXT_GAME2)
+TEXT_GAME3 = {
+    "uen/trp_c01a.vrm": [TWO + ([("Dark Nebula Empire Imperial Guard", 17, 25),
+                                 ("Black Fleet Commander-in-Chief Sargrass", 22, 54)],)],
+    "uen/trp_c01b.vrm": [TWO + ([("Dark Nebula Empire, aide to the Holy Leader", 17, 25),
+                                 ("Sada", 24, 54)],)],
+    # area card: big line left-aligned, underline (canvas rows 38-39, x 6-505), small line right-aligned
+    "uen/trp_c02a.vrm": [TWO + ([("Kanto No. 2 Crater Desert", 28, 34, "l", 15),
+                                 ("RULE", 6, 38, 505),
+                                 ("Impact site of a planet bomb in 2198 / about 46 km across", 15, 55, "r", 497)],)],
+    "uen/trp_c09a.vrm": [TWO + ([("Dark Nebula Empire Black Fleet", 17, 25),
+                                 ("Infinite Beta Cannon super-dreadnought Grotez", 20, 54)],)],
+    "uen/trp_c11a.vrm": [TWO + ([("Dark Nebula Empire home planet", 17, 25),
+                                 ("Machine planet Dezarium", 24, 54)],)],
+    "uen/trp_c11b.vrm": [TWO + ([("Heart of Dezarium", 17, 25),
+                                 ("The Crystal City", 24, 54)],)],
 }
 
 
@@ -63,14 +82,27 @@ def line_img(text, px, width):
 
 
 def canvas(width, rows, lines):
+    """A line = (text, px, baseline[, "r"/"l", edge x]): right-aligned at the canvas edge by default, or at
+    EDGE ("r": right end, "l": left start). ("RULE", x0, row, x1) = a 2-px underline."""
     c = np.zeros((rows, width), np.float32)
-    for text, px, base in lines:
-        cov, _ = line_img(text, px, width)
+    for line in lines:
+        if line[0] == "RULE":
+            _, x0, row, x1 = line
+            c[row:row + 2, x0:x1 + 1] = 1.0
+            continue
+        text, px, base = line[:3]
+        align = line[3] if len(line) > 3 else "r"
+        cov, _ = line_img(text, px, width if len(line) < 5 else (line[4] + 4 if align == "r" else width - line[4] + 4))
         w = cov.shape[1]
+        if align == "l":
+            x0 = max(0, line[4] - 4)
+        else:
+            x0 = (line[4] + 4 if len(line) > 4 else width) - w
+        x0 = max(0, min(x0, width - w))
         top = base - 30
         src0 = max(0, -top)
         rr = min(40, rows - top)
-        c[top + src0:top + rr, width - w:] = np.maximum(c[top + src0:top + rr, width - w:], cov[src0:rr])
+        c[top + src0:top + rr, x0:x0 + w] = np.maximum(c[top + src0:top + rr, x0:x0 + w], cov[src0:rr])
     return c
 
 
@@ -82,9 +114,15 @@ def to_index(cov, pal):
     return out
 
 
+TEXT = dict(TEXT_GAME2)
+TEXT.update(TEXT_GAME3)
+
+
 def apply(a, preview=None):
     shots = []
-    for name, caps in TEXT.items():
+    names = [n for n in TEXT if n in a.by_name]       # only the captions this disc has
+    for name in names:
+        caps = TEXT[name]
         d = bytearray(a.read(name))
         tex, pals = vrm.parse(bytes(d))
         t = tex[0]
@@ -112,7 +150,7 @@ def apply(a, preview=None):
         wmax = max(s.shape[1] for s in shots)
         Image.fromarray((np.vstack([np.pad(s, ((2, 2), (wmax - s.shape[1], 0))) for s in shots]) * 255)
                         .astype(np.uint8)).save(preview)
-    return sum(len(v) for v in TEXT.values())
+    return sum(len(TEXT[n]) for n in names)
 
 
 def main(argv):

@@ -213,3 +213,7 @@ galaxy. Game 2 already settled the title and Sargrass (recap pages); the rest ar
 | シアーロック | shear lock | c09 (Wave-Motion Gun firing sequence) |
 | 椎名 | Shiina | Cosmo Tiger pilot (glossary above) |
 | スペード / ハート / クラブ / ダイヤ (call signs) | Spade / Heart / Club / Diamond | partisans, c02 |
+| 北谷 | Kitaya | combat-section crewman (c04) |
+| 小島 | Kojima | tech crewman (c04) |
+| Ｄ３号 | D-3 | enemy shape-changing infiltrator robot (c04) |
+| うずしお | the Uzushio | patrol ship Shiina served on (c06) |
