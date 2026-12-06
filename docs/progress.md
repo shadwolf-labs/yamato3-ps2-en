@@ -100,3 +100,17 @@ locally) plus a full picture and movie scan (docs/DECISIONS.md 9-10).
     chapter-3 end (402) loops before "To be continued" shows: to watch in a normal playthrough.
 - **Movie scan**: a frame every 3 s of all 8 movies (work/msheets): no burned-in Japanese besides the opening
   and ending credits (covered) and the logo.
+- **Memory check: passes.** Start-up code (SetupThread a2 = 1 MB stack at the top, SetupHeap size -1): limit
+  $1F00000. The game's heap end (sbrk pointer $64428C) reads $1E26000 at boot, during the opening movie, a
+  battle (stage:22) and a ground-combat scene (jump 500): allocated once, never grows. 872 KB free (original
+  game: ~$1E00000, as game 2). Our block $65B840-$681C00 (157 KB).
+- **Dialogue history**: 3 blocks ran past the right edge (c07 Kazan's sentence, c09 the bomb, c11 Sasha's
+  plan): those 10 lines shortened (also the dialogue box text; fit 0 problems). Now 0 past the edge, 41 rows
+  squeezed to 75-80% width (game 2 accepted 25). Seen in PCSX2: the history screen in English (captures/log2).
+- **By-ear pack** for the user: work/listen/ (14 clips + README.md), the movie lines marked "# ?".
+- **Release**: not prepared yet (after the user's review; games 1/2 have no PS2 patch tool yet; the PS1
+  tools/release.py + vcdiff.py in ../../Yamato PSX/Game 2 are the model, to be adapted for 2048-byte ISO
+  sectors and a 4.7 GB image).
+
+**Next**: review discs for chapters 2-11 (two scenes at a time); in a playthrough watch for "To be
+continued", the two ground-combat maps and the 7 unplaced battle-menu lines; user's by-ear answers; release.
