@@ -1,6 +1,6 @@
 # Translation brief (story text) - for helpers and for reference
 
-Game: *Uchuu Senkan Yamato: Nijuu Ginga no Houkai* ("Collapse of the Double Galaxy", PS2, 2005), third of the PS2
+Game: *Uchuu Senkan Yamato: Nijuu Ginga no Houkai* ("Collapse of the Double Galaxies", PS2, 2005), third of the PS2
 trilogy. An original story that continues game 2 (*Be Forever Yamato*): the Yamato has crossed the dark nebula
 and found the White Galaxy beside it (a "double galaxy"), seeking the Dark Nebula Empire's true home and its
 Holy Leader; Sasha (Mio) is aboard; Sada, a commander nicknamed "the Witch", and Commodore Sargrass oppose

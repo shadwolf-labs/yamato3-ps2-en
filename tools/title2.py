@@ -33,7 +33,7 @@ import vrm  # noqa: E402
 TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 TTF_I = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-BoldOblique.ttf")
 SCREENS = [("dat/title2.dat", "vrm/taitoru2.vrm", ["Counterattack of the", "Dark Nebula Empire"]),
-           ("dat/title3.dat", "vrm/taitoru3.vrm", ["Collapse of the", "Double Galaxy"])]
+           ("dat/title3.dat", "vrm/taitoru3.vrm", ["Collapse of the", "Double Galaxies"])]
 ATLAS = {0x1AC0: 0, 0x1B40: 1, 0x1BC0: 2, 0x1CC0: 4}   # GS address -> vrm entry (packed 4-bit 256x256)
 SUB_TBP = 0x2740
 SUB_HALVES = [((2, 2, 252, 80), 70), ((4, 86, 254, 164), 320)]   # (uv rect, screen x0); y 158/160

@@ -8,8 +8,8 @@ here. Each says how to reverse it.
    game1.json (6). Reverse: delete those files and translate fresh.
 2. **Story chapters translated by helper agents** following docs/translation_brief.md (c01+c03, c02), checked
    with fit.py and todo.py. Reverse: retranslate script/en/cNN.json.
-3. **Title "Collapse of the Double Galaxy"** for 二重銀河の崩壊 (game 2 already used it on its after-clearing
-   screen). Open for the user to change (docs/progress.md). Reverse: title2 SCREENS and glossary.
+3. **Title "Collapse of the Double Galaxies"** for 二重銀河の崩壊 - chosen by the user 2026-12-05 (title screen
+   subtitle in tools/title2.py; save-data message in script/en/menus3.json, overriding game 2's wording).
 4. **KAME.INF filler space used** for grown archives, as in game 2 (approved there). Our copy's KAME.INF is
    all zeros and only 516 MB, so tools/ps2/isopatch.py now also reuses the space a moved archive leaves
    behind. Reverse: none needed (only where files sit on the test disc changes).

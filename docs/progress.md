@@ -26,8 +26,10 @@
 - Check game 3's battle voice tables against script/battlevoices.tsv.
 
 **Only the user can decide / do**
-- Supply a good copy of the disc (Redump: CRC32 9D34D0EF, 4,698,734,592 bytes), copied with an NTFS/exFAT
-  drive (FAT32 cuts files at 4 GiB, which looks like what happened).
-- English title: proposed "Collapse of the Double Galaxy".
 - Review the movie lines marked "# ?" in tools/movies_src.py.
 - GitHub repo name (proposed shadwolf-labs/yamato3-ps2-en), only at release.
+
+## 2026-12-05 (later)
+- The user supplied a good image (Redump match, CRC32 9D34D0EF); tools point at it, work/disc re-extracted
+  (only DATAC03-11 changed). Rescan + catalogue of all 11 chapters running.
+- Title chosen by the user: "Collapse of the Double Galaxies" (title screen + save-data message).

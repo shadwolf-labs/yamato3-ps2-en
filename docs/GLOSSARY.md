@@ -124,7 +124,7 @@ the Comet Empire war: their names follow the PS1 *Saraba* project (Yamato PSX/Ga
 | Japanese | English |
 |---|---|
 | 暗黒星団帝国の逆襲 (game title) | Counterattack of the Dark Nebula Empire (proposed; user to confirm) |
-| 二重銀河の崩壊 (game 3, in save-data messages) | Collapse of the Double Galaxy |
+| 二重銀河の崩壊 (game 3, in save-data messages) | Collapse of the Double Galaxies |
 | 暗黒星団帝国 / 暗黒星雲 | Dark Nebula Empire / the dark nebula |
 | 聖総統 / 聖総統閣下 | the Holy Leader / His Holiness the Holy Leader |
 | カザン (地球占領軍総司令長官, 総司令) | Kazan (Supreme Commander of the Earth Occupation Forces; "Supreme Commander") |
@@ -193,7 +193,7 @@ galaxy. Game 2 already settled the title and Sargrass (recap pages); the rest ar
 
 | Japanese | English | Note |
 |---|---|---|
-| 二重銀河の崩壊 (game title) | Collapse of the Double Galaxy | as in game 2's after-clearing title; user to confirm |
+| 二重銀河の崩壊 (game title) | Collapse of the Double Galaxies | chosen by the user 2026-12-05 |
 | 二重銀河 / 白色銀河 | the double galaxy / the White Galaxy | |
 | 聖総統 (speaker) | Holy Leader | game 2: 聖総統スカルダート = Holy Leader Scaldart |
 | サーダ | Sada | the Holy Leader's aide, called 『魔女』 "the Witch" |

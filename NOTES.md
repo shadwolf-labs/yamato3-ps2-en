@@ -4,21 +4,15 @@ Same BEC engine as games 1 and 2: read ../Game 1/NOTES.md for the formats and ..
 changed in game 2. Only what differs in game 3 is here.
 
 ## Disc (checked 2026-12-05)
-- Our copy: `Uchuu Senkan Yamato - Nijuu Ginga no Houkai [NTSC-J] [SLPS-25164].iso`, 4,698,734,592 bytes
-  (2,294,304 sectors), volume PS2_YAMATO_C. CRC 73FB3F79, MD5 0e618e7251940a5ba188fad4d51debf1,
-  SHA-1 f573b5bf241c4ff116e7ddfabb0bc3b4aaad207c.
-- **Does not match Redump.** Redump has one entry, "Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan)"
-  SLPS-25164, same size: CRC 9D34D0EF, MD5 3d78f403bdaaea0fc16fbcdfd5670392,
-  SHA-1 6fdf46f2b946f215274862a6f512144b387aa8af (libretro copy of the Redump dat, 2026.11.14).
-- **Our copy is damaged**, two ways:
-  1. KAME.INF (filler, sectors 3400-255699) is all zeros; on a pressed disc it is random filler (game 2's is).
-     Harmless for play (the program never reads it) but it changes the checksum.
-  2. **Everything from sector 2,097,116 on (36 sectors before the 4 GiB mark) is garbage**: each archive
-     there holds one 36-sector block repeated to its end. That is DATAC03 from its sector 2297 (scene
-     c03_03_f on) and all of DATAC04-DATAC11 (chapters 4-11). The typical result of copying the image
-     through a FAT32 drive or a 32-bit tool. Everything before that mark checks out (movies, voices, other
-     archives; the shared archives are byte-identical to game 2's).
-  A good image (Redump-matching) is needed for chapters 3-11 and for the release patch.
+- **Image used (from 2026-12-05): `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso`**, matches Redump
+  "Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan)" SLPS-25164: 4,698,734,592 bytes (2,294,304 sectors),
+  volume PS2_YAMATO_C, CRC 9D34D0EF, MD5 3d78f403bdaaea0fc16fbcdfd5670392, SHA-1
+  6fdf46f2b946f215274862a6f512144b387aa8af. The release patch is made against it.
+- KAME.INF (filler, sectors 3400-255699, 516 MB) is all zeros on the real disc too (game 2's is random).
+- The first copy we had (`... [NTSC-J] [SLPS-25164].iso`, CRC 73FB3F79, since removed by the user) was
+  damaged: from sector 2,097,116 (36 sectors before 4 GiB) on, each archive held one 36-sector block repeated
+  (DATAC03 from scene c03_03_f, DATAC04-11) - a FAT32 / 32-bit copy. Re-extracting from the good image
+  changed exactly those files (DATAC03-11); everything else was identical. Old files: work/disc_damaged.
 - 64 files. \MOVIE: SCEN_OPC (opening), SCEN_L-R. \VOICE: A01, E00-E03, F00, R01 (as game 2). \VOICE2:
   C01-C11, N02. \DATA: DATA00/01/02/11/20, DATAA01, DATAR01. \DATAC: DATAC01-11. KAME.INF 516 MB.
 

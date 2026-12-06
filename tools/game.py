@@ -2,7 +2,7 @@
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ISO_NAME = "Uchuu Senkan Yamato - Nijuu Ginga no Houkai [NTSC-J] [SLPS-25164].iso"
+ISO_NAME = "Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso"   # Redump copy (CRC32 9D34D0EF)
 ORIGINAL = os.path.join(ROOT, ISO_NAME)
 BOOT = "SLPS_251.64"
 
