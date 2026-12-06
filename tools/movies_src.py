@@ -13,13 +13,13 @@ M = {
     (55.52, 59.08, "the Yamato set out once more into the depths of space."),
     (62.3, 65.76, "But the Earth had not died."),
     (66.98, 72.94, "Many rose up as partisans and fought on to keep hope alive for tomorrow,"),
-    (73.72, 77.68, "each gazing up at the empty sky into which the Yamato had flown."),             # ? それぞれ
+    (73.72, 77.68, "each gazing up at the empty sky into which the Yamato had flown."),             # checked by ear 2026-12-06
     (86.24, 91.0, "And now, some 400,000 light-years from Earth,"),
-    (91.0, 96.12, "the Yamato was advancing into the White Galaxy hidden behind the dark nebula,"),                                     # ? distance
+    (91.0, 96.12, "the Yamato was advancing into the White Galaxy hidden behind the dark nebula,"),                                     # checked by ear 2026-12-06
     (97.6, 101.24, "to find the home planet of its enemy, the Dark Nebula Empire."),
  ],
  "SCEN_M": [  # the enemy's home system
-    (0.9, 4.74, "Entering the spherical gas cloud. A star reading!"),                            # ? 球殻状
+    (0.9, 4.74, "Entering the spherical gas cloud. A star reading!"),                            # checked by ear 2026-12-06
     (5.52, 9.62, "So it is a G-type star, the same as our Sun."),
     (10.5, 13.18, "They sure hid themselves well, though."),
     (14.02, 15.92, "Breaking through the gas shell!"),
@@ -27,11 +27,10 @@ M = {
     (25.28, 26.4, "So, at last..."),
     (27.64, 29.04, "All right, magnify it on screen!"),
     (33.1, 35.66, "This... It can't be... It's the Earth!"),
-    (37.7, 39.24, "It can't be... the Earth!?"),                                                  # ? second voice
  ],
  "SCEN_N": [
     (4.06, 5.14, "Bow Wave-Motion Gun!"),
-    (5.28, 6.48, "Infinite Beta Cannon!"),                                                        # ? 無限β砲
+    (5.28, 6.48, "Infinite Beta Cannon!"),                                                        # checked by ear 2026-12-06
     (6.72, 7.58, "Fire!"),
     (14.64, 15.74, "It's off course!"),
     (16.12, 17.38, "Emergency evasion!"),
@@ -39,17 +38,17 @@ M = {
     (18.46, 19.46, "Emergency evasion!"),
     (31.2, 31.94, "Did we get it?"),
     (32.22, 33.44, "Look, Kodai."),
-    (35.66, 36.66, "The enemy's home planet?"),                                                   # ? 激紋星
+    (35.66, 36.66, "The enemy's home planet?"),                                                   # checked by ear 2026-12-06
     (37.92, 39.6, "Sasha is on that planet!"),
     (39.96, 44.78, "Who'd have thought it would come to this! The wave-motion fusion reaction is this powerful!?"),
  ],
  "SCEN_O": [
     (1.2, 3.28, "The Yamato is heading this way."),
     (3.76, 8.38, "Destroy the Yamato! Don't let it near! It must not leave here alive!"),
-    (15.82, 17.54, "So that's the entrance at the south pole."),                                 # ? 南極
+    (15.82, 17.54, "So that's the entrance at the south pole."),                                 # checked by ear 2026-12-06
     (18.12, 19.46, "Shima! Go in!"),
     (19.98, 23.36, "But the gate is closed. If we go on like this..."),
-    (23.36, 25.04, "Trust her. Trust Sasha."),                                                    # ? サーシアを
+    (23.36, 25.04, "Trust her. Trust Sasha."),                                                    # checked by ear 2026-12-06
     (25.74, 26.06, "All right."),
     (30.66, 33.46, "Going in!"),
  ],
@@ -79,9 +78,9 @@ M = {
     (142.5, 149.12, "We came to Earth because we wanted the healthy bodies of its people."),
     (149.56, 156.34, "Bodies that can give birth to life, legs that can stand firmly on the ground."),
     (157.32, 162.3, "However much a cyborg body can feel, it is still only artificial."),
-    (162.3, 167.7, "If we couldn't have real bodies, then with the heavy nucleon bomb..."),          # ?
+    (162.3, 167.7, "If we couldn't have real bodies, then with the heavy nucleon bomb..."),          # checked by ear 2026-12-06
     (168.7, 172.0, "Yuki, I loved and respected you."),
-    (172.0, 179.1, "A woman who can give birth to life, and who, whatever happens, loves only one man."),  # ?
+    (172.0, 179.1, "A woman who can give birth to life, and who, whatever happens, loves only one man."),  # checked by ear 2026-12-06
     (179.1, 187.0, "I envied you, who could go on thinking only of your man, and this Kodai whom you love."),
     (187.0, 190.52, "That's why I wanted you."),
     (191.44, 194.0, "What a shallow man I am."),
@@ -105,7 +104,7 @@ M = {
  ],
  "SCEN_Q": [  # the ending where Sasha dies (then the theme song)
     (0.0, 1.76, "Susumu!"),
-    (1.84, 4.64, "Hey, Mamoru! Don't move!"),                                                   # ?
+    (1.84, 4.64, "Hey, Mamoru! Don't move!"),                                                   # checked by ear 2026-12-06
     (4.78, 7.72, "Susumu! Now's our chance! Fire the Wave-Motion Gun!"),
     (8.6, 10.78, "But Sasha is still..."),
     (11.18, 13.24, "Don't say it! Fire! Just fire!"),
@@ -179,7 +178,7 @@ M = {
     (343.0, 347.16, "as long as we believe in it."),
     (347.56, 351.14, "Kodai, everyone, there's something I want you to hear."),
     (354.1, 358.78, "Thank you, everyone. Please take care of the future."),
-    (360.86, 362.88, "Sasha..."),                                                                   # ? 見よ
+    (360.86, 362.88, "Sasha... look."),                                                             # ear: Sanada says 見よ
     (364.82, 366.36, "Kodai, let's go."),
     (366.92, 370.38, "What we should be looking at isn't the yesterday that's gone."),
     (370.84, 373.1, "It's the tomorrow that's coming."),
@@ -230,14 +229,13 @@ M = {
     (181.62, 183.46, "Target scope, open!"),
     (185.22, 188.14, "Target: the center of the artificial city!"),
     (189.36, 192.46, "Hurry, Sasha, hurry!"),
-    (214.0, 215.82, "The enemy barrier is back!"),                                                  # ?
+    (214.0, 215.82, "The enemy barrier is back!"),                                                  # checked by ear 2026-12-06
     (216.36, 217.74, "D-damn it!"),
     (221.72, 225.54, "Fate seems to be on our side, Yamato."),
     (225.94, 228.66, "You no longer have the strength to resist."),
     (228.9, 231.28, "Once the detonator is repaired,"),
     (231.28, 236.42, "that will be the end of mankind on Earth!"),
-    (240.46, 244.78, "Wh-what is happening?"),
-    (245.04, 247.38, "The barrier... the barrier is...!"),                                           # ?
+    (245.04, 247.38, "The barrier... the barrier is...!"),                                           # checked by ear 2026-12-06
     (255.5, 257.78, "Yukikaze, control restored!"),
     (258.08, 259.16, "Now, Susumu!"),
     (259.2, 259.7, "Fire!"),

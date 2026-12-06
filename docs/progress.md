@@ -124,3 +124,9 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Spotted while writing the questions: SCEN_L 1:26 our "400,000 light-years" vs the computer's 400万 (4 million);
   SCEN_P 2:49 the computer heard お母さん where we wrote "one man". Both are now questions on the page.
 - **Next**: the user's answers from the page -> fix tools/movies_src.py, rebuild; then reviews / release.
+- **User's ear answers (2026-12-06)**: 11 of 14 right as written (incl. "400,000 light-years", "one man").
+  Changed in tools/movies_src.py -> script/movies.json (283 subtitles): SCEN_M 0:37 second "It can't be...
+  the Earth!?" removed (not said); SCEN_Q 6:01 "Sasha..." -> "Sasha... look." (Sanada, 見よ); SCEN_R 4:00
+  "Wh-what is happening?" removed (not said); SCEN_R 3:30-3:33 only sound effects (no subtitle needed).
+  All "# ?" marks cleared. test_j.iso rebuilt (--jump 363, build OK); new subtitles not yet seen on screen.
+  work/listen/ (the old by-ear pack) is superseded by work/review/.
