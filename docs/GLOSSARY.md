@@ -199,3 +199,17 @@ galaxy. Game 2 already settled the title and Sargrass (recap pages); the rest ar
 | サーダ | Sada | the Holy Leader's aide, called 『魔女』 "the Witch" |
 | サーグラス (准将) | Sargrass (Commodore Sargrass) | as game 2's recap page |
 | 帝星 | the imperial planet | |
+| サーグラス様 / サーダ様 | Lord Sargrass / Lady Sada | as game 2's "Lord Miyoz" |
+| 山南 (艦長) | Captain Yamanami | as game 2 |
+| 超弩級戦艦グロテーズ | the super-dreadnought Grotez | c09; not Grotas (グロータス) |
+| 無限β砲 / α砲 | Infinite Beta Cannon / Alpha Cannon | α砲搭載艦 = Alpha Cannon ship |
+| ダルー / ルバルカ / ドリーネ / ムールーグ | the Darou / the Rubalka / the Doline / the Muloog | Alpha Cannon ships (c05) |
+| 空母ドムドーラ | the carrier Domdora | c05 |
+| アステロイド・ボイド | the asteroid void | c05 |
+| ダイソン球殻 | Dyson sphere | c08, c11 |
+| レドーム | radome | c06 (recon Cosmo Tiger) |
+| 殃化テクタイト (dump misread of 強化) | reinforced tektite | Yamato's windows, shutters |
+| メトロポリス | the metropolis | c07 (the occupied city) |
+| シアーロック | shear lock | c09 (Wave-Motion Gun firing sequence) |
+| 椎名 | Shiina | Cosmo Tiger pilot (glossary above) |
+| スペード / ハート / クラブ / ダイヤ (call signs) | Spade / Heart / Club / Diamond | partisans, c02 |

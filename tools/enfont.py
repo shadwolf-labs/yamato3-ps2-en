@@ -25,11 +25,11 @@ SCALE = 4          # render at 4x then reduce, for clean anti-aliasing
 LEVELS = 5         # brightest level used by the game's glyphs
 SPACE = 5          # width of a space (pixels)
 TRACK = 1          # extra pixel between letters
-# Game 2: cells no message uses (tools/textscan over every archive and the program): the 55 empty
-# placeholders first, then unused kanji from the end of the font (work/unused_cells.txt)
-# Game 3: minus the 6 kanji cells game 3's readable chapters use (1460 1463 1487 1511 1546 1604 1653); recheck
-# with tools/enfont_check.py when chapters 4-11 can be read (good disc image)
-SLOTS = [870, 872, 875, 876, 877, 878, 879, 880, 881, 1674, 1675, 1677, 1678, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1688, 1689, 1690, 1691, 1692, 1693, 1694, 1695, 1698, 1699, 1700, 1701, 1702, 1703, 1704, 1705, 1706, 1708, 1709, 1710, 1713, 1714, 1715, 1716, 1717, 1718, 1719, 1721, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1386, 1409, 1411, 1418, 1425, 1429, 1432, 1456, 1461, 1465, 1469, 1474, 1476, 1486, 1489, 1502, 1508, 1509, 1510, 1512, 1513, 1531, 1539, 1548, 1561, 1570, 1575, 1576, 1581, 1586, 1614, 1615, 1635, 1638, 1652, 1673, 1676, 1686, 1687, 1696, 1697, 1707, 1711, 1712, 1720]
+# Cells no message uses (work/unused_cells.txt: textscan over every archive and the program of game 3, all 11
+# chapters, 2026-12-05): game 2's cells that are still free first, then other unused cells from 870 on (870-881
+# and 1674-1728 are empty placeholders; the rest unused kanji), from the end of the font. Check:
+# tools/enfont_check.py.
+SLOTS = [870, 872, 875, 876, 877, 878, 879, 880, 881, 1674, 1675, 1677, 1678, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1688, 1689, 1690, 1691, 1692, 1693, 1694, 1695, 1698, 1699, 1700, 1701, 1702, 1703, 1704, 1705, 1706, 1708, 1709, 1710, 1713, 1714, 1715, 1716, 1717, 1718, 1719, 1721, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1531, 1635, 1676, 1686, 1687, 1696, 1697, 1707, 1711, 1712, 1720, 1658, 1656, 1655, 1654, 1650, 1648, 1646, 1624, 1621, 1617, 1610, 1590, 1584, 1562, 1553, 1552, 1550, 1549, 1542, 1538, 1529, 1495, 1494, 1480, 1471, 1462, 1455, 1443, 1433, 1420, 1416, 1407, 1401, 1400, 1389, 1384, 1379, 1359, 1353, 1351, 1339, 1328, 1316, 1272, 1265, 1252, 1236, 1209, 1206, 1197, 1190, 1189, 1169, 1164, 1157, 1147, 1141, 1126, 1120, 1115, 1106, 1104, 1103, 1100, 1089, 1076, 1047, 1028, 1022, 1021, 1007, 987, 977, 974, 971, 960, 952, 951, 948, 944, 922, 914, 910, 905, 900, 889, 874, 873, 871]
 CHARS = [chr(c) for c in range(0x21, 0x7F)]
 
 

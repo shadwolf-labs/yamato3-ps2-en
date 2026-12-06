@@ -224,159 +224,159 @@
 "width": 17
 },
 "X": {
-"glyph": 1386,
+"glyph": 1531,
 "width": 12
 },
 "Y": {
-"glyph": 1409,
+"glyph": 1635,
 "width": 12
 },
 "Z": {
-"glyph": 1411,
+"glyph": 1676,
 "width": 11
 },
 "[": {
-"glyph": 1418,
+"glyph": 1686,
 "width": 7
 },
 "\\": {
-"glyph": 1425,
+"glyph": 1687,
 "width": 6
 },
 "]": {
-"glyph": 1429,
+"glyph": 1696,
 "width": 7
 },
 "^": {
-"glyph": 1432,
+"glyph": 1697,
 "width": 13
 },
 "_": {
-"glyph": 1456,
+"glyph": 1707,
 "width": 8
 },
 "`": {
-"glyph": 1461,
+"glyph": 1711,
 "width": 8
 },
 "a": {
-"glyph": 1465,
+"glyph": 1712,
 "width": 11
 },
 "b": {
-"glyph": 1469,
+"glyph": 1720,
 "width": 11
 },
 "c": {
-"glyph": 1474,
+"glyph": 1658,
 "width": 9
 },
 "d": {
-"glyph": 1476,
+"glyph": 1656,
 "width": 11
 },
 "e": {
-"glyph": 1486,
+"glyph": 1655,
 "width": 11
 },
 "f": {
-"glyph": 1489,
+"glyph": 1654,
 "width": 7
 },
 "g": {
-"glyph": 1502,
+"glyph": 1650,
 "width": 11
 },
 "h": {
-"glyph": 1508,
+"glyph": 1648,
 "width": 11
 },
 "i": {
-"glyph": 1509,
+"glyph": 1646,
 "width": 6
 },
 "j": {
-"glyph": 1510,
+"glyph": 1624,
 "width": 6
 },
 "k": {
-"glyph": 1512,
+"glyph": 1621,
 "width": 11
 },
 "l": {
-"glyph": 1513,
+"glyph": 1617,
 "width": 6
 },
 "m": {
-"glyph": 1531,
+"glyph": 1610,
 "width": 15
 },
 "n": {
-"glyph": 1539,
+"glyph": 1590,
 "width": 11
 },
 "o": {
-"glyph": 1548,
+"glyph": 1584,
 "width": 11
 },
 "p": {
-"glyph": 1561,
+"glyph": 1562,
 "width": 11
 },
 "q": {
-"glyph": 1570,
+"glyph": 1553,
 "width": 11
 },
 "r": {
-"glyph": 1575,
+"glyph": 1552,
 "width": 8
 },
 "s": {
-"glyph": 1576,
+"glyph": 1550,
 "width": 9
 },
 "t": {
-"glyph": 1581,
+"glyph": 1549,
 "width": 8
 },
 "u": {
-"glyph": 1586,
+"glyph": 1542,
 "width": 11
 },
 "v": {
-"glyph": 1614,
+"glyph": 1538,
 "width": 10
 },
 "w": {
-"glyph": 1615,
+"glyph": 1529,
 "width": 14
 },
 "x": {
-"glyph": 1635,
+"glyph": 1495,
 "width": 10
 },
 "y": {
-"glyph": 1638,
+"glyph": 1494,
 "width": 10
 },
 "z": {
-"glyph": 1652,
+"glyph": 1480,
 "width": 9
 },
 "{": {
-"glyph": 1673,
+"glyph": 1471,
 "width": 11
 },
 "|": {
-"glyph": 1676,
+"glyph": 1462,
 "width": 6
 },
 "}": {
-"glyph": 1686,
+"glyph": 1455,
 "width": 11
 },
 "~": {
-"glyph": 1687,
+"glyph": 1443,
 "width": 13
 }
 }
