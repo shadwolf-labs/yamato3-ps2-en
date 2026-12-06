@@ -61,3 +61,13 @@ method); battle voice tables; then the first review (two scenes) for the user.
   that backup (muted, keyboard only) so a connected pad cannot interfere.
 - Review 1 (c01_00_h + opening credits): "All looked great!". test_j.iso now jumps to 363 (c01_01_s) for a
   later review; the user paused reviews for now.
+- Known-left items 3-5 (user: "do please"):
+  - 126 unplaced messages = the same 7 battle-menu lines in each of the 18 battle files that games 1/2 could
+    not place either (formation names, supply/retreat, "can't use the Wave-Motion Gun", unit 3-5 labels);
+    probably never shown: watch for them in the playthrough.
+  - Ending rolls: SCEN_Q and SCEN_R end with the full Japanese cast/staff roll (game 2's SCEN_K with game 3's
+    cast). Done like game 2: tools/roll_gen.py -> script/credits.json SCEN_Q/SCEN_R (198 lines each; Q 1.760
+    px/frame, R 1.7562; stops measured from the motion). Checked offline (work/frames/roll_check.png) and in
+    PCSX2 (captures/m7/sheet.png: English only). Readings to confirm: Yumi Nakatani (Sada), Kosei Tomita
+    (Sargrass), Shoichi Kitazono (special thanks).
+  - Subtitle block now 157 KB (memory check still to do).
