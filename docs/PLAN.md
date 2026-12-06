@@ -9,7 +9,7 @@
 | 4 | Check scenes, menus, save list, log rows in PCSX2 | to do |
 | 5 | Title screen: English subtitle + "Translation by shadwolf-labs" (title3.dat) | done (captures/m4) |
 | 6 | Picture words: game 3's new captions, cards, recaps, extras | done (sweep: none left) |
-| 7 | Movie subtitles (8 movies: SCEN_OPC opening credits, SCEN_L-R) | transcripts started |
+| 7 | Movie subtitles (8 movies: SCEN_OPC opening credits, SCEN_L-R) | SCEN_L-R subtitled, SCEN_L seen on screen; opening credits to do |
 | 8 | Battle radio subtitles (program addresses to re-find) | to do |
 | 9 | Voice check (VOICE2 C01-C11, N02), memory check | to do |
 | 10 | User reviews (two scenes per viewing), fixes | to do |

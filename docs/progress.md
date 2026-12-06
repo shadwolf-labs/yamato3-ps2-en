@@ -45,3 +45,8 @@
 
 **Next**: movie subtitles on disc (SCEN_L-R) and the opening's staff credits (SCEN_OPC, game 2's credits
 method); battle voice tables; then the first review (two scenes) for the user.
+- Movie subtitles on (build step moviesubs): 285 subtitles for SCEN_L-R; seen in PCSX2 on SCEN_L
+  (captures/m5/sheet.png, test disc with YM_MOVIESWAP=SCEN_L YM_SUBTEST=SCEN_L=SCEN_OPC; the swap now
+  replaces game 3's opening, movie 13). Three over-long lines split.
+  Next: the opening's burned-in staff credits (SCEN_OPC; game 2's script/credits.json method), check the
+  other movies' subtitles the same way, battle voice tables, first user review.

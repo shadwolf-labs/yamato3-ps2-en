@@ -14,8 +14,8 @@ M = {
     (62.3, 65.76, "But the Earth had not died."),
     (66.98, 72.94, "Many rose up as partisans and fought on to keep hope alive for tomorrow,"),
     (73.72, 77.68, "each gazing up at the empty sky into which the Yamato had flown."),             # ? それぞれ
-    (86.24, 96.12, "And now, some 400,000 light-years from Earth, the Yamato was advancing into the White "
-                   "Galaxy hidden behind the dark nebula,"),                                     # ? distance
+    (86.24, 91.0, "And now, some 400,000 light-years from Earth,"),
+    (91.0, 96.12, "the Yamato was advancing into the White Galaxy hidden behind the dark nebula,"),                                     # ? distance
     (97.6, 101.24, "to find the home planet of its enemy, the Dark Nebula Empire."),
  ],
  "SCEN_M": [  # the enemy's home system
@@ -92,9 +92,10 @@ M = {
     (214.0, 221.72, "When I first met you at the prison camp, I sensed it: you would be the ones to kill me."),
     (221.86, 224.02, "Lieutenant Alphon!"),
     (225.88, 231.0, "I haven't forgotten my promise. I'll tell you the heavy nucleon bomb's secret."),
-    (231.0, 239.06, "Dismantling only its detonator is not enough. Nor is destroying the control device on the home planet:"),
+    (231.0, 239.06, "Dismantling only its detonator isn't enough, nor is destroying the control device on the home planet:"),
     (239.06, 243.0, "the detonator would then go off by itself."),
-    (243.0, 251.46, "First dismantle the detonator here, then destroy the control device on the home planet: it has a double structure."),
+    (243.0, 247.0, "It has a double structure. First dismantle the detonator here,"),
+    (247.0, 251.46, "then destroy the control device on the home planet."),
     (252.24, 255.0, "Here are the plans to dismantle it."),
     (255.0, 258.88, "I would have liked to meet this Kodai, just once."),
     (260.88, 262.3, "Lieutenant Alphon..."),

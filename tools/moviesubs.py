@@ -59,6 +59,7 @@ MOVIES = ["SCEN_OPB", "SCEN_G", "SCEN_H", "SCEN_I", "SCEN_J", "SCEN_K", "REM_08"
           "REM_12", "REM_15", "SCEN_Y02",    # game 2's (0-12: not on game 3's disc)
           "SCEN_OPC", "SCEN_L", "SCEN_M", "SCEN_N", "SCEN_O", "SCEN_P", "SCEN_Q", "SCEN_R"]   # game 3 (13-20)
 FPS = 30
+OPENING = "SCEN_OPC"  # the movie the game plays at start-up (game 2: SCEN_OPB)
 
 PX = 18             # letter size (pixels)
 OUT = 2             # outline width
@@ -1005,10 +1006,11 @@ def apply(a, preview=None):
     elf = a.blob("ELF")
     new = patch_elf(bytes(elf), blob, sym, pos["END"])
     swap = os.environ.get("YM_MOVIESWAP")          # test discs only: the opening plays this movie instead
-    if swap:                                       # (use with YM_SUBTEST=SWAP=SCEN_OPB)
+    if swap:                                       # (use with YM_SUBTEST=SWAP=SCEN_OPC)
         new = bytearray(new)
         s = ("cdrom0:\\MOVIE\\%s.PSS;1" % swap).encode().ljust(0x40, b"\0")
-        new[0x63F620 - ELF_BASE:0x63F620 - ELF_BASE + 0x40] = s
+        at = 0x63F620 + 0x40 * MOVIES.index(OPENING) - ELF_BASE
+        new[at:at + 0x40] = s
         print("  TEST: opening movie replaced by", swap)
     elf[:] = new
     a.dirty.add("ELF")

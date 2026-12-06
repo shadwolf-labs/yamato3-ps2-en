@@ -258,7 +258,7 @@ STEPS_GAME2 = [("title2", "title packets changed"), ("picwords", "picture words 
                ("moviesubs", "movie subtitles")]
 STEPS = [s for s in STEPS_GAME2 if s[0] in      # checked on game 3's files 2026-12-05 (cards, hmmpages:
          ("title2", "picwords", "picwords:apply_shared", "tutopages", "banners2", "engu", "recaps", "trpcaps",
-          "prevdata")]                         # game 2 story pictures, not on this disc; moviesubs: to port)
+          "prevdata", "moviesubs")]                         # game 2 story pictures, not on this disc; moviesubs: to port)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
