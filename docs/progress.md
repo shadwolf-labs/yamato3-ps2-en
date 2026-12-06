@@ -50,3 +50,9 @@ method); battle voice tables; then the first review (two scenes) for the user.
   replaces game 3's opening, movie 13). Three over-long lines split.
   Next: the opening's burned-in staff credits (SCEN_OPC; game 2's script/credits.json method), check the
   other movies' subtitles the same way, battle voice tables, first user review.
+- Review 1 launched for the user in the private PCSX2 copy, visible, sound ON (inis/PCSX2.ini OutputMuted = false):
+  set it back to true before the next automated run.
+- User review 1: "The whole intro has tons of untranslated japanese text" = the opening's burned-in staff
+  crawl. Done: script/credits.json SCEN_OPC (game 2's English blocks; game 3's crawl measured: 3.828 px a
+  frame, 22 px later than game 2's in the stitched crawl, same staff, title "Collapse of the Double
+  Galaxies"); moviesubs credit_items uses OPENING. Seen in PCSX2: captures/m6/sheet.png.

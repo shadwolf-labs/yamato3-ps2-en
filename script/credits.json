@@ -1,0 +1,279 @@
+{
+ "_note": "English staff credits over game 3's opening movie SCEN_OPC (tools/moviesubs.py credit_items). The crawl is game 2's (same staff, same layout; only the title differs), measured on game 3's movie: 3.828 px a frame, blocks 22 px later than game 2's in the stitched crawl (work/frames/opc_strip.npy: x on screen at frame m = x - 3.828 (m + 1)). Blocks and English from ../Game 2/script/credits.json SCEN_OPB.",
+ "SCEN_OPC": {
+  "speed": 3.828,
+  "rows": [
+   418,
+   441
+  ],
+  "blocks": [
+   [
+    780,
+    [
+     [
+      "",
+      "Collapse of the Double Galaxies"
+     ],
+     [
+      "",
+      "Game Development Staff"
+     ]
+    ]
+   ],
+   [
+    1160,
+    [
+     [
+      "General Design & Supervision",
+      "Leiji Matsumoto"
+     ]
+    ]
+   ],
+   [
+    1512,
+    [
+     [
+      "Main Program",
+      "Ikuya Mochida"
+     ]
+    ]
+   ],
+   [
+    1852,
+    [
+     [
+      "Program",
+      "Kenji Nishida (Kame Co.)"
+     ],
+     [
+      "",
+      "Takahiro Ichiba"
+     ]
+    ]
+   ],
+   [
+    2182,
+    [
+     [
+      "3D Modeling / Direction",
+      "Toru Mizomoto"
+     ],
+     [
+      "",
+      "Takehiko Kishi"
+     ]
+    ]
+   ],
+   [
+    2512,
+    [
+     [
+      "3D Modeling / Balancing",
+      "Junji Kawamoto"
+     ]
+    ]
+   ],
+   [
+    2962,
+    [
+     [
+      "3D Modeling",
+      "Ryoko Inoue, Daisuke Yasumatsu"
+     ],
+     [
+      "",
+      "Masaya Nishimura, Genta Yasumatsu"
+     ]
+    ]
+   ],
+   [
+    3422,
+    [
+     [
+      "2D Graphics",
+      "Rieko Doi"
+     ]
+    ]
+   ],
+   [
+    3832,
+    [
+     [
+      "Script",
+      "Takehiko Kishi"
+     ],
+     [
+      "",
+      "Satoshi Yamazaki"
+     ]
+    ]
+   ],
+   [
+    4032,
+    [
+     [
+      "Mecha Redesign",
+      "Kazutaka Miyatake"
+     ],
+     [
+      "Character Redesign",
+      "Keisuke Masunaga"
+     ]
+    ]
+   ],
+   [
+    4452,
+    [
+     [
+      "Music",
+      "Atsushi Mitsugaki"
+     ],
+     [
+      "SFX / Voice Editing",
+      "Ken Kojima"
+     ]
+    ]
+   ],
+   [
+    5087,
+    [
+     [
+      "Sound",
+      "Yasunori Honda"
+     ],
+     [
+      "",
+      "Hiroyuki Keishi"
+     ]
+    ]
+   ],
+   [
+    5342,
+    [
+     [
+      "Sound Production",
+      "Astrovision Inc."
+     ],
+     [
+      "Recording Studio",
+      "Studio Echo Inc."
+     ]
+    ]
+   ],
+   [
+    5712,
+    [
+     [
+      "Animation Director",
+      "Yuji Asada"
+     ],
+     [
+      "Animation Supervisor",
+      "Keisuke Masunaga"
+     ]
+    ]
+   ],
+   [
+    6067,
+    [
+     [
+      "CG Coordinator",
+      "Junichi Doi"
+     ],
+     [
+      "CG Director",
+      "Kohei Muramatsu"
+     ]
+    ]
+   ],
+   [
+    6362,
+    [
+     [
+      "Development Producers",
+      "Hisaya Yabusaki"
+     ],
+     [
+      "",
+      "Hiroaki Hori"
+     ]
+    ]
+   ],
+   [
+    6822,
+    [
+     [
+      "Producers",
+      "Toshihiro Suzuki, Takeo Isogai"
+     ],
+     [
+      "",
+      "Teruhiko Uemura, Katsunori Kubo"
+     ]
+    ]
+   ],
+   [
+    7302,
+    [
+     [
+      "Director",
+      "Takehiko Kishi"
+     ]
+    ]
+   ],
+   [
+    7582,
+    [
+     [
+      "Executive Producers",
+      "Shin Unozawa"
+     ],
+     [
+      "",
+      "Takashi Shoji"
+     ]
+    ]
+   ],
+   [
+    8027,
+    [
+     [
+      "Production Cooperation",
+      "Studio Cockpit, Studio Nue"
+     ],
+     [
+      "",
+      "Studio Peacock, Bandai Visual"
+     ]
+    ]
+   ],
+   [
+    8862,
+    [
+     [
+      "Development",
+      "NK System Inc."
+     ]
+    ]
+   ],
+   [
+    9202,
+    [
+     [
+      "Production",
+      "BEC Co., Ltd."
+     ]
+    ]
+   ],
+   [
+    9492,
+    [
+     [
+      "Produced by",
+      "Bandai Co., Ltd."
+     ]
+    ]
+   ]
+  ]
+ }
+}

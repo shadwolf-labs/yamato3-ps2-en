@@ -262,7 +262,7 @@ def credit_items(table):
         return {}
     data = json.load(open(CREDITS, encoding="utf-8"))
     out = {}
-    op = data.get("SCEN_OPB")
+    op = data.get(OPENING)
     if op:                                  # crawl to the left: x on screen at movie frame m = s - v * (m + 1)
         v, step = op["speed"], round(op["speed"] * 16) / 16
         items = []
@@ -321,7 +321,7 @@ def credit_items(table):
                         piece(x, y, role)
                     piece(x + n, y, names)
                 last = x + w_side
-        out["SCEN_OPB"] = items
+        out[OPENING] = items
         if op_drift[0] > 150:
             print("credits: opening English up to %d px behind the Japanese" % op_drift[0])
     fr = data.get("SCEN_F")
