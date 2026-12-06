@@ -71,3 +71,13 @@ method); battle voice tables; then the first review (two scenes) for the user.
     PCSX2 (captures/m7/sheet.png: English only). Readings to confirm: Yumi Nakatani (Sada), Kosei Tomita
     (Sargrass), Shoichi Kitazono (special thanks).
   - Subtitle block now 157 KB (memory check still to do).
+  - Battle radio subtitles (item 3): game 3's battle voice files E00-E03 and dat/sbattle.dat (voice tables)
+    are byte-identical to game 2's, so all 930 rows of script/battlevoices.tsv apply unchanged. Checked in
+    PCSX2 on a stage:22 jump disc (captures/m9): hooks patched at $17A464/$17A54C/$173B00, a voice clip
+    starts at the first comm report, the test line shows in the help line and the help text comes back.
+    (As in game 2, a real order/chatter clip with its own subtitle not yet seen: needs a played battle.)
+  - Battle jump recipe (jump.py stage:N): Start, Start (movie), Start, Start (skip-all menu), Circle x3
+    (Organize Fleet, proposal), Cross (leave save), Circle x2 -> battle; comm reports close with Cross.
+  - All battle menus/help lines/comm reports seen were in English.
+- Next: watch chapters 2-11 in the emulator (review discs), dialogue-log rows, memory check, uncertain
+  movie lines for the user's ear, then the release patch (repo name to confirm with the user).
