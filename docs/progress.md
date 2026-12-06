@@ -33,3 +33,15 @@
 - The user supplied a good image (Redump match, CRC32 9D34D0EF); tools point at it, work/disc re-extracted
   (only DATAC03-11 changed). Rescan + catalogue of all 11 chapters running.
 - Title chosen by the user: "Collapse of the Double Galaxies" (title screen + save-data message).
+- Rescan with the good image: 2,388 new story messages (c03-c11). English font cells re-chosen from cells
+  no game 3 text uses (41 of game 2's cells are real kanji in chapters 4-11); tools/enfont_check.py: 0.
+- Whole story translated by six helpers (c03-c11), fit 0 problems, todo 0 (4,641 English messages on disc).
+  Reused game 2 lines that didn't suit game 3 (Sada saying "sir") overridden in script/en/zz_game3_fixes.json.
+- Story captions for game 3 (trp_c01a/b, c02a crater card with underline, c09a, c11a/b) in tools/trpcaps.py;
+  picture sweep (tools/sweep.py, work/sweep3) found no other Japanese in game 3's own pictures (logo,
+  credit labels and copyright kept as in game 2).
+- Proof: captures/m3 (Sada's caption and dialogue in English), captures/m4/t_04.png (title screen
+  "Collapse of the Double Galaxies", "Translation by shadwolf-labs").
+
+**Next**: movie subtitles on disc (SCEN_L-R) and the opening's staff credits (SCEN_OPC, game 2's credits
+method); battle voice tables; then the first review (two scenes) for the user.
