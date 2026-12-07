@@ -190,3 +190,6 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   scripts and __pycache__. work 14 GB -> 6.5 GB. work/codematch.py moved to tools/re (cited in comments).
 - **Next**: user decides on the 7 SCEN_R lines (ear check of 2:19 and 5:08-6:00 recommended), then
   movies_src.py -> rebuild -> PCSX2 check -> v1.1 patch (ask before publishing).
+- Ear review round 2 page made (user: "yes"): tools/earreview.py now builds round 2 (4 cards, SCEN_R 2:13-2:23,
+  5:00-5:33, 5:29-5:46, 5:44-6:08) with the 7 draft lines shown as "(draft)" subtitles and the second transcript
+  as the computer's Japanese; round 1's list kept as MOVIES_ROUND1. Waiting for the user's answers.

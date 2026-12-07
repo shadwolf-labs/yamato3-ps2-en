@@ -25,7 +25,32 @@ OUT = os.path.join(ROOT, "work", "review")
 FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 
 # (movie, from s, to s, question)
+# Round 2 (2026-12-06): lines found missing by tools/speechcheck.py (SCEN_R), with draft subtitles shown.
+ROUND = 2
 MOVIES = [
+    ("SCEN_R", 133, 143, "At 2:19, just after \"Wh-what is happening?\", both speech programs heard \"Ita zo! Kocchi "
+                         "da!\" (\"There! Over here!\"). It has no subtitle on the disc yet; the draft is shown. Is "
+                         "it said, and does the draft fit? (Who says it?)"),
+    ("SCEN_R", 300, 333, "After the warp at 5:08 the first speech program broke down (it printed counting numbers), "
+                         "so this stretch was never written down. The second program heard nothing until 5:32 "
+                         "\"What happened to Sasha?\". Is anything said between 5:09 and 5:31 (not just noises)? "
+                         "If so, what, and roughly when?"),
+    ("SCEN_R", 329, 346, "Drafts: 5:32 \"Saasha wa dou natta nda?\" = \"What happened to Sasha?\"; 5:39 \"Warp-out "
+                         "hannou!\" = \"Warp-out reading!\" (a ship is coming out of warp; same wording as in "
+                         "the story); 5:40 \"Are wa... are wa...\" = \"That's... that's...\". Are they all said, "
+                         "and do they fit? Anything else in between?"),
+    ("SCEN_R", 344, 368, "Drafts: 5:47 \"Yukikaze...\" = \"The Yukikaze...\"; 5:49 \"Yukikaze da!\" = \"It's the "
+                         "Yukikaze!\"; 5:54 \"Saasha...\" = \"Sasha...\". Then the existing \"Whew, my hands are "
+                         "still shaking.\" Are they all said, and anything missing?"),
+]
+# Draft subtitles shown on the page (not on the disc yet): movie -> [start, end, English]
+DRAFTS = {"SCEN_R": [[139.18, 140.6, "There! Over here!"], [331.89, 333.6, "What happened to Sasha?"],
+                     [338.56, 340.2, "Warp-out reading!"], [340.44, 342.6, "That's... that's..."],
+                     [347.02, 348.8, "The Yukikaze..."], [349.2, 350.8, "It's the Yukikaze!"],
+                     [354.44, 356.3, "Sasha..."]]}
+
+# Round 1 (answered 2026-12-06, applied): kept for the record.
+MOVIES_ROUND1 = [
     ("SCEN_L", 66, 79, "Opening narration. At 1:13 the computer heard \"sorosoro\" (\"soon\"), which doesn't fit; we "
                        "read it as それぞれ \"each\": \"...each gazing up at the empty sky into which the Yamato had "
                        "flown.\" Does \"each\" fit what the narrator says?"),
@@ -109,8 +134,13 @@ def main():
     cards, cues = [], {}
     for movie in sorted({m for m, *_ in MOVIES}):
         make_mp4(movie)
-        cues[movie] = {"en": [[a, b, t] for a, b, t in subs.get(movie, []) if isinstance(a, (int, float))],
-                       "ja": [[a, b, t] for a, b, t in srt(os.path.join(ROOT, "work", "audio", "v3", movie + ".srt"))]}
+        en = [[a, b, t] for a, b, t in subs.get(movie, []) if isinstance(a, (int, float))]
+        en = sorted(en + [[a, b, "(draft) " + t] for a, b, t in DRAFTS.get(movie, [])])
+        v2 = os.path.join(ROOT, "work", "audio", "v2check", movie + ".json")  # second transcript, if made
+        ja = ([[x["start"], x["end"], x["text"].strip()] for x in json.load(open(v2, encoding="utf8"))["segments"]]
+              if ROUND >= 2 and os.path.exists(v2) else
+              [[a, b, t] for a, b, t in srt(os.path.join(ROOT, "work", "audio", "v3", movie + ".srt"))])
+        cues[movie] = {"en": en, "ja": ja}
     n = 0
     for movie, a, b, q in MOVIES:
         n += 1
@@ -167,7 +197,7 @@ def page(cards, cues):
                       or "<li><i>(no subtitle)</i></li>",
                       heard="".join("<li>%s</li>" % esc(t) for t in c["heard"]) or "<li><i>(nothing)</i></li>"))
     return """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Yamato PS2 game 3: lines to check by ear</title>
+<title>Yamato PS2 game 3: lines to check by ear (round """ + str(ROUND) + """)</title>
 <style>
 :root{--bg:#f6f6f4;--fg:#1b1b1b;--card:#fff;--muted:#666;--line:#ddd;--accent:#1f5fae}
 @media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--card:#1f1f1f;--muted:#aaa;--line:#333;--accent:#7db2ff}}
@@ -185,11 +215,11 @@ textarea{width:100%;box-sizing:border-box;margin-top:8px;min-height:3em;font:inh
 #bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
 #msg{color:var(--muted)}
 </style></head><body>
-<h1>Yamato game 3 (Collapse of the Double Galaxies): lines to check by ear</h1>
+<h1>Yamato game 3 (Collapse of the Double Galaxies): lines to check by ear (round """ + str(ROUND) + """)</h1>
 <p>The Japanese in these spots was written down by speech-to-text software, which was unsure, heard nonsense, or
 we left a line out. For each item: press <b>Play this bit</b> (movies: it plays just that moment with our English
 subtitles, then stops) or the play button (battle clips), then pick an answer. Write what you hear or what it
-should say in the box if you like. Your answers stay in this browser while you work. When done, press
+should say in the box if you like. Subtitles marked "(draft)" are not on the disc yet. Your answers stay in this browser while you work. When done, press
 <b>Copy my answers</b> and paste them into the chat.</p>
 <div id="bar"><button id="copy">Copy my answers</button><span id="msg"></span></div>
 <h1 class="sec">Part 1: movies</h1>
@@ -204,7 +234,7 @@ document.querySelectorAll("video").forEach(v => {
     t.mode = kind === "en" ? "showing" : "hidden";
   }
 });
-const KEY = "yamato3-ps2-ear-review";
+const KEY = "yamato3-ps2-ear-review-" + """ + str(ROUND) + """;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
@@ -235,7 +265,7 @@ document.getElementById("copy").addEventListener("click", async () => {
     const a = saved["a" + n] || "(no answer)", t = (saved["t" + n] || "").trim();
     lines.push(h + ": " + a + (t ? " - " + t : ""));
   });
-  const text = "Game 3 ear review answers\\n" + lines.join("\\n");
+  const text = "Game 3 ear review (round """ + str(ROUND) + """) answers\\n" + lines.join("\\n");
   try { await navigator.clipboard.writeText(text); document.getElementById("msg").textContent = "Copied - paste it into the chat."; }
   catch (e) { const w = window.open("", "_blank"); if (w) { w.document.body.innerText = text; } document.getElementById("msg").textContent = "Couldn't copy automatically: the answers opened in a new tab to copy by hand."; }
 });
