@@ -193,3 +193,10 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Ear review round 2 page made (user: "yes"): tools/earreview.py now builds round 2 (4 cards, SCEN_R 2:13-2:23,
   5:00-5:33, 5:29-5:46, 5:44-6:08) with the 7 draft lines shown as "(draft)" subtitles and the second transcript
   as the computer's Japanese; round 1's list kept as MOVIES_ROUND1. Waiting for the user's answers.
+- **Ear round 2 answered and applied**: SCEN_R gets 10 subtitles (307 in all): 2:19 "There! Over here!";
+  5:30 "The Yukikaze?" / "What happened to Sasha?"; "Warp-out reading!"; "That's... that's..."; "The Yukikaze...";
+  "It's the Yukikaze!"; Sasha "Father..." (お父様, the user heard a line there); Mamoru "Sasha..."; crew "Yeah!
+  It's Sasha!". Words and times from per-clip transcripts of 5:25-5:36 and 5:46-5:58 (both models agree).
+  tools/speechcheck.py now: nothing missing in SCEN_R. Seen in PCSX2 (test disc with YM_MOVIESWAP=SCEN_R
+  YM_SUBTEST=SCEN_R=SCEN_OPC): every new line on screen at its moment, on the speaker (captures/m10).
+  Note: run.py names shots NAME_00..NAME_99 then NAME_100: sort with `sort -V` before making a sheet.

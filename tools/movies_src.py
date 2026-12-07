@@ -230,6 +230,7 @@ M = {
     (119.0, 124.24, "If we run cables from where it rammed in to the enemy's central circuits..."),
     (124.82, 128.18, "Right. If we get into the defense system like this..."),
     (135.98, 138.4, "Wh-what is happening?"),
+    (139.18, 140.6, "There! Over here!"),                                            # ear round 2, 2026-12-06
     (146.64, 149.04, "The enemy has started cutting off the crazed circuits!"),
     (149.34, 153.44, "The barrier outside the city: repairs resumed. One minute until it's restored!"),
     (154.24, 155.7, "Where is Sasha now?"),
@@ -272,6 +273,18 @@ M = {
     (306.04, 306.90, "2..."),
     (307.00, 307.90, "1..."),
     (308.1, 308.74, "Warp!"),
+    # 5:30-5:58 missed by the first transcript (found by tools/speechcheck.py), ear round 2 2026-12-06;
+    # words and times from per-clip transcripts (both models agree): 雪風は? サーシアはどうなったんだ? /
+    # ワープアウト反応! / あれは...あれは... / 雪風... / 雪風だ! / お父様... (Sasha) / サーシャ... / イエーイ! サーシャだ!
+    (330.44, 331.6, "The Yukikaze?"),
+    (331.76, 333.5, "What happened to Sasha?"),
+    (338.56, 340.2, "Warp-out reading!"),
+    (340.44, 342.6, "That's... that's..."),
+    (346.8, 348.3, "The Yukikaze..."),
+    (349.0, 350.6, "It's the Yukikaze!"),
+    (351.2, 352.9, "Father..."),
+    (354.14, 355.6, "Sasha..."),
+    (355.85, 358.2, "Yeah! It's Sasha!"),
     (359.78, 363.98, "Whew, my hands are still shaking."),
     (366.14, 367.32, "Hey, everyone, look at this."),
     (395.56, 400.46, "Say, I wonder where my brother and Tochiro are by now?"),

@@ -13,3 +13,10 @@ Feedback on the scene: "All looked great!" (user, 2026-12-05). No changes.
 ## Review 2 (prepared 2026-12-05): c01_01_s
 Disc: test_j.iso built with `--jump 363` (opening movie, then scene c01_01_s, which repeats when it ends).
 Not reviewed yet: the user asked to pause reviews (2026-12-05). The disc is ready when wanted.
+
+## Ear review round 2 (2026-12-06): movie SCEN_R lines missed by the first transcript
+Page: work/review/index.html (tools/earreview.py, round 2): 4 cards, SCEN_R 2:13-2:23, 5:00-6:08.
+Answers: 2:19 "There! Over here!" right. Nothing said 5:09-5:31; Kodai says "Yukikaze wa?" before "What happened
+to Sasha?" (heard ~5:30); Sasha says something before Mamoru's "Sasha..." (per-clip transcripts: お父様 "Father...").
+Applied (tools/movies_src.py): 10 new subtitles 2:19, 5:30-5:58 incl. "The Yukikaze?", "Father...", and the crew's
+"Yeah! It's Sasha!" (heard by both per-clip transcripts). Seen in PCSX2: captures/m10/sheet_a.png, sheet_b.png.
