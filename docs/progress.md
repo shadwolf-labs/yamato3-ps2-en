@@ -154,3 +154,14 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   Japanese boxes hold the numbers together and the box types letter by letter, so numbers pile up in the box.
   User: keep as is (DECISIONS 12). Games 1 and 2 have grouped countdowns too (game 1 SCEN_A, a13_04_h
   boxes; game 2 REM_12, SCEN_H): not edited here (their folders).
+
+## 2026-12-06 (release v1.0)
+- User: "make the release patch and commit to github" (README must not say the playthrough review is
+  unfinished). tools/release.py (PS2 version of the PS1 tool, tools/vcdiff.py copied): release disc built into
+  test_j.iso (no jump), patch work/release/"... [English v1.0].xdelta" 99.5 MB (143,394 windows, 47,780 changed,
+  45,130 from moved places). Checks: our applier reproduces the disc; Delta Patcher (real GUI, copy on D:)
+  gives the identical image (MD5 5c594b90ef197ed5f66a9e704a5c62f5); isocheck OK; PCSX2 boots it: opening with
+  English credits, English title, New Game -> SCEN_L with English subtitles (captures/rel).
+- Patched image: CRC32 DEED9C1E, SHA-1 fae0518ceff333e4cd1d273d1995ea7348857490.
+- test_j.iso is now the release disc (Review 2's jump disc: rebuild with --jump 363 when wanted).
+- PCSX2 settings: muted keyboard-only for the run, then the user's controller + sound settings restored.
