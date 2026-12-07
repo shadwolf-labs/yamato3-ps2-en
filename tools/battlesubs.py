@@ -43,7 +43,7 @@ HOLD = 40                    # frames the line stays after the voice ends (the l
 MINF = 150                   # shortest time on screen (frames)
 TEST = os.environ.get("YM_BSUBTEST") == "1"
 # hooks: address -> (original word, our label)
-# game 2 (found by code matching against game 1: work/codematch.py): voice start $17A200 (game 1 $1609C8),
+# game 2 (found by code matching against game 1: tools/re/codematch.py): voice start $17A200 (game 1 $1609C8),
 # one main loop (game 1 had three copies), packet pointer -0x5368(gp) (game 1 -0x5A28), voice busy
 # -0x5258(gp) (-0x5928), message pool $21AD60 (game 1 $1FFBA0), letter cache $14C838/$14CAE0 ($148250/$1484F8),
 # upload list $1ACA40 ($191A00)

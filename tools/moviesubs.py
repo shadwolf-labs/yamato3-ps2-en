@@ -78,7 +78,7 @@ MAXG = 640          # sprites (letters and boxes) per frame
 GAME_END = 0x65B800 # end of the game's data (.bss end) = old heap start (game 2: 0x65B700, game 1: 0x605CC0)
 ORG = 0x65B840      # our block: the start-up code's clearing loop also writes the 16 bytes at GAME_END
 ELF_BASE = 0x100000 - 0x1000      # file offset = address - ELF_BASE in the game's block
-# game 3 (code matching against game 2, work/codematch.py): game 2 0x17B92C/0x17c720, 0x17BBFC/0x17b8a8
+# game 3 (code matching against game 2, tools/re/codematch.py): game 2 0x17B92C/0x17c720, 0x17BBFC/0x17b8a8
 HOOKS = {0x17BA2C: (0x0C000000 | 0x17c838 >> 2, "SUB_INIT"), 0x17BCFC: (0x0C000000 | 0x17b9a8 >> 2, "SUB_KICK")}
 HEAP_LUI, HEAP_ADDIU, HEAP_PTR = 0x10006C, 0x100074, 0x64428C     # game 2 0x64418C, game 1 0x5EE3CC
 FONT_W, FONT_H = 64, 1024       # the GS allows textures up to 1024 (TW/TH 10)
