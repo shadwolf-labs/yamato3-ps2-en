@@ -200,3 +200,8 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   tools/speechcheck.py now: nothing missing in SCEN_R. Seen in PCSX2 (test disc with YM_MOVIESWAP=SCEN_R
   YM_SUBTEST=SCEN_R=SCEN_OPC): every new line on screen at its moment, on the speaker (captures/m10).
   Note: run.py names shots NAME_00..NAME_99 then NAME_100: sort with `sort -V` before making a sheet.
+- **v1.1 built locally** (not published): tools/release.py v1.1 -> work/release/"... [English v1.1].xdelta" 99.5 MB,
+  checked by applying it to the Redump image; patched disc CRC32 B06E4955, MD5 6f47153d84805e32f2539f09bc935884,
+  SHA-1 d4e87938167972bb96ef2405a30325718b8dfe4c (built twice, identical). PCSX2 boot: English credits, title
+  screen (captures/rel11). test_j.iso is now the v1.1 release disc. README.md says 1.1 with a history line.
+  Next: the user's OK to push to GitHub and publish release v1.1 (patch + README.txt), as v1.0 was.
