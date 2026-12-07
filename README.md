@@ -35,7 +35,7 @@ The patch applies to the Redump image of the game:
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan) [English v1.0].xdelta` |
+| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.0.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
