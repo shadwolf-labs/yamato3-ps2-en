@@ -166,3 +166,27 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - test_j.iso is now the release disc (Review 2's jump disc: rebuild with --jump 363 when wanted).
 - PCSX2 settings: muted keyboard-only for the run, then the user's controller + sound settings restored.
 - **Published** (user's request): github.com/shadwolf-labs/yamato3-ps2-en, branch main (local master pushes there), release v1.0 with the patch (GitHub file name Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.0.xdelta, download checked identical) + README.txt.
+
+## 2026-12-06 (speech coverage check, cleanup)
+- User asked whether a check that all movie speech is subtitled was ever recorded: it was not (the subtitles
+  came from one Whisper large-v3 pass + the user's ear review of 14 doubtful lines). Done now:
+  tools/speechcheck.py compares two independent transcripts (work/audio/v3 large-v3; work/audio/v2check
+  large-v2 + Silero VAD, new) with script/movies.json and lists speech not under a subtitle.
+- **Found a real gap in SCEN_R**: 5:20-6:00 the first transcript broke down (it printed counting numbers), so
+  6 lines were never subtitled: 331.9 サーシアはどうなったんだ? / 338.6 ワープアウト反応! / 340.4 あれは...あれは... /
+  347.0 ゆきかぜ... / 349.2 ゆきかぜだ! / 354.4 サーシア... ; also 139.2 いたぞ! こっちだ! (both transcripts hear it).
+  Drafts: "What happened to Sasha?" / "Warp-out reading!" / "That's... that's..." / "The Yukikaze..." /
+  "It's the Yukikaze!" / "Sasha..." / "There! Over here!". NOT yet in tools/movies_src.py (waiting for the user:
+  adding them means a rebuild and a v1.1 patch). 5:08-5:31 may hold speech neither model caught: listen.
+- Everything else flagged was checked by reading: the first transcript's inventions over music/credits ("ご視聴
+  ありがとうございました" etc.), screams/laughs with no words, the opening's theme song (not subtitled, rule), the
+  two lines the user already said are not spoken (SCEN_M 0:37, SCEN_R 4:00), and partly covered segments
+  whose words are in a neighbouring subtitle. Other movies (L, M, N, O, P, Q): nothing missing found.
+- Not done: a per-clip re-transcription of the flagged moments (stopped: the PC ran low on memory while a
+  game 1 session was using the graphics card at the same time; one of my stop commands also cut short a
+  run, redone).
+- Cleanup (user approved): deleted work/disc_damaged, the large work/frames intermediates (.m2v, .raw,
+  opc_band.npy; the roll measurement results kept), work/sweep3, sweep3b, sweep_all, listen, msubprev, one-off
+  scripts and __pycache__. work 14 GB -> 6.5 GB. work/codematch.py moved to tools/re (cited in comments).
+- **Next**: user decides on the 7 SCEN_R lines (ear check of 2:19 and 5:08-6:00 recommended), then
+  movies_src.py -> rebuild -> PCSX2 check -> v1.1 patch (ask before publishing).
