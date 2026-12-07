@@ -210,3 +210,10 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   (MD5 of the patch b5f7eba91372abe5022080662907c992). v1.0 stays listed as the older release.
   Still open (unchanged): story reviews of chapters 2-11 in a playthrough; "To be continued", the two
   ground-combat maps and the 7 unplaced battle-menu lines to watch for in play.
+- Cleanup 2 (user: "clean up and delete anything that's unneeded"): deleted the v1.0 patch copy (on GitHub),
+  work/review (earreview.py remakes it), work/build (remade by every build), scan outputs work/msheets,
+  sweep_full, sweep_fix, trp (sweep.py remakes them; findings are in this file), map previews, leftover frame
+  pictures (kept q_align/q_lines/q_lines_new/q_rollimg that roll_gen.py reads), one-off lists, Whisper logs,
+  __pycache__, temporary files. work 6.6 GB -> 4.9 GB (mostly work/disc, needed). Kept: test_j.iso (v1.1 disc,
+  the reusable test disc), captures (proof screenshots + PCSX2 copy). Build (--files-only), todo.py and
+  speechcheck.py run fine afterwards. Committed locally; not pushed (GitHub has the release state).
