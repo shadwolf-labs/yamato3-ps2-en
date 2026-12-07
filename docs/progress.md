@@ -205,3 +205,8 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   SHA-1 d4e87938167972bb96ef2405a30325718b8dfe4c (built twice, identical). PCSX2 boot: English credits, title
   screen (captures/rel11). test_j.iso is now the v1.1 release disc. README.md says 1.1 with a history line.
   Next: the user's OK to push to GitHub and publish release v1.1 (patch + README.txt), as v1.0 was.
+- **v1.1 published** (user: "go ahead and push it in as v1.1"): master pushed to main; GitHub release v1.1 (Latest)
+  with Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.1.xdelta + README.txt; download checked identical
+  (MD5 of the patch b5f7eba91372abe5022080662907c992). v1.0 stays listed as the older release.
+  Still open (unchanged): story reviews of chapters 2-11 in a playthrough; "To be continued", the two
+  ground-combat maps and the 7 unplaced battle-menu lines to watch for in play.
