@@ -152,5 +152,5 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   (--jump 363). Not yet seen in PCSX2.
   Story dialogue c09_26_s (Shear lock released... 10... 9... 8... 7... / 6... 5... 4... / 3... 2...): the
   Japanese boxes hold the numbers together and the box types letter by letter, so numbers pile up in the box.
-  Needs the user's decision (see report). Games 1 and 2 have grouped countdowns too (game 1 SCEN_A, a13_04_h
+  User: keep as is (DECISIONS 12). Games 1 and 2 have grouped countdowns too (game 1 SCEN_A, a13_04_h
   boxes; game 2 REM_12, SCEN_H): not edited here (their folders).

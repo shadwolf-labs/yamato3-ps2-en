@@ -39,3 +39,7 @@ here. Each says how to reverse it.
    (2:20-2:23), SCEN_R 4..1 (5:04-5:07); onsets from the speech-band loudness matched to per-word speech
    recognition (Faster-Whisper word timestamps). "Warp!" in SCEN_Q moved to 143.5 s (where it is said).
    Reverse: tools/movies_src.py, rerun, rebuild.
+12. **Story dialogue countdown kept as the Japanese has it** (user, 2026-12-06: "keep rest as is"): c09_26_s's
+   three boxes (10... 9... 8... 7... / 6... 5... 4... / 3... 2...) type out number by number in one box, as
+   in the original. Games 1 and 2's grouped countdowns left unchanged too. Reverse: research clearing the box
+   mid-message (program), then split the lines.
