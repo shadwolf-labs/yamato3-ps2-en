@@ -165,3 +165,4 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Patched image: CRC32 DEED9C1E, SHA-1 fae0518ceff333e4cd1d273d1995ea7348857490.
 - test_j.iso is now the release disc (Review 2's jump disc: rebuild with --jump 363 when wanted).
 - PCSX2 settings: muted keyboard-only for the run, then the user's controller + sound settings restored.
+- **Published** (user's request): github.com/shadwolf-labs/yamato3-ps2-en, branch main (local master pushes there), release v1.0 with the patch (GitHub file name Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.0.xdelta, download checked identical) + README.txt.
