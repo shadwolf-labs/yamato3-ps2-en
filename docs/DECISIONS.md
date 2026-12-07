@@ -34,3 +34,8 @@ here. Each says how to reverse it.
    Headquarters", "the weapons factory", "the south wing"). Kept as in game 2: drawn sound effects (doiefe0h),
    area cards that already carry the game's own English line (area_a07 "Orion 'Betelgeuse' area"), the 宇宙戦艦
    ヤマト logo. Reverse: delete the two MAPS entries and "hmmpages" from STEPS.
+11. **Countdowns: one number per subtitle** (user, 2026-12-06: "Anytime numbers are said they should be displayed
+   individually"). Movie countdowns split and timed to each spoken number: SCEN_Q 9..1 (0:21-0:34) and 4..1
+   (2:20-2:23), SCEN_R 4..1 (5:04-5:07); onsets from the speech-band loudness matched to per-word speech
+   recognition (Faster-Whisper word timestamps). "Warp!" in SCEN_Q moved to 143.5 s (where it is said).
+   Reverse: tools/movies_src.py, rerun, rebuild.

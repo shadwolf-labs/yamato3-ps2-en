@@ -132,3 +132,25 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   work/listen/ (the old by-ear pack) is superseded by work/review/.
 - Cast readings Yumi Nakatani (Sada), Kosei Tomita (Sargrass), Shoichi Kitazono confirmed by the user (no change on disc).
 - **Next**: story reviews chapters 2-11 (Review 2 disc ready: test_j.iso, scene 363), then the release patch.
+
+## 2026-12-06 (second-opinion picture scan, countdowns)
+- **Full picture sweep** (user: "as thorough as possible"): tools/sweep.py over EVERY picture file after our
+  build (work/sweep_full: 1,894 textures from 1,165 files, 40 pages; the earlier game 3 sweeps only drew
+  files that differ from game 2) + the 26 movie still sheets, checked by five fresh helpers (2x zoom tiles).
+  Results: no new Japanese to translate. Found and already known/kept (game 2 decision 20): 3D scenery
+  (大酒 sake, 第一 安全 / 南部重工業 signs, Okita's 沖田十三 plaque), ヤマト logos, title screen's unused 総設定 /
+  原作 and the copyright line, drawn sound effects (doiefe0h), area cards with the game's own English, 空 in a
+  face sheet. Checked by me: the tutorial pages' leftover ます。/（混在） pieces lie outside the areas the scenes
+  draw (tutopages preview: English only; same files as game 2); the carry-over sheet's 12開始 / 終了白兵戦
+  pieces are not drawn by mload/msave/prevdata (sprite lists: only Start/End/Melee/Title/Place areas).
+  Movies: only the credits (covered) and the logo.
+  Not readable on the sheets (~80 textures shown as noise: wrong-format readings; mostly 3D scenery, menus
+  and engu cards identical to game 2's, where a second 8-bit pass was done): the in-game playthrough remains
+  the final check.
+- **Countdowns** (user rule, DECISIONS 11): the 3 movie countdowns now one number per subtitle (297
+  subtitles); checked with the subtitle renderer (each number alone, Warp! after). test_j.iso rebuilt
+  (--jump 363). Not yet seen in PCSX2.
+  Story dialogue c09_26_s (Shear lock released... 10... 9... 8... 7... / 6... 5... 4... / 3... 2...): the
+  Japanese boxes hold the numbers together and the box types letter by letter, so numbers pile up in the box.
+  Needs the user's decision (see report). Games 1 and 2 have grouped countdowns too (game 1 SCEN_A, a13_04_h
+  boxes; game 2 REM_12, SCEN_H): not edited here (their folders).
