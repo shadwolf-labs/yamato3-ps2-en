@@ -217,3 +217,13 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   __pycache__, temporary files. work 6.6 GB -> 4.9 GB (mostly work/disc, needed). Kept: test_j.iso (v1.1 disc,
   the reusable test disc), captures (proof screenshots + PCSX2 copy). Build (--files-only), todo.py and
   speechcheck.py run fine afterwards. Committed locally; not pushed (GitHub has the release state).
+
+## 2026-12-10 (cleanup 3)
+- User: "delete any and all wip files that are no longer needed". Deleted: work/audio/movies (the 8 movies'
+  extracted sound, 397 MB; tools/movie_audio.py remakes it, earreview.py needs it), work/release (v1.1 patch +
+  README.txt, on GitHub and checked identical; tools/release.py remakes it), the 221 single frames in
+  captures/m10 (sheet_a/sheet_b kept), single frames in captures/g375, g402, g500 (sheet.png kept), and three
+  loose preview pictures in captures/ (kuria_sub, omake300_diff, prevdata). work + captures 5.3 GB -> 4.7 GB.
+- Kept on purpose: work/disc (needed by every build), work/audio/v3 + v2check (speechcheck.py), work/frames
+  (roll_gen.py), work's catalog/message tables, test_j.iso (the reusable test disc, v1.1), the proof
+  screenshots the docs cite, captures/pcsx2 (the private emulator copy), the Redump .iso.
