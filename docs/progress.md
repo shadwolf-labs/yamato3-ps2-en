@@ -227,3 +227,17 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Kept on purpose: work/disc (needed by every build), work/audio/v3 + v2check (speechcheck.py), work/frames
   (roll_gen.py), work's catalog/message tables, test_j.iso (the reusable test disc, v1.1), the proof
   screenshots the docs cite, captures/pcsx2 (the private emulator copy), the Redump .iso.
+
+## 2026-12-12 (fighter formation menu, issue/ screenshot)
+- User's screenshot (issue/): battle Formation list ウィング隊形... still Japanese = one of the 7 "unplaced"
+  battle-menu lines. First fix (English over the Japanese, same size) worked on screen, but the user asked for real
+  solutions for all of them: memory dump with the menu open -> the pointers are in tiny tables before the messages
+  (NOTES.md "Battle-menu lines with short tables"). tools/catalog.py lone_relative(); catalogue regenerated (43 min):
+  0 messages without a pointer, only those 7 lines x 18 battle files changed. All get full English now.
+- Seen in PCSX2 (test_j.iso --jump stage:22, captures/fm2/g_sheet.png): Formation list Wing / Multi / Tandem / Solid;
+  the menu's text pointer reads the appended English (0x10F7540), not the old place.
+- Not yet seen on screen: fleet formations (Wedge/Wall/Line/Hexagon), Resupply / Recover, the Wave-Motion Gun
+  warning, Unit 3-5 (need other battle situations).
+- test_j.iso is now a battle jump disc (stage:22), not the v1.1 release disc.
+- **Next**: these are fixes since v1.1: a v1.2 patch when the user wants (ask before publishing). Games 1/2 have the
+  same 7 lines untranslated; the same catalog.py change would fix them (their folders: only if the user asks).

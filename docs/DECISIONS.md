@@ -43,3 +43,11 @@ here. Each says how to reverse it.
    three boxes (10... 9... 8... 7... / 6... 5... 4... / 3... 2...) type out number by number in one box, as
    in the original. Games 1 and 2's grouped countdowns left unchanged too. Reverse: research clearing the box
    mid-message (program), then split the lines.
+13. **The 7 "pointerless" battle-menu lines translated in full** (2026-12-12, user reported the fighter formation
+   menu still Japanese in battle). Their pointers were found (memory dump with the Formation menu open): 1-6 word
+   tables just before the messages, relative to bases the catalogue already used (+0x3cb3e0 formations, +0x3ccec0
+   補給/撤退と回収, +0x402cc0 Wave-Motion Gun warning, +0x414508 units 3-5). tools/catalog.py lone_relative() now
+   finds them: 0 messages without a pointer in the whole game. English as written for game 2 (Wing/Multi/Tandem/
+   Solid, Wedge/Wall/Line/Hexagon, "The Wave-Motion Gun can't be fired / in the current formation.", Unit 3-5)
+   and game 3 (Resupply / Recover). tools/build.py in_place() stays as a fallback for any line still without a
+   pointer (English over the Japanese, same size), unused now. Reverse: remove lone_relative() and rerun catalog.py.

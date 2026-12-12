@@ -32,3 +32,12 @@ changed in game 2. Only what differs in game 3 is here.
   75-85 = DATAC01-11 (74, 86, 87 = DATAC00/12/13: not on the disc); 90 = DATAR01; 91 = DATAA01
   (tools/game.py ARCH). It still lists game 2's DATAB/D and VOICE1 files (not on this disc).
 - Voice slots: 25 F00, 26-29 E00-E03, 45-55 = VOICE2 C01-C11, 92 A01, 94 N02, 59 R01.
+
+## Battle-menu lines with short tables (2026-12-12)
+- The 7 lines games 1/2 never placed (formation lists, 補給 / 撤退と回収, the Wave-Motion Gun warning, unit labels
+  3-5) have pointers in 1-6 word tables right before them, relative to the file's known bases: in spc01 +0x3cb3e0
+  (fighter, fleet formations), +0x3ccec0, +0x402cc0 (base 0x372150), +0x414508/50c/510 (base 0x40e0a0; units 1-2
+  at +0x414500/504, a 6th entry follows). tools/catalog.py lone_relative().
+- In battle (stage:22 = spc01) the battle file sits at 0x7F5040; the Formation menu's message object is at
+  $21DB50 = [0x1CD3C8 / list node, text address]. The game writes into the letter records while drawing (words 6-7
+  = font cache place), so a memory copy of a message no longer matches the file byte for byte.

@@ -218,6 +218,32 @@ def relative_tables(sub, msgs):
             m["ptr"] = m["ptrs"][0][0]
 
 
+def lone_relative(sub, msgs):
+    """Messages still without a pointer: look for one word in the file that reaches the message from a base
+    this file's relative tables already use (tables of 1-6 words sit just before some battle-menu messages,
+    too short for relative_tables: the formation lists at +0x3cb3e0, the unit labels 3-5 at +0x414508).
+    Several hits: keep the one whose neighbour word reaches another message from the same base."""
+    bases = {int(b, 16) for m in msgs for _, b in (m.get("ptrs") or [])}
+    if not bases:
+        return
+    offs = {int(m["off"], 16) for m in msgs}
+    words = collections.defaultdict(list)
+    for p in range(0, len(sub) - 3, 4):
+        words[struct.unpack_from("<I", sub, p)[0]].append(p)
+    for m in msgs:
+        if m["ptr"] is not None:
+            continue
+        o = int(m["off"], 16)
+        hits = [(p, b) for b in bases if o > b for p in words.get(o - b, [])]
+        if len(hits) > 1:
+            hits = [(p, b) for p, b in hits
+                    if {struct.unpack_from("<I", sub, p + d)[0] + b for d in (-4, 4) if 0 <= p + d < len(sub) - 3} & offs]
+        if len(hits) == 1:
+            p, b = hits[0]
+            m["ptr"] = "%x" % p
+            m["ptrs"] = [["%x" % p, "%x" % b]]
+
+
 def main():
     spans = load_spans()
     places = collections.Counter(n for a in spans for s, c, n in set(spans[a]))
@@ -261,6 +287,7 @@ def main():
             if len(hits) == 1:
                 m["ptr"] = "%x" % hits[0]
         relative_tables(sub, f["messages"])
+        lone_relative(sub, f["messages"])
         bad[name] += sum(1 for m in f["messages"] if m["ptr"] is None)
         if not bad[name]:
             del bad[name]

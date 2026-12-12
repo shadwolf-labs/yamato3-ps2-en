@@ -140,9 +140,6 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
     end = (len(data.rstrip(b"\0")) + 16 + 15) & ~15
     placed = {}
     for m in todo:
-        if m["ptr"] is None:
-            report["no pointer"].append("%s(%s)" % (m["key"], m["off"]))
-            continue
         if m["off"] in inst:    # a dialogue-log row: one line, as placed
             x0, y0 = m["lines"][0][0], m["lines"][0][2]
             right = max(l[1] for mm in msgs for l in mm["lines"])
@@ -176,6 +173,10 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
                 if not scene and (nlines > len(m["lines"]) or
                                   max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
                     report["menu text wider/longer than the Japanese"].append(m["key"])
+        if m["ptr"] is None:    # no pointer found: write over the Japanese if it fits (in_place)
+            if not in_place(data, m, rec):
+                report["no pointer"].append("%s(%s)" % (m["key"], m["off"]))
+            continue
         if rec not in placed:
             placed[rec] = end
             data[end:end + len(rec)] = rec
@@ -186,6 +187,23 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
         else:
             struct.pack_into("<I", data, int(m["ptr"], 16), placed[rec])
     return bytes(data)
+
+
+def in_place(data, m, rec):
+    """Write English records over a message the catalogue found no pointer for (the game reaches some by
+    walking past the message before, so the size must not change): the letters, then blank zero-width
+    records of glyph 0 up to the Japanese record count, then the end mark where it was. False if the English
+    has more letters than the Japanese has records."""
+    k = (len(rec) - 16) // 80
+    if k > m["n"] or k == 0:
+        return False
+    last = struct.unpack_from("<20I", rec, (k - 1) * 80)
+    x, y = last[16], last[13]
+    blank = struct.pack("<20I", 0, 0, 0, 0, 0x120, 0x120, 0, 0, *entext.CONST, x, y, 0, 1, x, last[17], 0, 1)
+    off = int(m["off"], 16)
+    assert entext.message_end(data, off) == off + m["n"] * 80 + 16
+    data[off:off + m["n"] * 80 + 16] = rec[:-16] + blank * (m["n"] - k) + rec[-16:]
+    return True
 
 
 def line_segments(data, off):
