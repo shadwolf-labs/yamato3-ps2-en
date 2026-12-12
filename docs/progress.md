@@ -252,3 +252,9 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - User: "Retreat & Recall" -> "Recall" (overflow risk). 55 px, inside the Japanese line's 90 px; the build's
   "menu text wider" count is back to its earlier 12,758 (no battle-menu line on that list). test_j.iso rebuilt
   (--jump stage:22). Its menu still not seen on screen.
+
+## 2026-12-12 (release v1.2)
+- User: "publish the version revision to github". tools/release.py v1.2: patch 100.5 MB, checked by applying it to
+  the Redump image; patched disc CRC32 9023EA4B, MD5 7904cd7bbbe7601f54d066c93aaf7059, SHA-1
+  f237e47445b8e1321f794e6eba641fd167037d29. PCSX2 boot: English credits, title screen, menu (captures/rel12).
+  README.md 1.2 + history line. test_j.iso is now the v1.2 release disc.

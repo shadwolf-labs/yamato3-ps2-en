@@ -5,7 +5,7 @@ An English fan translation of *Uchuu Senkan Yamato: Nijuu Ginga no Houkai* (å®‡å
 PlayStation 2, by **shadwolf-labs**. The third game of the PS2 trilogy: an original story that ends the Dark
 Nebula Empire arc begun in *Ankoku Seidan Teikoku no Gyakushuu*.
 
-**Current version: 1.1** (6 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.2** (12 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -35,7 +35,7 @@ The patch applies to the Redump image of the game:
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.1.xdelta` |
+| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.2.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -74,6 +74,9 @@ affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.2** (2026-12-12): the last Japanese battle-menu lines are translated: the fighter and fleet
+  formation lists, Resupply / Recall, the Wave-Motion Gun formation warning and the unit 3-5 labels. Short
+  battle labels keep their spaces (Comm Report: 'Unit 1 Flagship "Yamato"').
 - **1.1** (2026-12-06): ten spoken lines in the final ending movie (around 2:19 and 5:30-5:58) that had no
   subtitle now have one.
 - **1.0** (2026-12-06): first release.
