@@ -259,3 +259,11 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   f237e47445b8e1321f794e6eba641fd167037d29. PCSX2 boot: English credits, title screen, menu (captures/rel12).
   README.md 1.2 + history line. test_j.iso is now the v1.2 release disc.
 - **Published**: master pushed to main; GitHub release v1.2 (Latest) with the .xdelta (MD5 34a82f0d7fb21724e25ce2262470494c, download checked identical) + README.txt. v1.0/v1.1 stay listed.
+
+## 2026-12-12 (cleanup 4)
+- User: "clean up any old unused files". Deleted: work/build (remade by every build), work/release (v1.2 patch +
+  README.txt, on GitHub and checked identical; tools/release.py remakes it), captures/fm (the first in-place trial
+  and its 32 MB memory dump, superseded), single frames in captures/fm2, fm3, rel12 (the sheets and r_24.png the docs
+  cite kept), save states 05-09 (made on discs since rebuilt), __pycache__. work + captures 6.3 GB -> 4.6 GB.
+  todo.py runs (0 untranslated). Kept: work/disc, catalog/message tables, audio, frames, test_j.iso (v1.2 disc),
+  the PCSX2 copy, issue/ (the user's screenshot, not in git).
