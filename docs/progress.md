@@ -241,3 +241,11 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - test_j.iso is now a battle jump disc (stage:22), not the v1.1 release disc.
 - **Next**: these are fixes since v1.1: a v1.2 patch when the user wants (ask before publishing). Games 1/2 have the
   same 7 lines untranslated; the same catalog.py change would fix them (their folders: only if the user asks).
+- Alignment with games 1-3 (user's list): "Resupply / Retreat & Recall"; "The Wave-Motion Gun can't be used / in
+  the current formation."; game 1's short-label spaces (HARD_SHORT, {_}, "{_}Flagship{_}") ported, for all 18
+  battle files (spa/spb/spc/spd). Seen in PCSX2 (test_j.iso --jump stage:22): Comm Report From line
+  'Unit 1 Flagship "Yamato"' with spaces (captures/fm3/r_24.png); Formation menu Wing / Multi / Tandem / Solid,
+  help lines in English (captures/fm3/i_sheet.png).
+- Watch: "Retreat & Recall" is wider than 撤退と回収 (147 vs 90 px; build report "menu text wider"); its menu
+  (probably a carrier-plane command) isn't reachable in stage 22: not yet seen whether it fits its box.
+  The Wave-Motion Gun warning not seen either. Not published (user: wait).

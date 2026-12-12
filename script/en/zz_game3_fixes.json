@@ -1,5 +1,7 @@
 {
-"_scene": "Game 3 fixes to English reused from games 1/2 (tools/reuse_prev.py matched the same Japanese said by someone else). Loaded last, so it wins.",
+"_scene": "Game 3 fixes to English reused from games 1/2 (tools/reuse_prev.py matched the same Japanese said by someone else) and battle-menu alignments with games 1-3. Loaded last, so it wins.",
 "c01_00_h:127c0": "Yes...",
-"c03_00_h:7f50": "...Yes, Your Holiness."
+"c03_00_h:7f50": "...Yes, Your Holiness.",
+"spa01:402d60": "The Wave-Motion Gun can't be used\nin the current formation.",
+"spa01:1da820": "{_}Flagship{_}"
 }

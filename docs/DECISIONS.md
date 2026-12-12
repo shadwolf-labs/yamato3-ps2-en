@@ -51,3 +51,9 @@ here. Each says how to reverse it.
    Solid, Wedge/Wall/Line/Hexagon, "The Wave-Motion Gun can't be fired / in the current formation.", Unit 3-5)
    and game 3 (Resupply / Recover). tools/build.py in_place() stays as a fallback for any line still without a
    pointer (English over the Japanese, same size), unused now. Reverse: remove lone_relative() and rerun catalog.py.
+14. **Battle-menu wording and short-label spaces aligned with games 1-3** (user, 2026-12-12). 補給 / 撤退と回収 =
+   "Resupply / Retreat & Recall" (menus3.json); the Wave-Motion Gun warning = "The Wave-Motion Gun can't be used /
+   in the current formation." (zz_game3_fixes.json; "used" = 使用, as the help line). Game 1's HARD_SHORT ported:
+   in battle containers (game 3: dat/sp[a-d]NN.dat, game 1 had only spa/spd) labels of up to 24 characters get
+   their spaces as blank glyph-0 records, {_} = a hard space anywhere (tools/entext.py), and the Comm Report
+   piece "Flagship" is "{_}Flagship{_}" as in game 1. Reverse: HARD_SHORT = 0, drop the two zz entries.

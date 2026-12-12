@@ -29,7 +29,7 @@ GAME = {}
 for _i, _t in enumerate(glyphmap.load()):
     if _t and not _t.startswith("{?") and _t != "{box}":
         GAME.setdefault(_t, _i)
-TOKEN = re.compile(r"\{[A-Za-z0-9]+\}|.", re.S)
+TOKEN = re.compile(r"\{[A-Za-z0-9_]+\}|.", re.S)
 
 
 def tokens(text):
@@ -38,6 +38,8 @@ def tokens(text):
 
 def info(tok):
     """(glyph or None, width in pixels) of one character or {icon}."""
+    if tok == "{_}":        # hard space: a blank letter (glyph 0) that layouts packing letters can't drop
+        return 0, FONT[" "]["width"]
     if tok in FONT:
         return FONT[tok]["glyph"], FONT[tok]["width"]
     if tok in GAME:

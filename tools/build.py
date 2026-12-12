@@ -153,6 +153,9 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
             if center:
                 first, indent, max_x = center[0], center[0], center[1]
             parts = en[m["key"]].split("\n")
+            old_spaces = entext.SPACES
+            if SHORT_SPACES and len(en[m["key"]]) <= SHORT_SPACES and "\n" not in en[m["key"]]:
+                entext.SPACES = True    # short battle labels: spaces as blank records (game 1's HARD_SHORT)
             if not scene and not center and len(parts) == len(m["lines"]):
                 # hand-broken menu text, one English line per Japanese line: each starts where its
                 # Japanese line did (quiz answers, lists), narrowed if wider than the message
@@ -173,6 +176,7 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
                 if not scene and (nlines > len(m["lines"]) or
                                   max(x + entext.width(t) * entext.UNIT for x, t in wrapped) > max_x):
                     report["menu text wider/longer than the Japanese"].append(m["key"])
+            entext.SPACES = old_spaces
         if m["ptr"] is None:    # no pointer found: write over the Japanese if it fits (in_place)
             if not in_place(data, m, rec):
                 report["no pointer"].append("%s(%s)" % (m["key"], m["off"]))
@@ -262,6 +266,11 @@ def centred(lines):
     return min(l[0] for l in lines), max(l[1] for l in lines)
 
 
+# Battle containers (dat/sp[a-d]NN.dat): the Comm Report sender line packs its pieces ("Unit {1}", "Flagship",
+# the ship name) by letter widths and drops space records, so labels of up to HARD_SHORT characters get their
+# spaces as blank glyph-0 records (game 1, NOTES.md "Comm Report sender line"); {_} forces one anywhere.
+HARD_SHORT = 24
+SHORT_SPACES = 0           # set per file in build(): HARD_SHORT for battle containers
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
 # Picture and movie steps: (module, what it reports). Game 2's, switched on for game 3 one by one as each is
 # checked against game 3's files (many screens are byte-identical to game 2's: NOTES.md "Shared with game 2").
@@ -310,6 +319,7 @@ def expand_patterns(cat, en):
 
 
 def build(out, jump=None, files_only=False):
+    global SHORT_SPACES
     cat = json.load(open(CAT, encoding="utf-8"))
     for f in cat["files"].values():      # positions are signed words (a line can start left of its box)
         for m in f["messages"]:
@@ -336,8 +346,10 @@ def build(out, jump=None, files_only=False):
         # story scenes and reinforcement scenes (r00_*, most catalogued as dat/dummy.dat@sector: same place)
         scene = re.match(r"dat/(a01_|b\d\d_|c\d\d_|d0\d_|r00_)", name) is not None
         entext.SPACES = name in PACKED
+        SHORT_SPACES = HARD_SHORT if re.match(r"dat/sp[a-d]\d\d\.dat$", name) else 0
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         entext.SPACES = False
+        SHORT_SPACES = 0
         if new is not None:
             a.replace(name, new)
             changed += 1
