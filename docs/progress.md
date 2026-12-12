@@ -249,3 +249,6 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Watch: "Retreat & Recall" is wider than 撤退と回収 (147 vs 90 px; build report "menu text wider"); its menu
   (probably a carrier-plane command) isn't reachable in stage 22: not yet seen whether it fits its box.
   The Wave-Motion Gun warning not seen either. Not published (user: wait).
+- User: "Retreat & Recall" -> "Recall" (overflow risk). 55 px, inside the Japanese line's 90 px; the build's
+  "menu text wider" count is back to its earlier 12,758 (no battle-menu line on that list). test_j.iso rebuilt
+  (--jump stage:22). Its menu still not seen on screen.
