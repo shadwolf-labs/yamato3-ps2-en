@@ -258,3 +258,4 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   the Redump image; patched disc CRC32 9023EA4B, MD5 7904cd7bbbe7601f54d066c93aaf7059, SHA-1
   f237e47445b8e1321f794e6eba641fd167037d29. PCSX2 boot: English credits, title screen, menu (captures/rel12).
   README.md 1.2 + history line. test_j.iso is now the v1.2 release disc.
+- **Published**: master pushed to main; GitHub release v1.2 (Latest) with the .xdelta (MD5 34a82f0d7fb21724e25ce2262470494c, download checked identical) + README.txt. v1.0/v1.1 stay listed.
