@@ -267,3 +267,11 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   cite kept), save states 05-09 (made on discs since rebuilt), __pycache__. work + captures 6.3 GB -> 4.6 GB.
   todo.py runs (0 untranslated). Kept: work/disc, catalog/message tables, audio, frames, test_j.iso (v1.2 disc),
   the PCSX2 copy, issue/ (the user's screenshot, not in git).
+
+## 2026-12-12 (series title on the title screen)
+- User asked why game 3's title screen lacks the English "SPACE BATTLESHIP YAMATO" games 1/2 have: game 2 added it
+  on 12-08 (its 1.1), after game 3's tools were copied (12-05), so it never came across. Ported game 2's SERIES
+  block to tools/title2.py (DECISIONS 15). Seen in PCSX2 (test_j.iso, normal build): line above the ヤマト logo,
+  copyright line unchanged (captures/t13/d.png).
+- Learned: check game 2's later changes (after 12-05) for anything else not carried over.
+- Next: a v1.3 patch when the user wants (ask before publishing). test_j.iso is a normal (no jump) build with this.

@@ -12,6 +12,9 @@ vrm/taitoru3.vrm (after clearing: teases game 3). See NOTES.md, "Title screen".
 - Copyright line (y 395-413): "(c)" + "東北新社" become one piece (original pixels) so the left "(c)" packet
   is free for "Translation by shadwolf-labs" on a new line below; the line moves up 8 px.
 - Options header オプション (atlas 4 (110,62)-(202,78)): redrawn as "OPTIONS".
+- English series title "SPACE BATTLESHIP YAMATO" above the ヤマト logo (as game 1; 1.1): the right "(c)" and
+  "BANDAI" become one piece (original pixels, in the unused バンダイビジュアル spot of atlas 2) so the right
+  "(c)" packet is free to draw the line (atlas 4, free band x 84..254 rows 145..161, squeezed to fit).
 Packets are matched by (TBP, UV) (and XY where two share a UV), so title2 and title3 (same packets, other
 order) take the same edits.
 
@@ -62,6 +65,14 @@ COPY_SHIFT = -8
 CREDIT_RECT = (0x1CC0, 30, 126)          # free band in atlas 4 (x 29..255, rows 124..152)
 CREDIT_Y, CREDIT_H, CREDIT_PX = 408, 14, 12
 OPT_HEAD = (0x1CC0, 110, 62, 202, 78)
+# English series title (1.1)
+SERIES = "SPACE BATTLESHIP YAMATO"
+SERIES_PX, SERIES_H, SERIES_W = 12, 16, 170
+SERIES_RECT = (0x1CC0, 84, 145)          # free band in atlas 4 (x 84..254, rows 143..170)
+SERIES_X, SERIES_Y = 391, 24             # centre x over ヤマト (screen x 260..522, top y 41)
+BANDAI = (0x1BC0, 2, 200)                # 98 x 14, drawn at x 301, y 397
+RIGHT_C_X = 279
+C_BANDAI = (0x1BC0, 2, 216)              # new home of "(c) BANDAI" (120 x 18): unused バンダイビジュアル spot
 
 
 # ---------------------------------------------------------------- pictures
@@ -231,6 +242,29 @@ def apply_screen(a, dat, vname, lines, preview=None):
             continue
         x0, y0, x1, y1 = p["xy"]
         set_packet(d, p["off"], xy=(x0, y0 + COPY_SHIFT, x1, y1 + COPY_SHIFT))
+    # "(c) BANDAI" as one piece: the right "(c)" packet draws the English series title above the logo
+    bt, bu, bv = BANDAI
+    nt, nu, nv = C_BANDAI
+    band = find(packets, bt, bu, bv)
+    right = find(packets, ct, cu, cv, RIGHT_C_X)
+    assert len(band) == 1 and len(right) == 1, (dat, band, right)
+    bx0, by0 = int(band[0]["xy"][0]), int(band[0]["xy"][1])
+    strip = np.zeros((18, bx0 + 98 - RIGHT_C_X), np.uint8)
+    strip[:, :18] = c_pix
+    strip[by0 - 395:by0 - 395 + 14, bx0 - RIGHT_C_X:] = orig[bt][bv:bv + 14, bu:bu + 98]
+    atl[nt][nv:nv + 18, 0:168] = 0                     # clear the unused バンダイビジュアル
+    atl[nt][nv:nv + 18, nu:nu + strip.shape[1]] = strip
+    set_packet(d, band[0]["off"], tbp=nt, uv=(nu, nv, nu + strip.shape[1], nv + 18),
+               xy=(RIGHT_C_X, 395 + COPY_SHIFT, RIGHT_C_X + strip.shape[1], 413 + COPY_SHIFT))
+    m = text_mask(SERIES, SERIES_PX, SERIES_H, width=SERIES_W)
+    pic = levels(m, int(c_pix.max()))
+    st, su, sv = SERIES_RECT
+    assert not atl[st][sv - 2:sv + SERIES_H + 2, su - 2:su + pic.shape[1] + 2].any(), "series spot not free"
+    atl[st][sv:sv + SERIES_H, su:su + pic.shape[1]] = pic
+    x0 = SERIES_X - pic.shape[1] // 2
+    set_packet(d, right[0]["off"], tbp=st, uv=(su, sv, su + pic.shape[1], sv + SERIES_H),
+               xy=(x0, SERIES_Y, x0 + pic.shape[1], SERIES_Y + SERIES_H))
+
     left = find(packets, ct, cu, cv, LEFT_C_X)
     assert len(left) == 1, (dat, left)
     top = int(c_pix.max())

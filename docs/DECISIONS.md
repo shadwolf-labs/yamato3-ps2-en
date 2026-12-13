@@ -57,3 +57,8 @@ here. Each says how to reverse it.
    in battle containers (game 3: dat/sp[a-d]NN.dat, game 1 had only spa/spd) labels of up to 24 characters get
    their spaces as blank glyph-0 records, {_} = a hard space anywhere (tools/entext.py), and the Comm Report
    piece "Flagship" is "{_}Flagship{_}" as in game 1. Reverse: HARD_SHORT = 0, drop the two zz entries.
+15. **English series title on the title screen** (2026-12-12, user noticed it missing; games 1/2 have it): game 2's
+   1.1 change ported to tools/title2.py (it was added to game 2 on 12-08, after game 3's tools were copied).
+   "SPACE BATTLESHIP YAMATO" centred above the ヤマト logo (x 391, y 24), DejaVu Sans Bold 12 px squeezed into
+   170 px; the right "(c)" + "BANDAI" become one piece so the freed "(c)" packet draws the line. Both title screens.
+   Reverse/move: SERIES block in tools/title2.py (SERIES_X/SERIES_Y; drop the block to remove it).
