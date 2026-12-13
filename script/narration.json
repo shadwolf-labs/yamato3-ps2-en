@@ -1,0 +1,479 @@
+{
+ "_note": "Narration subtitles (tools/narrsubs.py), written by tools/narr_make.py (edit there): voice clips the game plays with no text on screen. clip -> {where, keys: [[voice file, start sector]], y, cues: [[start s, end s, English (one line)]]}, times from the clip's start.",
+ "F00_012": {
+  "where": "title screen (game 3)",
+  "keys": [
+   [
+    25,
+    2795
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.04,
+    "The vast universe, stretching on forever..."
+   ],
+   [
+    3.19,
+    8.0,
+    "Amid the glitter of its countless stars, all manner of life goes on."
+   ],
+   [
+    8.8,
+    11.98,
+    "And at times, the breath of that life"
+   ],
+   [
+    12.13,
+    15.13,
+    "disturbs the peace of the universe."
+   ],
+   [
+    15.28,
+    18.8,
+    "Now, some 400,000 light-years from Earth,"
+   ],
+   [
+    18.4,
+    21.7,
+    "the Yamato was advancing on the White Galaxy,"
+   ],
+   [
+    21.85,
+    24.05,
+    "hidden behind the dark nebula,"
+   ],
+   [
+    24.2,
+    28.6,
+    "to find the home world of its enemy, the Dark Nebula Empire."
+   ]
+  ]
+ },
+ "F00_011": {
+  "where": "title screen (game 2's, dat/title2.dat: not booted by game 3)",
+  "keys": [
+   [
+    25,
+    2318
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.16,
+    "The vast universe, stretching on forever..."
+   ],
+   [
+    3.31,
+    8.3,
+    "Amid the glitter of its countless stars, all manner of life goes on."
+   ],
+   [
+    9.8,
+    12.22,
+    "And at times, the breath of that life"
+   ],
+   [
+    12.37,
+    14.66,
+    "disturbs the peace of the universe."
+   ],
+   [
+    14.81,
+    16.83,
+    "148,000 light-years from Earth,"
+   ],
+   [
+    16.98,
+    19.4,
+    "a mysterious enemy attacked Iscandar."
+   ],
+   [
+    19.0,
+    22.52,
+    "The war with the Dark Nebula Empire"
+   ],
+   [
+    22.67,
+    27.8,
+    "was ended by the efforts of the Yamato and Dessler."
+   ],
+   [
+    28.4,
+    34.2,
+    "And now, Earth seemed to have regained its peaceful way of life."
+   ]
+  ]
+ },
+ "F00_000": {
+  "where": "Extras > Voices: Nachi Nozawa (Alphon)",
+  "keys": [
+   [
+    25,
+    0
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    2.5,
+    "This is Nachi Nozawa, Lieutenant Alphon."
+   ],
+   [
+    2.8,
+    6.0,
+    "Well, I played this dashing lead a very long time ago,"
+   ],
+   [
+    6.6,
+    9.52,
+    "a man tossed about by a sad destiny, by fate,"
+   ],
+   [
+    9.67,
+    11.1,
+    "who goes to his death."
+   ],
+   [
+    11.1,
+    14.27,
+    "He isn't on screen all that much, but back then I worked hard,"
+   ],
+   [
+    14.42,
+    16.87,
+    "hoping that just one thing, how heavy it all is,"
+   ],
+   [
+    17.02,
+    18.3,
+    "would reach the audience."
+   ],
+   [
+    18.5,
+    22.9,
+    "Doing the same thing again now, over 20 years later, is really hard."
+   ],
+   [
+    23.2,
+    25.2,
+    "But please look forward to it."
+   ]
+  ]
+ },
+ "F00_001": {
+  "where": "Extras > Voices: Kazuo Hayashi (Nambu)",
+  "keys": [
+   [
+    25,
+    352
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    2.63,
+    "I'm Kazuo Hayashi, and I played Yasuo Nambu."
+   ],
+   [
+    2.78,
+    5.3,
+    "I put everything I had into Nambu's voice."
+   ],
+   [
+    5.9,
+    8.7,
+    "Everyone, come aboard the Yamato and fight with us!"
+   ]
+  ]
+ },
+ "F00_002": {
+  "where": "Extras > Voices: Keiko Han (Sasha / Mio Sanada)",
+  "keys": [
+   [
+    25,
+    483
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    2.94,
+    "I'm Keiko Han, Mio Sanada and Sasha."
+   ],
+   [
+    3.09,
+    8.8,
+    "It was only a small part, a brief moment in the Yamato's long history,"
+   ],
+   [
+    8.95,
+    12.3,
+    "but I was truly happy to play Mio Sanada."
+   ],
+   [
+    12.3,
+    15.8,
+    "Somehow, to me it feels like it was a very long time."
+   ]
+  ]
+ },
+ "F00_003": {
+  "where": "Extras > Voices: Toshio Furukawa (Sakamoto)",
+  "keys": [
+   [
+    25,
+    708
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.29,
+    "Hello, Yamato fans! I'm Toshio Furukawa, Shigeru Sakamoto."
+   ],
+   [
+    3.44,
+    7.12,
+    "It's been ages since his last appearance, so it's very nostalgic,"
+   ],
+   [
+    7.27,
+    10.9,
+    "but Sakamoto does great things in the game too. Please enjoy it!"
+   ]
+  ]
+ },
+ "F00_004": {
+  "where": "Extras > Voices: Hideyuki Tanaka (Shima)",
+  "keys": [
+   [
+    25,
+    873
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.1,
+    "I'm Hideyuki Tanaka, Daisuke Shima."
+   ],
+   [
+    3.5,
+    7.3,
+    "Everyone, have a great time in the world of the Yamato!"
+   ]
+  ]
+ },
+ "F00_005": {
+  "where": "Extras > Voices: Yoko Asagami (Yuki)",
+  "keys": [
+   [
+    25,
+    988
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.5,
+    4.1,
+    "Hello, I'm Yoko Asagami, Yuki Mori."
+   ],
+   [
+    4.4,
+    8.1,
+    "It's the first Space Battleship Yamato game on the PS2,"
+   ],
+   [
+    8.25,
+    10.6,
+    "and Yuki has lots of new lines too."
+   ],
+   [
+    10.8,
+    14.9,
+    "I'll be giving it a try myself, so everyone, keep at it to the very end!"
+   ]
+  ]
+ },
+ "F00_006": {
+  "where": "Extras > Voices: Yumi Nakatani (Sada)",
+  "keys": [
+   [
+    25,
+    1200
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.1,
+    "Hello, I'm Yumi Nakatani, the voice of Sada."
+   ],
+   [
+    3.25,
+    6.21,
+    "For some reason I often play wicked women,"
+   ],
+   [
+    6.36,
+    10.73,
+    "but really I'm a very kind-hearted big sister... well, auntie."
+   ],
+   [
+    10.88,
+    11.3,
+    "Enjoy!"
+   ]
+  ]
+ },
+ "F00_007": {
+  "where": "Extras > Voices: Banjo Ginga (Grotas, Scaldart)",
+  "keys": [
+   [
+    25,
+    1365
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.1,
+    "I'm Banjo Ginga. I played Grotas and Scaldart."
+   ],
+   [
+    3.25,
+    7.02,
+    "I never dreamed I'd meet the Yamato in a form like this."
+   ],
+   [
+    7.17,
+    11.68,
+    "Did you enjoy it? The Earth of 200 years from now is in your hands."
+   ],
+   [
+    11.83,
+    12.5,
+    "Thank you."
+   ]
+  ]
+ },
+ "F00_008": {
+  "where": "Extras > Voices: Koichi Yamadera (Kodai, Oyama, Mii-kun)",
+  "keys": [
+   [
+    25,
+    1547
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    5.5,
+    "I'm Koichi Yamadera: Susumu Kodai, Toshiro Oyama and Mii-kun."
+   ],
+   [
+    6.3,
+    10.6,
+    "I love Space Battleship Yamato too, and I'm truly glad I got to do this."
+   ],
+   [
+    10.7,
+    14.83,
+    "I'm sure many of you would rather hear the original, Kei Tomiyama,"
+   ],
+   [
+    14.98,
+    18.3,
+    "but I did my best as a Yamato fan myself. How was it?"
+   ],
+   [
+    18.2,
+    20.78,
+    "I hope you played the game with warm feelings."
+   ],
+   [
+    20.93,
+    22.9,
+    "Thank you, and please stay with us."
+   ]
+  ]
+ },
+ "F00_009": {
+  "where": "Extras > Voices: Takeshi Aono (Sanada)",
+  "keys": [
+   [
+    25,
+    1863
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    3.8,
+    "I'm Takeshi Aono, the voice of Shiro Sanada."
+   ],
+   [
+    4.1,
+    7.3,
+    "How about it, everyone? Did you enjoy Space Battleship Yamato?"
+   ],
+   [
+    7.9,
+    12.97,
+    "Young people won't know this, but we made Space Battleship Yamato"
+   ],
+   [
+    13.12,
+    14.6,
+    "about 25 years ago."
+   ],
+   [
+    15.4,
+    22.4,
+    "So if you're under 25, you weren't even born yet. Funny, isn't it?"
+   ]
+  ]
+ },
+ "F00_010": {
+  "where": "Extras > Voices: Kentaro Ito (Yamamoto)",
+  "keys": [
+   [
+    25,
+    2181
+   ]
+  ],
+  "y": 8,
+  "cues": [
+   [
+    0.0,
+    2.12,
+    "Hi, I'm Kentaro Ito, Akira Yamamoto."
+   ],
+   [
+    2.27,
+    5.1,
+    "I'm very happy to be in Space Battleship Yamato."
+   ],
+   [
+    5.1,
+    9.4,
+    "It looks like a tough game, but everyone, don't give up until the end!"
+   ]
+  ]
+ }
+}

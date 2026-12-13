@@ -46,6 +46,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "ps2"))
 import mipsasm  # noqa: E402
 import battlesubs  # noqa: E402
+import narrsubs  # noqa: E402
 
 SUBS = os.path.join(HERE, "..", "script", "movies.json")
 CREDITS = os.path.join(HERE, "..", "script", "credits.json")
@@ -53,6 +54,8 @@ TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 ENABLED = os.environ.get("YM_MOVIESUBS") != "0"     # YM_MOVIESUBS=0 builds without movie subtitles
 BATTLE = os.environ.get("YM_BATTLESUBS") != "0"     # battle radio subtitles share our block (battlesubs.py;
                                                     # game 2 addresses ported 2026-12-05; YM_BATTLESUBS=0 leaves them out)
+NARR = os.environ.get("YM_NARRSUBS") != "0"         # narration subtitles (narrsubs.py; needs battlesubs' code)
+NARR_STUB = "\nNLOOKUP:\nNTICK:\n    jr    ra\n    nop\n"
 
 # movie numbers (index in the path table at 0x63F620; game 2 0x63F520, game 1 0x5E8658)
 MOVIES = ["SCEN_OPB", "SCEN_G", "SCEN_H", "SCEN_I", "SCEN_J", "SCEN_K", "REM_08", "REM_09", "REM_10", "REM_11",
@@ -908,7 +911,8 @@ def build_blob(subs):
     for code, (u, v, w, adv, xoff) in table.items():
         struct.pack_into("<5h", g8, code * 16, u, v, w, adv, xoff)
     dynsize = 32 + 32 * MAXG
-    bs = battlesubs.build() if BATTLE else None
+    ns = narrsubs.build() if BATTLE and NARR else None
+    bs = battlesubs.build(ns["widths"] if ns else None) if BATTLE else None
     ext = {"NMOVIES": len(MOVIES), "MAXG": MAXG, "DYNSIZE": dynsize, "GH16": GH << 4, "GH": GH}
 
     def layout(code_len):
@@ -941,12 +945,24 @@ def build_blob(subs):
                 pos[k] = a + v
             pos["BDATA"] = a
             a += len(bs["blob"])
+        if ns:
+            a = (a + 15) & ~15
+            for k, v in ns["offs"].items():
+                pos[k] = a + v
+            pos["NDATA"] = a
+            a += len(ns["blob"])
         pos["END"] = (a + 255) & ~255
         return pos
 
-    src = CODE + (battlesubs.CODE if bs else "")
+    src = CODE + (battlesubs.CODE + (narrsubs.CODE if ns else NARR_STUB) if bs else "")
     if bs:
         ext.update(bs["consts"])
+    if ns:
+        ext.update(ns["consts"])
+    names = [set(ext)] + [set(x["offs"]) for x in (bs, ns) if x]
+    for i, n1 in enumerate(names):
+        for n2 in names[i + 1:]:
+            assert not n1 & n2, "moviesubs: a name used twice: %s" % (n1 & n2)
     code, _ = mipsasm.assemble(src, ORG, dict(ext, **layout(0x1000)), ee=True)
     pos = layout(len(code))
     code, sym = mipsasm.assemble(src, ORG, dict(ext, **pos), ee=True)
@@ -964,6 +980,8 @@ def build_blob(subs):
         blob[pos[key] - ORG:pos[key] - ORG + len(p)] = p
     if bs:
         blob[pos["BDATA"] - ORG:pos["BDATA"] - ORG + len(bs["blob"])] = bs["blob"]
+    if ns:
+        blob[pos["NDATA"] - ORG:pos["NDATA"] - ORG + len(ns["blob"])] = ns["blob"]
     return bytes(blob), sym, pos, tex[:rows], table, lists
 
 

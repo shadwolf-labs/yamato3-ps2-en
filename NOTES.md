@@ -41,3 +41,20 @@ changed in game 2. Only what differs in game 3 is here.
 - In battle (stage:22 = spc01) the battle file sits at 0x7F5040; the Formation menu's message object is at
   $21DB50 = [0x1CD3C8 / list node, text address]. The game writes into the letter records while drawing (words 6-7
   = font cache place), so a memory copy of a message no longer matches the file byte for byte.
+
+## Voices with no text on screen: narration subtitles (2026-12-13, game 1's fix ported)
+- Voice start $17A300 (a0 file, a1 start sector, a2 sectors; busy -0x5258(gp)); the voice playing now: start
+  sector at $64FC3C (gp-0x50B4), file at $64FC40 (watch with run.py watch:64fc3c:S:NAME; clip 0 has sector 0, so
+  watch the file word for it).
+- Who plays what (tools/narr_usage.py): F00 (file 25) = 13 clips: 0-10 the cast's messages (Extras > Voices,
+  dat/omake.dat picks the clip with a variable), 11 game 2's title narration (title2.dat), 12 game 3's title
+  narration (title3.dat: `63 00 19 0C`, the clip number in the command). N02 (file 94) = one clip per short scene
+  (16: c01_01_s ...): music stings and one wordless laugh, no speech (two transcripts, one with vocal separation).
+- tools/narrsubs.py shows English at the top (y 8) while F00 clips play: a text object from the pool ($14C7D0 gives
+  a free slot, $19D954 zero-fills to free it), game 1's help-line template. The owner word (+0x130) is read by the
+  drawing code ($109754) only for flags 4/8, so ours (flags 3) uses 0x1B87E8. Seen in PCSX2: title screen
+  (captures/narr2/sheet.png), Extras voices (captures/narr5/sheet.png); battle radio test line still shown
+  (captures/narr9/sheet.png).
+- Dialogue logs: tools/logmap.py got game 1's second pass (unmatched runs of log pieces matched against all unused
+  scene lines): 918 -> 1,144 of 1,238 pieces placed from the scene English (only additions: c02 2, c04 38, c05 25,
+  c09 64, c11 24 rows). The pieces still unmatched are menu items or have their own English: no Japanese log row.

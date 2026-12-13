@@ -66,3 +66,14 @@ here. Each says how to reverse it.
    since 12-05): E00_228 "Begin flight!", E00_253 "Stop!", E03_274/278/287/293 "We've touched a mine!", E03_289
    "Mine spotted!" (game 2, 12-07: two speech models agree). Same voice files on both discs, so game 2's
    script/battlevoices.tsv is copied unchanged (911 battle subtitles, was 904). Reverse: delete those 7 rows.
+17. **Narration subtitles for voices with no text** (2026-12-13, user: "address them too", game 1's prompt
+   docs/prompt_for_game2_3_narration.md). Game 3's title-screen narration (F00 clip 12) and the 11 cast messages of
+   Extras > Voices (F00 0-10) get English at the top of the screen (y 8, as game 1), timed from machine-transcript
+   segments; F00 clip 11 (game 2's title narration, not booted here) included too. The N02 short-scene clips have no
+   words: nothing added. Names from the Extras cast list and the credits. The title line's "400,000 light-years"
+   follows the user's ear check of SCEN_L (the transcript hears 400万 = 4 million). Reverse: YM_NARRSUBS=0, or
+   empty script/narration.json (tools/narr_make.py).
+18. **Dialogue-log second matching pass** (game 1's logmap fix): 226 more log pieces take the scene line's English
+   instead of their own piece-by-piece English (same meaning; the log now matches the scene). 5 more log rows are
+   squeezed (two at 99-100%, three in c11 at 75-80%: 46 in all, was 41). Reverse: drop far_match from tools/logmap.py
+   and rerun it.

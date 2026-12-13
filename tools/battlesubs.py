@@ -100,8 +100,9 @@ def encode(text):
     return out, used
 
 
-def build():
-    """-> dict: blob (data block), offs (label -> offset in the block), consts."""
+def build(extra_widths=None):
+    """-> dict: blob (data block), offs (label -> offset in the block), consts. extra_widths: glyph -> px
+    of other users of EXPAND (narrsubs.py)."""
     rows = load()
     if TEST:
         rows = {"_test": (set(), "Test: battle radio subtitle. All ships, wing formation!")}
@@ -118,6 +119,7 @@ def build():
             entries.append((f << 16 | sec, index[text]))
     entries.sort()
     assert len({k for k, _ in entries}) == len(entries), "a clip key twice"
+    widths.update(extra_widths or {})
     nglyph = max(widths) + 1 if widths else 1
     offs = {"BSTATE": 0}
     a = 32
@@ -159,6 +161,9 @@ VOICE_HOOK:                      # a0 voice file, a1 sector, a2 sectors: then on
     bne   t0, zero, vh_out
     slti  t0, a2, 4              # so does it for clips under 4 sectors
     bne   t0, zero, vh_out
+    nop
+    jal   NLOOKUP                # narration subtitles (narrsubs.py)
+    nop
     sll   t0, a0, 16
     or    t0, t0, a1             # key = file << 16 | sector
     la    t1, BKEYS
@@ -223,6 +228,7 @@ sh_new:
     jal   RELEASE
     move  a0, t0
 sh_show:
+    la    a1, BBUF
     jal   EXPAND
     move  a0, s0
     sw    v0, 8(s1)
@@ -286,6 +292,8 @@ tk_quiet:
     jal   RESTORE
     nop
 tk_out:
+    jal   NTICK                  # narration subtitles (narrsubs.py)
+    nop
     lq    ra, 0(sp)
     addiu sp, sp, 0x20
     .word 0x70002CA9             # por a1, zero, zero: the replaced delay slot's work, redone
@@ -438,8 +446,8 @@ aq_done:
     jr    ra
     addiu sp, sp, 0x20
 
-EXPAND:                          # a0 = compact message -> records in BBUF; v0 = letters
-    la    t0, BBUF
+EXPAND:                          # a0 = compact message -> records in a1 (BBUF, NBUF); v0 = letters
+    move  t0, a1
     move  t1, zero               # x
     move  t2, zero               # y
     move  v0, zero

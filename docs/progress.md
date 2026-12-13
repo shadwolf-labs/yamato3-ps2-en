@@ -286,3 +286,34 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   line, title screenshot replaced. test_j.iso is now the v1.3 release disc.
 - **Published**: master pushed to main; GitHub release 1.3 (tag v1.3, Latest) with the .xdelta (MD5
   88794a4b4395dfa6f68b0ad874f666f7, download checked identical) + README.txt. 1.0-1.2 stay listed.
+
+## 2026-12-13 (game 1's narration and dialogue-log fixes ported)
+User: read ../Game 1/docs/prompt_for_game2_3_narration.md and address the same issues here.
+**Finished**
+- Scan (tools/narr_usage.py, ported; voice start $17A300 has only the two hooked callers, checked): voices with no
+  text on screen are F00 (file 25: clip 12 = game 3's title-screen narration, clips 0-10 = the cast's messages in
+  Extras > Voices, clip 11 = game 2's title narration on the disc) and N02 (file 94: one clip per short scene).
+- Transcribed (Whisper large-v2, work/audio/narr/v2; N02 again with vocal separation, voc): N02 has no words
+  (music stings, several identical; one laugh) -> nothing to add. F00: 13 clips translated (tools/narr_make.py ->
+  script/narration.json, 64 lines; names from the Extras cast list and the credits).
+- tools/narrsubs.py ported (game 3 addresses, NOTES.md) and linked through battlesubs/moviesubs (name-clash check
+  included). **Seen in PCSX2**: title screen narration in English at the top, line by line
+  (captures/narr2/sheet.png); Extras > Voices, Shima's and Sakamoto's messages (captures/narr5/sheet.png); a story
+  scene's voiced dialogue unchanged (captures/narr7); battle radio test line still shows (captures/narr9).
+- Dialogue logs: game 1's second matching pass in tools/logmap.py: 918 -> 1,144 of 1,238 log pieces now take the
+  scene English (only additions, checked against the old map). Untranslated log rows: 0 (before and after). Build
+  report: 46 squeezed log rows (was 41; the 5 new: two at 99-100%, three in c11 at 75-80%).
+- test_j.iso: normal build with all of this (no jump).
+
+**Learned**
+- Game 3 shows no system help line object in story scenes (game 1's template source); the drawing code reads an
+  object's owner only for attached objects, so a fixed .data address does.
+- The title screen's play command carries the clip number itself (63 00 19 0C), not a variable: game 1's scan
+  pattern misses it.
+
+**Not done / for the user**
+- By ear (optional): the title narration's distance, "some 400,000 light-years" (the transcript hears 400万 = 4
+  million, as it did for SCEN_L where the user confirmed 400,000); the cast messages come from one machine
+  transcript.
+- Not seen on screen: the other 9 cast messages (same code path as the two seen).
+- Release: these are changes since v1.3 -> a v1.4 patch when the user wants (ask before publishing).

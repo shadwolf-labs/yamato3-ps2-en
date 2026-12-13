@@ -25,6 +25,31 @@ def flat(t):
     return t.replace(" / ", "")
 
 
+def far_match(pieces, i, lines, used, names, done):
+    """-> (last piece, line index) of the best match >= 0.85 for unmatched pieces from i among the unused
+    lines, or None (ported from game 1, 2026-12-13)"""
+    if len(pieces[i]["ja"]) < 4:
+        return None
+    best = None
+    for jj, line in enumerate(lines):
+        if jj in used:
+            continue
+        target = flat(line["ja"])
+        if difflib.SequenceMatcher(None, pieces[i]["ja"], target[:len(pieces[i]["ja"])]).ratio() < 0.7:
+            continue
+        acc = ""
+        for k in range(i, min(i + 8, len(pieces))):
+            if pieces[k]["ja"] in names or pieces[k]["off"] in done:
+                break
+            acc += pieces[k]["ja"]
+            r = difflib.SequenceMatcher(None, acc, target).ratio()
+            if r >= 0.85 and (best is None or r > best[0]):
+                best = (r, k, jj)
+            if len(acc) >= len(target) + 2:
+                break
+    return best and (best[1], best[2])
+
+
 def main():
     cat = json.load(open(CAT, encoding="utf-8"))["files"]
     out = {}
@@ -41,6 +66,7 @@ def main():
                     lines.append(m)
         pieces = cat[logf]["messages"]
         rows, pnames = [], {}
+        used = set()
         i, j = 0, 0
         while i < len(pieces) and j < len(lines):
             p = pieces[i]
@@ -62,6 +88,7 @@ def main():
                     break
             if best and best[0] >= 0.8:
                 rows.append([[q["off"] for q in pieces[i:best[1] + 1]], lines[j]["key"]])
+                used.add(j)
                 i, j = best[1] + 1, j + 1
                 continue
             # no match here: is the piece a later line (scene line not in the log), or a stray piece?
@@ -69,6 +96,23 @@ def main():
                           if flat(lines[jj]["ja"]).startswith(p["ja"][:6])), None)
             if ahead is not None:
                 j = ahead
+            else:
+                i += 1
+        # second pass (game 1, 2026-12-13): pieces still unmatched (where the log's order leaves the scene
+        # files' order the walk above loses its place): each run of them is matched against all of the
+        # chapter's lines not used yet. Only adds rows.
+        done = {o for r in rows for o in r[0]} | set(pnames)
+        i = 0
+        while i < len(pieces):
+            if pieces[i]["off"] in done or pieces[i]["ja"] in names:
+                i += 1
+                continue
+            found = far_match(pieces, i, lines, used, names, done)
+            if found:
+                k, jj = found
+                rows.append([[q["off"] for q in pieces[i:k + 1]], lines[jj]["key"]])
+                used.add(jj)
+                i = k + 1
             else:
                 i += 1
         n = sum(len(r[0]) for r in rows)
