@@ -20,3 +20,7 @@ Answers: 2:19 "There! Over here!" right. Nothing said 5:09-5:31; Kodai says "Yuk
 to Sasha?" (heard ~5:30); Sasha says something before Mamoru's "Sasha..." (per-clip transcripts: お父様 "Father...").
 Applied (tools/movies_src.py): 10 new subtitles 2:19, 5:30-5:58 incl. "The Yukikaze?", "Father...", and the crew's
 "Yeah! It's Sasha!" (heard by both per-clip transcripts). Seen in PCSX2: captures/m10/sheet_a.png, sheet_b.png.
+
+## Review 3 (2026-12-13): v1.4 narration subtitles
+Disc: test_j.iso = the 1.4 release disc (title screen narration, Extras > Voices cast messages).
+Feedback: "looks great!" (user). No changes; 1.4 stays as published.
