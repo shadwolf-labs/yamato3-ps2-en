@@ -317,3 +317,13 @@ User: read ../Game 1/docs/prompt_for_game2_3_narration.md and address the same i
   transcript.
 - Not seen on screen: the other 9 cast messages (same code path as the two seen).
 - Release: these are changes since v1.3 -> a v1.4 patch when the user wants (ask before publishing).
+
+## 2026-12-13 (release v1.4)
+- User: "Yes 1.4, push to github. launch a disc for me to review". tools/release.py 1.4: patch 100.5 MB, checked by
+  applying it to the Redump image; patched disc CRC32 B9840F62, MD5 019923c6f3edc33fb211dad3fa3f7ff3, SHA-1
+  8193e3c0d0d95c8427e0ec9bf48caf6858854e99. PCSX2 boot: title narration in English (captures/rel14/title.png).
+- **Published**: master pushed to main; GitHub release 1.4 (tag v1.4) with the .xdelta (MD5
+  6d703d1f3f75ee4bc169df9c1edea0fc, download checked identical) + README.txt. README 1.4 + history line.
+- Review launched for the user: test_j.iso (the 1.4 release disc) in the private PCSX2 copy, visible, with the
+  controller + sound settings (inis/PCSX2.ini = PCSX2.ini.controller). Before the next automated run: copy
+  PCSX2.ini.keyboard_only back (muted, keyboard only).
