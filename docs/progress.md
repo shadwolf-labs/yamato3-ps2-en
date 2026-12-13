@@ -284,3 +284,5 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   patched disc CRC32 5E3C8574, MD5 bebfabd49efedfe8b19c613311130be0, SHA-1 e9164e5ac902639b0e62a8ff963f9e15cd698697.
   PCSX2 boot: English credits, title screen with the series title (captures/rel13/sheet.png). README 1.3 + history
   line, title screenshot replaced. test_j.iso is now the v1.3 release disc.
+- **Published**: master pushed to main; GitHub release 1.3 (tag v1.3, Latest) with the .xdelta (MD5
+  88794a4b4395dfa6f68b0ad874f666f7, download checked identical) + README.txt. 1.0-1.2 stay listed.
