@@ -275,3 +275,6 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
   copyright line unchanged (captures/t13/d.png).
 - Learned: check game 2's later changes (after 12-05) for anything else not carried over.
 - Next: a v1.3 patch when the user wants (ask before publishing). test_j.iso is a normal (no jump) build with this.
+- Checked game 2's other changes since 12-05: the battle-menu work is already here; its 7 battle radio lines of
+  12-07 were not -> ported (DECISIONS 16; battlesubs 904 -> 911 lines, build OK). Not seen on screen (need those
+  battle moments: a mine hit, a fighter launch). Nothing else outstanding.

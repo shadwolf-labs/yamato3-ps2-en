@@ -878,7 +878,7 @@ E03_270	29:12678	73	I see. I'm sure my analysis has no mistakes, though.	E03_270
 E03_271	29:12751	73	I'm thinking of going with this fleet organization for this operation. How about it?	E03_271
 E03_272	29:12811	73	Then I'll get to work on the fleet organization at once.	E03_272
 # clips new to game 2 (transcribed with Whisper, work/audio/bvnew; to check by ear). Not subtitled, as in
-# game 1: E01's status reports. Unclear, skipped: E00_228, E00_253, E03_274/278/287/289/293.
+# game 1: E01's status reports. E00_228, E00_253, E03_274/278/287/289/293 added 2026-12-07 (large-v2 + large-v3 agree; E00_253 by its neighbours).
 E00_049	26:2206	1	Guns unlocked!	new
 E00_073	26:3339	2	Begin designating targets!	new
 E00_105	26:4850	4	All fighters, Wing formation!	new
@@ -928,3 +928,10 @@ E03_291	29:13483	74	Mines here too...	new
 E03_292	29:13514	74	Mine spotted!	new
 E03_294	29:13577	74	Mines here too!	new
 E03_295	29:13611	74	Mine spotted!	new
+E00_228	26:9665	13	Begin flight!	new
+E00_253	26:10569	14	Stop!	new
+E03_274	29:12907	74	We've touched a mine!	new
+E03_278	29:13044	74	We've touched a mine!	new
+E03_287	29:13353	74	We've touched a mine.	new
+E03_289	29:13421	74	Mine spotted!	new
+E03_293	29:13541	74	We've touched a mine!	new

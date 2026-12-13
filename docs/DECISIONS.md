@@ -62,3 +62,7 @@ here. Each says how to reverse it.
    "SPACE BATTLESHIP YAMATO" centred above the ヤマト logo (x 391, y 24), DejaVu Sans Bold 12 px squeezed into
    170 px; the right "(c)" + "BANDAI" become one piece so the freed "(c)" packet draws the line. Both title screens.
    Reverse/move: SERIES block in tools/title2.py (SERIES_X/SERIES_Y; drop the block to remove it).
+16. **Game 2's 7 extra battle radio lines ported** (2026-12-12, unattended, found while checking game 2's changes
+   since 12-05): E00_228 "Begin flight!", E00_253 "Stop!", E03_274/278/287/293 "We've touched a mine!", E03_289
+   "Mine spotted!" (game 2, 12-07: two speech models agree). Same voice files on both discs, so game 2's
+   script/battlevoices.tsv is copied unchanged (911 battle subtitles, was 904). Reverse: delete those 7 rows.
