@@ -278,3 +278,9 @@ continued", the two ground-combat maps and the 7 unplaced battle-menu lines; use
 - Checked game 2's other changes since 12-05: the battle-menu work is already here; its 7 battle radio lines of
   12-07 were not -> ported (DECISIONS 16; battlesubs 904 -> 911 lines, build OK). Not seen on screen (need those
   battle moments: a mine hit, a fighter launch). Nothing else outstanding.
+
+## 2026-12-12 (release v1.3)
+- User: "Yes 1.3, push to github". tools/release.py 1.3: patch 100.5 MB, checked by applying it to the Redump image;
+  patched disc CRC32 5E3C8574, MD5 bebfabd49efedfe8b19c613311130be0, SHA-1 e9164e5ac902639b0e62a8ff963f9e15cd698697.
+  PCSX2 boot: English credits, title screen with the series title (captures/rel13/sheet.png). README 1.3 + history
+  line, title screenshot replaced. test_j.iso is now the v1.3 release disc.
