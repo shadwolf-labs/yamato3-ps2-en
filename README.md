@@ -5,7 +5,7 @@ An English fan translation of *Uchuu Senkan Yamato: Nijuu Ginga no Houkai* (å®‡å
 PlayStation 2, by **shadwolf-labs**. The third game of the PS2 trilogy: an original story that ends the Dark
 Nebula Empire arc begun in *Ankoku Seidan Teikoku no Gyakushuu*.
 
-**Current version: 1.3** (12 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.4** (13 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -22,7 +22,8 @@ Nebula Empire arc begun in *Ankoku Seidan Teikoku no Gyakushuu*.
 - Pictures with Japanese text, redrawn in English: the title screen ("Collapse of the Double Galaxies"), scene
   captions and character introductions, chapter recap pages, reinforcement cards, training manual pages,
   ground-combat help pages and floor maps, "To be continued", Game Over screens
-- English subtitles for every voiced story movie and for the battle radio voices (songs are not subtitled)
+- English subtitles for every voiced story movie, the battle radio voices, the title screen's narration and the
+  cast messages in Extras > Voices (songs are not subtitled)
 - English staff credits over the opening movie and the ending rolls of both endings
 - "Translation by shadwolf-labs" on the title screen
 
@@ -35,7 +36,7 @@ The patch applies to the Redump image of the game:
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.3.xdelta` |
+| `Uchuu Senkan Yamato - Nijuu Ginga no Houkai (Japan).iso` | `Uchuu.Senkan.Yamato.-.Nijuu.Ginga.no.Houkai.Japan.English.v1.4.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -74,6 +75,9 @@ affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.4** (2026-12-13): the narration over the title screen and the eleven cast messages in Extras > Voices,
+  spoken with no text in the original, now have English subtitles at the top of the screen; more dialogue-log
+  rows use the exact wording of their scene lines.
 - **1.3** (2026-12-12): the title screen shows "SPACE BATTLESHIP YAMATO" in English above the logo, as
   in games 1 and 2; seven more battle radio lines get subtitles ("Begin flight!", "Stop!", mine warnings).
 - **1.2** (2026-12-12): the last Japanese battle-menu lines are translated: the fighter and fleet
